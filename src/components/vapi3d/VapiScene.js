@@ -1,11 +1,12 @@
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 /*
  * VapiScene: a light, low-poly contour map with a glowing dispatch route. Scroll flies the camera along it.
  * Driven by ONE number, scroll progress p in [0, 1]:
- *   0.00 - 0.34  site readiness : first plot beacon rises, survey stakes and outline appear
- *   0.34 - 0.68  erection       : second plot, steel members float into a stack
- *   0.68 - 1.00  first dispatch : route reaches the third plot, the truck arrives at the dock ring
+ *   0.00 - 0.34  site readiness : first plot beacon rises, survey stakes, footings and ANCHOR BOLTS drop into place
+ *   0.34 - 0.68  erection       : second plot, six real PEB members (tapered rafters, columns, Z-purlins) float into a stack
+ *   0.68 - 1.00  first dispatch : the truck arrives; a ~1 s burst of SELF-DRILLING BOLTS seats into the crates, which then load onto the truck
  * Procedural only: no photos, no models, no textures.
  */
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -16,7 +17,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const C = { ink: 0x0b2236, teal: 0x0fb5a3, tealDeep: 0x0b7f73, steel: 0x7d93a3 };
 const MS_T = [0.1, 0.5, 0.9]; // where the three milestones sit along the route
 
-export function createVapiScene(canvas, { lowPower = false } = {}) {
+export function createVapiScene(canvas, { lowPower = false, reduce = false } = {}) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, alpha: true, powerPreference: "high-performance" });
@@ -97,22 +98,97 @@ export function createVapiScene(canvas, { lowPower = false } = {}) {
   });
   ms.forEach((m) => m.g.add(m.props));
 
-  // 0: survey stakes + outline square
+  /* ---------- tiny builders: every kit is merged into ONE vertex-coloured mesh (cheap, also on phones) */
+  const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _one = new THREE.Vector3(1, 1, 1);
+  const partM = (geo, color, matrix) => {
+    const g = geo.index ? geo.toNonIndexed() : geo.clone();
+    g.deleteAttribute("uv"); g.applyMatrix4(matrix);
+    const col = new THREE.Color(color), n = g.attributes.position.count, arr = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { arr[i * 3] = col.r; arr[i * 3 + 1] = col.g; arr[i * 3 + 2] = col.b; }
+    g.setAttribute("color", new THREE.BufferAttribute(arr, 3));
+    return g;
+  };
+  const part = (geo, color, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => partM(geo, color, _m.compose(_p.set(x, y, z), _q.setFromEuler(_e.set(rx, ry, rz)), _one));
+  const between = (a, b, r, color) => { // thin round bar from a to b
+    const d = new THREE.Vector3().subVectors(b, a), len = d.length();
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+    return partM(new THREE.CylinderGeometry(r, r, len, 6), color, new THREE.Matrix4().compose(new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5), q, _one));
+  };
+  const kit = (parts) => mergeGeometries(parts);
+  const vcMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.15 });
+  const K = { frame: 0x1f58a8, plate: 0x9fb0ba, light: 0xdfe6ea, brace: 0x2b3b47, nut: 0x16303f, rod: 0xe3eaee, washer: 0xaebbc4, concrete: 0xc9d0d4, sheet: 0xf3f7f9 };
+  const easeOutBack = (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
+  const BAYS = [3, 0, -3]; // footing stations along the future building (z)
+
+  /* ===== 0 · SITE READINESS: survey stakes + outline, concrete footings with ANCHOR BOLTS ===== */
   const stakes = [];
-  [[-3.6, -3.6], [3.6, -3.6], [3.6, 3.6], [-3.6, 3.6]].forEach(([x, z]) => {
-    const s = new THREE.Mesh(new THREE.ConeGeometry(0.28, 2.4, 6), new THREE.MeshStandardMaterial({ color: 0xf2a33a, roughness: 0.5 })); s.position.set(x, 1.5, z); s.rotation.x = Math.PI; ms[0].props.add(s); stakes.push(s);
+  const OUT = 4.9;
+  [[-OUT, -OUT], [OUT, -OUT], [OUT, OUT], [-OUT, OUT]].forEach(([x, z]) => {
+    const st = new THREE.Mesh(new THREE.ConeGeometry(0.28, 2.4, 6), new THREE.MeshStandardMaterial({ color: 0xf2a33a, roughness: 0.5 })); st.position.set(x, 1.5, z); st.rotation.x = Math.PI; ms[0].props.add(st); stakes.push(st);
   });
-  const outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-3.6, -3.6], [3.6, -3.6], [3.6, 3.6], [-3.6, 3.6]].map(([x, z]) => new THREE.Vector3(x, 0.5, z))), new THREE.LineBasicMaterial({ color: C.ink })); ms[0].props.add(outline);
-  // 1: floating stack of steel members that rotate slowly
-  const beams = [];
-  for (let i = 0; i < 6; i++) {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.34, 0.9), new THREE.MeshStandardMaterial({ color: C.steel, metalness: 0.7, roughness: 0.3, emissive: C.teal, emissiveIntensity: 0.0 }));
-    b.userData = { i }; ms[1].props.add(b); beams.push(b);
-  }
-  // 2: dock ring + crates
+  ms[0].props.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-OUT, -OUT], [OUT, -OUT], [OUT, OUT], [-OUT, OUT]].map(([x, z]) => new THREE.Vector3(x, 0.5, z))), new THREE.LineBasicMaterial({ color: C.ink })));
+  const WH = 3.0; // half width of the PEB (columns at x = +-WH)
+  const pedGeo = kit([part(new THREE.BoxGeometry(1.5, 0.3, 1.5), K.concrete)]);
+  const anchorGeo = kit([ // one anchor bolt: threaded rod, washer, double nut (origin = top of the footing)
+    part(new THREE.CylinderGeometry(0.1, 0.1, 1.7, 10), K.rod, 0, 0.85, 0),
+    part(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 12), K.washer, 0, 0.55, 0),
+    part(new THREE.CylinderGeometry(0.24, 0.24, 0.24, 6), K.nut, 0, 0.7, 0),
+    part(new THREE.CylinderGeometry(0.24, 0.24, 0.24, 6), K.nut, 0, 0.95, 0),
+  ]);
+  const footings = [];
+  [-WH, WH].forEach((x) => BAYS.slice().reverse().forEach((z) => {
+    const g = new THREE.Group(); g.position.set(x, 0.5, z);
+    const ped = new THREE.Mesh(pedGeo, vcMat); g.add(ped);
+    const bolts = [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]].map(([dx, dz]) => { const b = new THREE.Mesh(anchorGeo, vcMat); b.position.set(dx, 0.15, dz); g.add(b); return b; });
+    ms[0].props.add(g); footings.push({ g, ped, bolts });
+  }));
+
+  /* ===== 1 · ERECTION: the six floating bars are real PEB members (tapered I-section rafters, I-section columns, Z-purlins) ===== */
+  const BL = 7.5; // member length
+  const member = (parts, A, B, dA, dB, fw = 0.34, color = K.frame) => { // tapered I-section: web plate + two flanges
+    const d = new THREE.Vector2(B[0] - A[0], B[1] - A[1]).normalize(), n = new THREE.Vector2(-d.y, d.x);
+    const p1 = [A[0] + n.x * dA / 2, A[1] + n.y * dA / 2], p2 = [B[0] + n.x * dB / 2, B[1] + n.y * dB / 2], p3 = [B[0] - n.x * dB / 2, B[1] - n.y * dB / 2], p4 = [A[0] - n.x * dA / 2, A[1] - n.y * dA / 2];
+    parts.push(part(new THREE.ExtrudeGeometry(new THREE.Shape([p1, p2, p3, p4].map(([x, y]) => new THREE.Vector2(x, y))), { depth: 0.07, bevelEnabled: false }), color, 0, 0, -0.035));
+    [[p1, p2], [p4, p3]].forEach(([a, b]) => parts.push(part(new THREE.BoxGeometry(Math.hypot(b[0] - a[0], b[1] - a[1]), 0.07, fw), color, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0, 0, 0, Math.atan2(b[1] - a[1], b[0] - a[0]))));
+  };
+  const endPlate = (parts, x, d) => { // bolted end plate with a 4-bolt group
+    const sg = Math.sign(x);
+    parts.push(part(new THREE.BoxGeometry(0.08, d + 0.16, 0.54), K.plate, x, 0, 0));
+    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([sy, sz]) => parts.push(part(new THREE.CylinderGeometry(0.065, 0.065, 0.09, 6), K.nut, x + sg * 0.07, sy * (d / 2 - 0.02), sz * 0.18, 0, 0, Math.PI / 2)));
+  };
+  const iBeam = (dA, dB) => { const p = []; member(p, [-BL / 2, 0], [BL / 2, 0], dA, dB, 0.52); endPlate(p, -BL / 2, dA); endPlate(p, BL / 2, dB); return kit(p); };
+  const zPurlin = () => { // Z-section with lips and punched bolt holes
+    const p = [], d = 0.66, f = 0.28;
+    p.push(part(new THREE.BoxGeometry(BL, d, 0.04), K.light, 0, 0, 0));
+    p.push(part(new THREE.BoxGeometry(BL, 0.04, f), K.light, 0, d / 2, f / 2));
+    p.push(part(new THREE.BoxGeometry(BL, 0.04, f), K.light, 0, -d / 2, -f / 2));
+    p.push(part(new THREE.BoxGeometry(BL, 0.13, 0.04), K.light, 0, d / 2 - 0.065, f));
+    p.push(part(new THREE.BoxGeometry(BL, 0.13, 0.04), K.light, 0, -d / 2 + 0.065, -f));
+    for (let i = 0; i < 6; i++) p.push(part(new THREE.CylinderGeometry(0.075, 0.075, 0.05, 8), K.nut, -BL / 2 + 0.9 + i * 1.14, 0, 0, Math.PI / 2, 0, 0));
+    return kit(p);
+  };
+  const barGeos = [iBeam(0.86, 0.42), zPurlin(), iBeam(0.62, 0.62), zPurlin(), iBeam(0.86, 0.42), zPurlin()]; // rafter, purlin, column, purlin, rafter, purlin
+  const beams = barGeos.map((g, i) => {
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.15, emissive: C.teal, emissiveIntensity: 0 });
+    const b = new THREE.Mesh(g, mat); b.userData = { i }; ms[1].props.add(b); return b;
+  });
+
+  /* ===== 2 · FIRST DISPATCH: crates + SELF-DRILLING BOLTS (a ~1 s burst), then the crates load onto the truck ===== */
+  const sdsGeo = kit([ // self-drilling screw (origin = underside of the washer, shaft points down)
+    part(new THREE.CylinderGeometry(0.28, 0.28, 0.05, 12), K.nut, 0, 0.025, 0),
+    part(new THREE.CylinderGeometry(0.22, 0.22, 0.16, 6), K.rod, 0, 0.13, 0),
+    part(new THREE.CylinderGeometry(0.085, 0.085, 0.8, 8), K.washer, 0, -0.4, 0),
+    ...[-0.15, -0.3, -0.45, -0.6, -0.75].map((y) => part(new THREE.TorusGeometry(0.095, 0.022, 5, 10), K.rod, 0, y, 0, Math.PI / 2, 0, 0)),
+    part(new THREE.ConeGeometry(0.085, 0.24, 8), K.rod, 0, -0.92, 0, Math.PI, 0, 0),
+  ]);
   const crates = [];
   [[-2, -1.6], [0.4, -1.6], [-2, 1], [0.4, 1], [-0.8, -0.3]].forEach(([x, z], i) => {
-    const c = new THREE.Mesh(new THREE.BoxGeometry(1.8, i === 4 ? 1.6 : 1.1, 1.8), new THREE.MeshStandardMaterial({ color: i === 4 ? C.teal : 0xffffff, roughness: 0.5 })); c.position.set(x, 0.9, z); ms[2].props.add(c); crates.push(c);
+    const h = i === 4 ? 1.6 : 1.1;
+    const c = new THREE.Mesh(new THREE.BoxGeometry(1.8, h, 1.8), new THREE.MeshStandardMaterial({ color: i === 4 ? C.teal : 0xffffff, roughness: 0.5 }));
+    c.position.set(x, 0.9, z); ms[2].props.add(c);
+    c.userData.home = c.position.clone(); c.userData.top = h / 2;
+    c.userData.bolts = [[-0.45, -0.35], [0.45, 0.35]].map(([dx, dz]) => { const b = new THREE.Mesh(sdsGeo, vcMat); b.position.set(dx, h / 2, dz); b.visible = false; c.add(b); return b; });
+    crates.push(c);
   });
 
   /* ---------- truck */
@@ -150,7 +226,8 @@ export function createVapiScene(canvas, { lowPower = false } = {}) {
     camera.updateProjectionMatrix();
   }
 
-  let tClock = 0, look = new THREE.Vector3(), prevU = 0, wheelRot = 0;
+  let tClock = 0, look = new THREE.Vector3(), prevU = 0, wheelRot = 0, dispatchT = -1;
+  const cargoLocal = new THREE.Vector3();
   const tmp = new THREE.Vector3(), tan = new THREE.Vector3(), wv = new THREE.Vector3();
   function update(p, dt = 0.016) {
     tClock += dt;
@@ -174,15 +251,40 @@ export function createVapiScene(canvas, { lowPower = false } = {}) {
       m.ring.material.color.setHex(u >= m.t ? C.teal : C.ink);
       m.ring.scale.setScalar(1 + (u >= m.t ? 0.04 * Math.sin(tClock * 3) : 0));
     });
+    /* 1 · site readiness: stakes, then footings, then anchor bolts drop onto the footings */
     stakes.forEach((s, i) => { const k = seg(u, 0.02 + i * 0.015, 0.1 + i * 0.015); s.position.y = lerp(9, 1.2, k); s.visible = k > 0; });
+    footings.forEach((f, j) => {
+      const kf = seg(u, 0.04 + j * 0.012, 0.09 + j * 0.012);
+      f.ped.visible = kf > 0; f.ped.scale.y = Math.max(kf, 1e-3); f.ped.position.y = -0.15 + 0.15 * kf;
+      f.bolts.forEach((b, bi) => { const kb = seg(u, 0.07 + (j * 4 + bi) * 0.004, 0.11 + (j * 4 + bi) * 0.004); b.visible = kb > 0; b.position.y = 0.15 + (1 - kb) * 5; b.rotation.y = (1 - kb) * 10; });
+    });
+    /* 2 · erection: the PEB members float down into a slowly turning stack */
     beams.forEach((b, i) => {
       const k = seg(u, 0.4 + i * 0.02, 0.52 + i * 0.02);
       b.visible = k > 0;
-      b.position.set(0, lerp(14, 1.4 + i * 0.85, k), 0);
+      b.position.set(0, lerp(14, 1.5 + i * 1.0, k), 0);
       b.rotation.y = i * 0.42 + tClock * 0.35;
       b.material.emissiveIntensity = (1 - k) * 0.9;
     });
-    crates.forEach((c, i) => { const k = seg(u, 0.84 + i * 0.015, 0.95 + i * 0.015); c.visible = k > 0; c.scale.setScalar(Math.max(k, 1e-3)); });
+    /* 3 · dispatch: a one-shot ~1.1 s burst, driven by time (not scroll), re-armed when the user scrolls back */
+    if (u < 0.84) dispatchT = -1; else if (u >= 0.9 && dispatchT < 0 && !reduce) dispatchT = 0;
+    if (dispatchT >= 0) dispatchT += dt;
+    const playing = dispatchT >= 0 && !reduce;
+    if (playing) { truck.updateMatrixWorld(true); ms[2].g.updateMatrixWorld(true); cargoLocal.set(0, 3.8, 7.9); truck.localToWorld(cargoLocal); ms[2].props.worldToLocal(cargoLocal); }
+    crates.forEach((c, i) => {
+      const k = seg(u, 0.78 + i * 0.012, 0.86 + i * 0.012);
+      c.visible = k > 0; c.scale.setScalar(Math.max(k, 1e-3)); c.position.copy(c.userData.home);
+      c.userData.bolts.forEach((b, bi) => {
+        const n = i * 2 + bi, t = reduce ? 1 : clamp((dispatchT - n * 0.03) / 0.26);
+        b.visible = reduce ? k > 0.5 : (dispatchT >= 0 && t > 0);
+        b.position.y = c.userData.top + (1 - t) * (1 - t) * 4.5; // falls, then bites in and slows
+        b.rotation.y = reduce ? 0 : Math.min(Math.max(dispatchT - n * 0.03, 0), 0.26) * 55; // spinning like a drill
+      });
+      if (playing) {
+        const tc = clamp((dispatchT - 0.5 - i * 0.05) / 0.38);
+        if (tc > 0) { const e = smooth(tc); c.position.lerpVectors(c.userData.home, cargoLocal, e); c.position.y += Math.sin(Math.PI * tc) * 3; c.scale.setScalar(lerp(1, 0.4, e)); c.visible = tc < 1; }
+      }
+    });
 
     dust.rotation.y = tClock * 0.02;
     const dp = dgeo.attributes.position;

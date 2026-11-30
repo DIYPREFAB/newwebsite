@@ -78,23 +78,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/about-us/company-overview",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/about-us/our-vision-mission",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/about-us/sustainability-eco-friendly-initiatives",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/about-us/manufacturing-process",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/production-plant",
+      "source": "/plan-in-vapi",
       "destination": "/index.html"
     },
     {
@@ -102,71 +86,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/product-services/diy-prefab-kits",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/diy-prefab-kits/home-kit",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/diy-prefab-kits/office-workspaces",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/diy-prefab-kits/storage-warehousing",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/diy-prefab-kits/farmhouses-cottages",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/wall-roofing-solutions",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/wall-roofing-solutions/fiber-cement-boards",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/wall-roofing-solutions/sandwich-panels",
-      "destination": "/index.html"
-    },
-    {
       "source": "/product-services/wall-roofing-solutions/steel-metal-roofing",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/portable-structures",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/portable-structures/site-office",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/portable-structures/security-cabins",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/portable-structures/mobile-homes",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/accessories-customization",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/accessories-customization/doors-windows",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/accessories-customization/insulation-materials",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/product-services/accessories-customization/electrical-plumbing-add-ons",
       "destination": "/index.html"
     },
     {
@@ -202,18 +122,6 @@
       "destination": "/index.html"
     },
     {
-      "source": "/blog-news/industry-trends",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/blog-news/construction-tips-tricks",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/blog-news/sustainability-in-prefab",
-      "destination": "/index.html"
-    },
-    {
       "source": "/careers",
       "destination": "/index.html"
     },
@@ -222,15 +130,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/careers/work-culture",
-      "destination": "/index.html"
-    },
-    {
       "source": "/contact-us",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/contact-us/inquiry-form",
       "destination": "/index.html"
     },
     {

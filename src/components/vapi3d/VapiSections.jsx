@@ -94,7 +94,7 @@ export default function VapiSections() {
     const canvas = rootEl.querySelector(".vp-gl");
     const heroEl = rootEl.querySelector(".vp-hero");
     const coarse = matchMedia("(pointer: coarse)").matches;
-    const sc = canvas ? createVapiScene(canvas, { lowPower: coarse || innerWidth < 760 }) : null;
+    const sc = canvas ? createVapiScene(canvas, { lowPower: coarse || innerWidth < 760, reduce }) : null;
     if (!sc) heroEl.classList.add("vp-nogl");
     let visible = true, hudStage = -1, hudFrames = -1, offScene = () => {};
     const stepEls = Array.from(rootEl.querySelectorAll(".vp-hud li"));
