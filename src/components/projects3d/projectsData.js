@@ -12,6 +12,16 @@ const BS = (n) => `/images/banswara/${n}.webp`; // Banswara Syntex site photos
 const AS = (n) => `/images/assure/${n}.webp`; // Assure Buildcon site photos
 const RS = (n) => `/images/rswm/${n}.webp`; // RSWM Limited (Lodha) photos
 
+// ---------------------------------------------------------------------------------------------------------------
+// TEMPORARILY HIDDEN CLIENTS
+// A client listed here is hidden from the Projects page (featured cards, case studies, testimonials, hero count) and
+// its detail page (the URL redirects back to the list). Nothing is deleted: the full data below is untouched.
+// To bring a project back, remove its name from this list (and restore the SEO text noted in routeMeta.js).
+const HIDDEN_CLIENTS = ["Banswara Syntex Limited"];
+const isVisible = (x) => !HIDDEN_CLIENTS.includes(x.client);
+// keep "01, 02, 03..." in sequence after hiding so there is no gap
+const renumber = (list) => list.map((x, i) => ({ ...x, n: String(i + 1).padStart(2, "0") }));
+
 export const NAV_SECTIONS = [
   { id: "projects", n: "01", label: "Featured projects" },
   { id: "cases", n: "02", label: "Case studies" },
@@ -49,7 +59,7 @@ export const PROJECTS_HEAD = {
   text: "Selected projects from our recent work, each one engineered, fabricated and delivered by one team. Open any project for its scope, specifications and completion record.",
 };
 
-export const PROJECTS = [
+const ALL_PROJECTS = [
   {
     id: "wonder",
     logo: "/images/clients/wonder-cement.png",
@@ -321,6 +331,7 @@ export const PROJECTS = [
     meta: [[ "Client", "RSWM Limited (Lodha)" ], [ "Purchase Order", "25 June – 24 October 2024" ]],
   },
 ];
+export const PROJECTS = renumber(ALL_PROJECTS.filter(isVisible));
 
 export const CASES_HEAD = {
   tag: "02 · Case Studies",
@@ -329,7 +340,7 @@ export const CASES_HEAD = {
   text: "The same coordinated path, a different brief each time. Here is how each project went from purchase order to a working building.",
 };
 
-export const CASES = [
+const ALL_CASES = [
   {
     n: "01",
     client: "Wonder Cement Limited",
@@ -401,6 +412,7 @@ export const CASES = [
     ],
   },
 ];
+export const CASES = renumber(ALL_CASES.filter(isVisible));
 
 export const APPROACH = {
   tag: "03 · Our Project Approach",
@@ -429,7 +441,7 @@ export const TESTIMONIALS_HEAD = {
 // `tag`    : optional eyebrow text on the photo (default "Documented client confirmation").
 // `carousel: false` hides an entry from the carousel (its project sheet still uses it).
 // `letter` : URL of the scanned completion letter / certificate (PDF or image). Opens in a new tab; leave "" to show it as a plain, non-clickable row.
-export const TESTIMONIALS = [
+const ALL_TESTIMONIALS = [
   {
     client: "Wonder Cement Limited",
     project: "Prefabricated Steel Parking Shed",
@@ -486,6 +498,7 @@ export const TESTIMONIALS = [
     letter: "",
   },
 ];
+export const TESTIMONIALS = ALL_TESTIMONIALS.filter(isVisible);
 
 export const CTA = {
   tag: "Let’s build what’s next",
