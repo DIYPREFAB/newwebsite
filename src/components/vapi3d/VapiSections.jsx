@@ -147,9 +147,9 @@ export default function VapiSections() {
     const mm = gsap.matchMedia(rootEl);
     if (!reduce) {
       mm.add(
-        { pin: "(min-width: 761px) and (min-height: 560px)", fine: "(pointer: fine)", lg: "(min-width: 1101px)" },
+        { all: "(min-width: 0px)", pin: "(min-height: 480px)", lg: "(min-width: 1101px)" }, // "all" always matches: matchMedia never runs its callback on a phone otherwise
         (c) => {
-          const { pin, fine, lg } = c.conditions;
+          const { pin, lg } = c.conditions;
           const k = lg ? 1 : 0.65; // motion strength scales with the screen, nothing is switched off
           const $ = (s) => gsap.utils.toArray(s, rootEl);
 
@@ -187,7 +187,7 @@ export default function VapiSections() {
             const ring = $(".vp-ring")[0];
             const panels = $(".vp-panel");
             const steps = $(".vp-step");
-            const R = Math.min(560, innerWidth * 0.34);
+            const R = innerWidth > 760 ? Math.min(560, innerWidth * 0.34) : Math.round(Math.min(innerWidth * 0.84, 440) * 1.1); // same ring proportions on phones
             gsap.set(ring, { transformOrigin: `50% 50% ${-R}px` });
             panels.forEach((p, i) => gsap.set(p, { rotationY: i * 120, transformOrigin: `50% 50% ${-R}px` }));
             const setOn = (n) => { panels.forEach((p, i) => p.classList.toggle("is-on", i === n)); steps.forEach((s, i) => s.classList.toggle("is-on", i === n)); };

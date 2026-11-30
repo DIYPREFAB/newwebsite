@@ -14,6 +14,134 @@ export const KINDS = {
 };
 
 const posts = [
+  /* ------------------------------------------------------------------ 28 Nov: Podcast rapid fire with Viral Jasu Bhai ------------ */
+  {
+    id: "viral-jasu-bhai-rapid-fire",
+    slug: "viral-jasu-bhai-on-getting-peb-projects-right-plan-before-you-build",
+    kind: "briefing",
+    title: "Plan before you build: Viral Jasu Bhai on getting PEB projects right",
+    seoTitle: "Plan Before You Build: Viral Jasu Bhai on Getting PEB Projects Right",
+    seoDescription:
+      "In a rapid-fire round on the DIYPREFAB podcast, veteran industrial expert Viral Jasu Bhai explains the causes of PEB delays, cost surprises and rework, and how to choose the right vendor.",
+    dek: "In a five-minute rapid-fire round on the DIYPREFAB podcast, veteran industrial expert Mr. Viral Jasu Bhai answered six questions on delays, cost, rework, vendors and factory building. His answer kept returning to planning and the right partner.",
+    publishedAt: "2026-11-28T18:00:00+05:30",
+    sourceLine: "DIYPREFAB Podcast, Rapid Fire Questionnaire with Mr. Viral Jasu Bhai",
+    tags: ["Viral Jasu Bhai", "Podcast", "PEB planning", "Vendor selection", "Tekla detailing", "Rapid fire"],
+    cover: "/images/blog/viral-jasu-bhai-rapid-fire.png",
+    coverAlt:
+      "Illustration of six numbered markers along a line labelled delay, cost, rework, vendor, one fix and factory, representing the six rapid-fire questions. Not a photograph.",
+    blocks: [
+      {
+        t: "p",
+        text: "When PEB projects run into trouble, the usual explanations are steel prices, site conditions or weather. Mr. Viral Jasu Bhai, a veteran industrial expert, points to a different cause. In a five-minute rapid-fire round on the DIYPREFAB podcast covering delays, cost, rework, vendors and factory building, Viral Jasu Bhai returned to the same conclusion each time: the outcome of a project is decided long before the first column is erected.[1]",
+      },
+      {
+        t: "p",
+        text: "The answers were direct, and they reflect the perspective of a veteran industrial expert. Each question received a clear position and a practical reason. This article sets out those positions and explains why they matter to anyone commissioning or managing a steel building.",
+      },
+      { t: "figure", id: "podcast-recording" },
+      {
+        t: "note",
+        title: "In Viral Jasu Bhai’s words",
+        text: "“It is always better to spend three months in designing and planning, rather than jumping into execution and then planning.”",
+      },
+      { t: "h2", id: "six-answers", text: "The six answers at a glance" },
+      {
+        t: "ul",
+        items: [
+          "**Delay:** schedules slip at the planning stage, not on site.",
+          "**Cost:** surprises come from variations and modifications that were not optimised for the building.",
+          "**Rework:** Tekla modelling and detailing must be precise, and the fabricated weight must match the model.",
+          "**Vendor selection:** execution strategy and sequencing matter more than price per kg.",
+          "**The one industry fix:** select vendors that are technically and commercially competent end to end.",
+          "**First decision for a new factory:** select the right vendor, then plan and visualise the building.",
+        ],
+      },
+      { t: "h2", id: "delay", text: "1. Delay: the problem begins at planning" },
+      {
+        t: "p",
+        text: "Asked at which stage a PEB deadline first slips, Viral Jasu Bhai did not name fabrication or erection. The answer was planning. A project that moves into execution without a settled plan pays for it later through clarifications, revisions and re-sequencing, and this is where schedule is lost.",
+      },
+      {
+        t: "p",
+        text: "Planning therefore needs to be treated as a proper phase with defined deliverables, not as an activity carried out in parallel with execution.",
+      },
+      { t: "h2", id: "cost", text: "2. Cost: optimise the building, not the individual change" },
+      {
+        t: "p",
+        text: "The gap between quotation and final bill is a familiar frustration for clients. Variations and modifications are the main source. Any change after the quote, whether to layout, loads, openings or accessories, adds cost, and late changes cost the most.",
+      },
+      {
+        t: "p",
+        text: "The recommendation is not to avoid change altogether. Variations and modifications should be optimised for the building as a whole. This is why Viral Jasu Bhai places such weight on up-front design: three months of planning costs far less than correcting a project that has already started.",
+      },
+      { t: "h2", id: "rework", text: "3. Rework: precision in Tekla, and a model that matches reality" },
+      {
+        t: "p",
+        text: "On rework, the focus was on detailing. Tekla modelling and detailing must be precise, and the test is simple to state but demanding to meet: the material that is finally fabricated must match, in weight, what the model specifies.",
+      },
+      {
+        t: "p",
+        text: "A further gap was highlighted. Between the preparation of GA (general arrangement) drawings and the building of the Tekla model, considerable differences often arise. That is where rework begins. Reconciling the two before release for fabrication, and treating model weight against fabricated weight as a standing check, prevents corrections on the shop floor and on site.",
+      },
+      { t: "h2", id: "vendor-selection", text: "4. Vendor selection: “Every vendor is the same”" },
+      {
+        t: "p",
+        text: "When two quotes carry the same price per kg, what should be examined first? Track record, followed by something more specific. As Viral Jasu Bhai put it, every vendor is the same on rate; the difference comes in the execution strategy and in the selection of the erection vendor.",
+      },
+      {
+        t: "p",
+        text: "The preferred choice is the vendor that is strong in execution and sequencing, one that understands how the work will actually be sequenced and carried out on site. Asking each vendor how erection would be sequenced, and who will run the site, is more revealing than comparing rates.",
+      },
+      { t: "h2", id: "one-fix", text: "5. The one fix: competent vendors, end to end" },
+      {
+        t: "p",
+        text: "Given the opportunity to change a single process in the PEB industry, the choice was vendor selection. Vendors should be chosen on performance analysis that includes commercial competency, so that the vendor is technically and commercially capable from start to finish.",
+      },
+      {
+        t: "p",
+        text: "A financial benchmark was also given. A vendor needs the bandwidth to take on an order and see it through, and for that, at least 50–60% cash should be reserved against the order. A vendor that cannot fund the work will slow it down, however strong the engineering.",
+      },
+      { t: "h2", id: "building-a-factory", text: "6. The signature question: building a factory" },
+      {
+        t: "p",
+        text: "The DIYPREFAB signature question asked: if you had to build a factory yourself today, what would the first decision be? The answer was the correct vendor selection. Everything that follows, from planning to execution, depends on who is chosen to deliver it. Once the right vendor is in place, the next step is to decide what kind of building the factory should be and to plan it properly.",
+      },
+      {
+        t: "p",
+        text: "This links back to the opening theme. Good outcomes depend on early, well-considered decisions, and the choice of partner is one of the most important of them.",
+      },
+      { t: "h2", id: "key-takeaways", text: "Key takeaways" },
+      {
+        t: "ul",
+        items: [
+          "**Plan before you execute.** Time invested in design and conceptualisation is cheaper than time spent on correction.",
+          "**Be exact in the model.** Tekla detailing and GA drawings are the source of truth for fabrication.",
+          "**Choose partners on capability and execution,** not only on rate per kg.",
+        ],
+      },
+      {
+        t: "p",
+        text: "Related reading: [Check the material evidence at receiving](/blog/steel-material-certificates-receiving-checklist).",
+      },
+      {
+        t: "p",
+        text: "DIYPREFAB works with owners from concept through design, fabrication, supply and erection of modular steel buildings. If you are scoping an industrial building or a factory, start with the planning conversation, and with the selection of the right partner.",
+      },
+    ],
+    sources: [
+      {
+        n: 1,
+        title: "DIYPREFAB Podcast: Rapid Fire Questionnaire with Mr. Viral Jasu Bhai",
+        meta: "Company record of the recorded conversation. Statements are paraphrased and translated from Hindi–English.",
+      },
+    ],
+    sourceNote:
+      "Views are those expressed by Mr. Viral Jasu Bhai in the podcast conversation. Quotes are translated from Hindi–English. The 50–60% cash reserve is a benchmark stated in conversation, not a DIYPREFAB policy or a contractual figure.",
+    cta: { label: "Discuss your project", to: "/contact-us" },
+    next: "from-vapi-to-silvassa-olive-realspace-6000-sqm-warehouse-expansion",
+  },
+
   /* ------------------------------------------------------------------ 20 Nov: Olive Realspace and Silvassa expansion story ------------ */
   {
     id: "olive-realspace-silvassa",
