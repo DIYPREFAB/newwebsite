@@ -174,31 +174,6 @@ function ProjectCard({ p, i, onOpen, hidden }) {
   );
 }
 
-/* Wonder Cement: the footprint drawn to scale from the two real dimensions (48.8 m x 45 m) */
-function PlanSketch({ plan, area }) {
-  const SX = 250 / plan.w;
-  const w = plan.w * SX;
-  const h = plan.l * SX;
-  const x0 = 76;
-  const y0 = 54;
-  return (
-    <svg className="pj-plan" viewBox={`0 0 380 ${y0 + h + 24}`} role="img" aria-label={`Plan view to scale: ${plan.w} m wide by ${plan.l} m long, ${area}`}>
-      <defs>
-        <pattern id="pj-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <path d="M0 0V10" stroke="currentColor" strokeOpacity=".22" strokeWidth="1" />
-        </pattern>
-      </defs>
-      <rect className="pj-plan-fill" x={x0} y={y0} width={w} height={h} fill="url(#pj-hatch)" />
-      <rect className="dr" pathLength="1" x={x0} y={y0} width={w} height={h} fill="none" stroke="currentColor" strokeWidth="2.4" />
-      <path className="dr dim" pathLength="1" d={`M${x0} ${y0 - 20}H${x0 + w}M${x0} ${y0 - 27}V${y0 - 13}M${x0 + w} ${y0 - 27}V${y0 - 13}`} fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <path className="dr dim" pathLength="1" d={`M${x0 - 22} ${y0}V${y0 + h}M${x0 - 29} ${y0}H${x0 - 15}M${x0 - 29} ${y0 + h}H${x0 - 15}`} fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <text className="pj-plan-t" x={x0 + w / 2} y={y0 - 28} textAnchor="middle">{plan.w} m</text>
-      <text className="pj-plan-t" x={x0 - 34} y={y0 + h / 2} textAnchor="middle" transform={`rotate(-90 ${x0 - 34} ${y0 + h / 2})`}>{plan.l} m</text>
-      <text className="pj-plan-a" x={x0 + w / 2} y={y0 + h / 2 + 5} textAnchor="middle">{area}</text>
-    </svg>
-  );
-}
-
 /* =====================================================================
    Project sheet: opens out of the card, then every detail scrolls in parallax.
    ===================================================================== */
@@ -228,8 +203,6 @@ function Sheet({ index, onClose, onSwitch, onTalk, lenisRef }) {
   };
 
   const facts = [...p.meta, ["Location", p.location], ...(rec ? [["Completion record", `${rec.doc}, ${rec.date}`]] : [])];
-  const totalSpec = p.specs.find(([l]) => /total/i.test(l));
-  const totalNum = totalSpec ? parseFloat(totalSpec[1].replace(/,/g, "")) : 0;
 
   const requestClose = () => {
     if (closing.current) return;
@@ -536,88 +509,34 @@ function Sheet({ index, onClose, onSwitch, onTalk, lenisRef }) {
               <span className="pj-sp-cnt"><b>{pad2(p.specs.length)}</b>key figures</span>
             </div>
 
-            {p.specMode === "plan" && (
-              <div className="pj-sp-plan">
-                <div className="pj-bp">
-                  <i className="pj-bp-c a" aria-hidden="true" /><i className="pj-bp-c b" aria-hidden="true" /><i className="pj-bp-c c" aria-hidden="true" /><i className="pj-bp-c d" aria-hidden="true" />
-                  <span className="pj-bp-tag">Plan view</span>
-                  <span className="pj-bp-tag pj-bp-tag--r">Drawn to scale</span>
-                  <i className="pj-bp-scan" aria-hidden="true" />
-                  <PlanSketch plan={p.plan} area={p.area} />
-                </div>
-                <div className="pj-figs">
-                  {figs.map((f, i) => (
-                    <div className="pj-fig" key={f.label}>
-                      <span className="pj-fig-i" aria-hidden="true">{pad2(i + 1)}</span>
-                      <span className="pj-fig-l">{f.label}</span>
-                      <FigN raw={f.value} />
-                    </div>
+            {/* one layout for every project: logo + share bars on the blueprint panel, key figures beside it */}
+            <div className="pj-sp-plan">
+              <div className="pj-bp pj-bp--share">
+                <i className="pj-bp-c a" aria-hidden="true" /><i className="pj-bp-c b" aria-hidden="true" /><i className="pj-bp-c c" aria-hidden="true" /><i className="pj-bp-c d" aria-hidden="true" />
+                <span className="pj-bp-tag">{p.share.tag}</span>
+                <span className="pj-bp-tag pj-bp-tag--r">{p.share.tagR}</span>
+                <i className="pj-bp-scan" aria-hidden="true" />
+                {p.logo && <img className="pj-bp-logo" src={p.logo} alt={`${p.client} logo`} loading="lazy" decoding="async" draggable="false" style={p.logoBg && p.logoBg.toLowerCase() !== "#ffffff" ? { background: p.logoBg, padding: "14px 22px", borderRadius: 8, mixBlendMode: "normal" } : undefined} />}
+                <ul className="pj-bars" aria-label={p.share.label}>
+                  {p.share.bars.map((b) => (
+                    <li className="pj-bar" key={b.name}>
+                      <span className="pj-bar-n">{b.name}</span>
+                      <em>{b.value}</em>
+                      <span className="pj-bar-t"><i className="pj-bar-f" style={{ width: `${b.pct}%` }} /></span>
+                    </li>
                   ))}
-                </div>
-              </div>
-            )}
-
-            {p.specMode === "share" && (
-              <div className="pj-sp-plan">
-                <div className="pj-bp pj-bp--share">
-                  <i className="pj-bp-c a" aria-hidden="true" /><i className="pj-bp-c b" aria-hidden="true" /><i className="pj-bp-c c" aria-hidden="true" /><i className="pj-bp-c d" aria-hidden="true" />
-                  <span className="pj-bp-tag">Roof replacement</span>
-                  <span className="pj-bp-tag pj-bp-tag--r">Share of {totalSpec ? totalSpec[1] : "total area"}</span>
-                  <i className="pj-bp-scan" aria-hidden="true" />
-                  {p.logo && <img className="pj-bp-logo" src={p.logo} alt={`${p.client} logo`} loading="lazy" decoding="async" draggable="false" />}
-                  <ul className="pj-bars" aria-label="Roof sheet area of each mill, as a share of the total">
-                    {p.buildings.map((b) => {
-                      const a = parseFloat(b.area.replace(/,/g, ""));
-                      return (
-                        <li className="pj-bar" key={b.name}>
-                          <span className="pj-bar-n">{b.name}</span>
-                          <em>{b.area}</em>
-                          <span className="pj-bar-t"><i className="pj-bar-f" style={{ width: `${(a / totalNum) * 100}%` }} /></span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-                <div className="pj-figs">
-                  {figs.map((f, i) => (
-                    <div className="pj-fig" key={f.label}>
-                      <span className="pj-fig-i" aria-hidden="true">{pad2(i + 1)}</span>
-                      <span className="pj-fig-l">{f.label}</span>
-                      <FigN raw={f.value} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {p.specMode === "bars" && (
-              <div className="pj-sp-bars">
-                {totalSpec && (
-                  <div className="pj-fig pj-fig--total">
-                    <span className="pj-fig-l">{totalSpec[0]}</span>
-                    <FigN raw={totalSpec[1]} />
-                  </div>
-                )}
-                <ul className="pj-bars" aria-label="Area of each building, as a share of the total">
-                  {p.buildings.map((b) => {
-                    const a = parseFloat(b.area.replace(/,/g, ""));
-                    return (
-                      <li className="pj-bar" key={b.name}>
-                        <span className="pj-bar-n">{b.name}</span>
-                        <span className="pj-bar-t"><i className="pj-bar-f" style={{ width: `${(a / totalNum) * 100}%` }} /></span>
-                        <em>{b.area}</em>
-                      </li>
-                    );
-                  })}
                 </ul>
               </div>
-            )}
-
-            {p.specMode === "rows" && (
-              <dl className="pj-rows">
-                {p.specs.map(([a, b]) => <div className="pj-row" key={a}><dt>{a}</dt><dd>{b}</dd></div>)}
-              </dl>
-            )}
+              <div className="pj-figs">
+                {figs.map((f, i) => (
+                  <div className="pj-fig" key={f.label}>
+                    <span className="pj-fig-i" aria-hidden="true">{pad2(i + 1)}</span>
+                    <span className="pj-fig-l">{f.label}</span>
+                    <FigN raw={f.value} />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 

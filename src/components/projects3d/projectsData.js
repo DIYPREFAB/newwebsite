@@ -56,8 +56,20 @@ export const PROJECTS = [
     logoBg: "#ffffff",
     cover: { src: AB("scaffold"), alt: "Steel frame of a prefabricated shed" },
     kpi: { big: "2,196", unit: "Sq. Mtr.", label: "Covered area" },
-    specMode: "plan",
-    plan: { w: 48.8, l: 45 },
+    // Same specification block on every project page: client logo + bars (share) + six key figures.
+    // `share.bars[].pct` is the bar length (0-100); `value` is the label shown at the right of the bar.
+    share: {
+      tag: "Parking shed",
+      tagR: "Key dimensions",
+      label: "Length, width and clear height of the shed, compared with its longest side",
+      bars: [
+        { name: "Width", value: "48.8 m", pct: 100 },
+        { name: "Length", value: "45 m", pct: 92.2 },
+        { name: "Side clear height", value: "10 m", pct: 20.5 },
+      ],
+    },
+    galleryWide: true,
+    galleryNote: "A look at the shed’s steel, from the primary frame and fit-up to CNC cutting and dispatch.",
     gallery: [
       { src: AB("scaffold"), alt: "Primary steel frame standing", cap: "Primary frame" },
       { src: AB("fittup"), alt: "Fit-up section with structural members", cap: "Fit-up & check before dispatch" },
@@ -78,6 +90,7 @@ export const PROJECTS = [
       "Steel fabrication and manufacturing.",
       "Supply of structural steel and sheeting.",
       "On-site erection and installation.",
+      "Quality inspection before dispatch.",
       "Final project handover.",
     ],
     outcome:
@@ -87,6 +100,8 @@ export const PROJECTS = [
       ["Width", "48.8 m"],
       ["Side Clear Height", "10 m"],
       ["Covered Area", "2,196 Sq. Mtr."],
+      ["Perimeter", "187.6 m"],
+      ["PO to completion", "61 Days"],
     ],
     meta: [["Client", "Wonder Cement Limited"], ["Purchase Order", "27 January 2026"]],
   },
@@ -96,7 +111,17 @@ export const PROJECTS = [
     logoBg: "#ffffff",
     cover: { src: BS("cover-structure"), alt: "Completed pre-engineered steel structure against a clear sky" },
     kpi: { big: "5,565", unit: "Sq. Mtr.", label: "Across 3 facilities" },
-    specMode: "bars",
+    share: {
+      tag: "Multi-facility PEB",
+      tagR: "Share of 5,565 Sq. Mtr.",
+      label: "Area of each building as a share of the total project area",
+      bars: [
+        { name: "Loom Shed", value: "2,380 Sq. Mtr.", pct: 42.8 },
+        { name: "Thermopack TFH6000", value: "735 Sq. Mtr.", pct: 13.2 },
+        { name: "Warehouse (Fiber & Yarn)", value: "2,450 Sq. Mtr.", pct: 44 },
+      ],
+    },
+    galleryWide: true,
     galleryNote: "A look at the Banswara Syntex structures: roof framing, decking and the finished interior bays.",
     gallery: [
       { src: BS("roof-framing"), alt: "Steel roof framing with purlins and skylights seen from below", cap: "Roof framing and purlins" },
@@ -134,6 +159,8 @@ export const PROJECTS = [
       ["Thermopack TFH6000", "735 Sq. Mtr."],
       ["Warehouse (Fiber & Yarn)", "2,450 Sq. Mtr."],
       ["Total Project Area", "5,565 Sq. Mtr."],
+      ["Facilities", "3 Buildings"],
+      ["PO to completion letter", "15 Months"],
     ],
     meta: [["Client", "Banswara Syntex Limited"], ["Purchase Order", "17 November 2023"]],
   },
@@ -143,7 +170,16 @@ export const PROJECTS = [
     logoBg: "#16181b",
     cover: { src: AS("cover-aerial"), alt: "Aerial view of the pre-engineered steel frame on site" },
     kpi: { big: "PEB", unit: "", label: "Supply & installation" },
-    specMode: "rows",
+    share: {
+      tag: "PEB supply & installation",
+      tagR: "Scope of work",
+      label: "Status of each package in the supply and installation scope",
+      bars: [
+        { name: "Supply of PEB components", value: "Completed", pct: 100 },
+        { name: "Installation of PEB structures", value: "Completed", pct: 100 },
+      ],
+    },
+    galleryWide: true,
     galleryNote: "A look at the Assure Buildcon site: the steel frame under erection, from the air and from inside.",
     gallery: [
       { src: AS("aerial-angle"), alt: "Aerial view of the steel frame with materials laid out on site", cap: "Steel frame and site layout" },
@@ -160,14 +196,22 @@ export const PROJECTS = [
     area: "",
     overview:
       "A PEB project involving the supply and installation of pre-engineered building structures at Kalvach, Gandevi, Navsari.",
-    scope: ["Supply of pre-engineered building components.", "Installation of PEB structures."],
-    outcome: "The pre-engineered building structures were supplied and installed, and the project was completed on 30 March 2026.",
+    scope: [
+      "Supply of pre-engineered building components.",
+      "Primary and secondary structural framing.",
+      "Roof and wall sheeting with associated accessories.",
+      "Installation of PEB structures.",
+      "Site coordination and supervision during erection.",
+      "Final project handover.",
+    ],
+    outcome: "The pre-engineered building structures were supplied and installed at Kalvach, Gandevi, Navsari, and the project was completed on 30 March 2026.",
     specs: [
-      ["Project / Company", "Assure Buildcon Private Limited"],
-      ["Location", "Kalvach, Gandevi, Navsari"],
       ["Purchase Order", "17 April 2025"],
       ["Completion", "30 March 2026"],
-      ["Nature of Work", "PEB Supply & Installation"],
+      ["Project Duration", "11 Months"],
+      ["Scope Packages", "2 Supply & Install"],
+      ["Delivery Site", "1 Kalvach, Gandevi"],
+      ["Completion Records", "1 Project Completion"],
     ],
     meta: [["Client", "Assure Buildcon Private Limited"], ["Purchase Order", "17 April 2025"]],
   },
@@ -177,8 +221,15 @@ export const PROJECTS = [
     logoBg: "#ffffff",
     cover: { src: ZM("cover"), alt: "Pre-engineered steel building frame under erection in Zambia" },
     kpi: { big: "5,600", unit: "Sq. Mtr.", label: "Main building area" },
-    specMode: "plan",
-    plan: { w: 70, l: 80 },
+    share: {
+      tag: "Main building & mezzanine",
+      tagR: "Share of 6,110 Sq. Mtr.",
+      label: "Main building and mezzanine area as a share of the combined floor area",
+      bars: [
+        { name: "Main building", value: "5,600 Sq. Mtr.", pct: 91.7 },
+        { name: "Mezzanine", value: "510 Sq. Mtr.", pct: 8.3 },
+      ],
+    },
     gallery: [
       { src: ZM("gallery-1"), alt: "Long column line of the Zambia PEB with foundation plinths and frames under erection", cap: "Frame line & foundations" },
       { src: ZM("gallery-2"), alt: "Primary steel column with rafters and roof purlins in place", cap: "Primary columns & purlins" },
@@ -223,12 +274,16 @@ export const PROJECTS = [
     logoBg: "#ffffff",
     cover: { src: RS("plant-aerial"), alt: "Aerial view of the RSWM manufacturing plant with large industrial roofs and a tree-lined internal road" },
     kpi: { big: "22,750", unit: "Sq. Mtr.", label: "Roof sheet replaced" },
-    specMode: "share",
-    buildings: [
-      { name: "Mill No. 1 & 2", area: "2,750 Sq. Mtr." },
-      { name: "Mill No. 4 & 5", area: "20,000 Sq. Mtr." },
-    ],
-    galleryWide: true, // same gallery treatment as the Zambia project page
+    share: {
+      tag: "Roof replacement",
+      tagR: "Share of 22,750 Sq. Mtr.",
+      label: "Roof sheet area of each mill, as a share of the total",
+      bars: [
+        { name: "Mill No. 1 & 2", value: "2,750 Sq. Mtr.", pct: 12.1 },
+        { name: "Mill No. 4 & 5", value: "20,000 Sq. Mtr.", pct: 87.9 },
+      ],
+    },
+    galleryWide: true,
     galleryNote: "A look at RSWM’s sites: the new roofing from above, the Mordi steel erection site, roof sheet fixing and a steel-framed interior bay.",
     gallery: [
       { src: RS("new-roof-aerial"), alt: "Aerial view of a building with a new silver roof sheet and skylights beside older roofs", cap: "New roof sheeting from above" },
@@ -256,13 +311,12 @@ export const PROJECTS = [
     outcome:
       "The roof replacement, insulation, weldmesh, civil and structural consultancy scope at RSWM’s Banswara facility was completed on 31 March 2025.",
     specs: [
-      ["Mill No. 1 & 2 roof sheet area", "2,750 Sq. Mtr."],
-      ["Mill No. 4 & 5 roof sheet area", "20,000 Sq. Mtr."],
       ["Total roof sheet area", "22,750 Sq. Mtr."],
       ["Bubble insulation area", "15,000 Sq. Mtr."],
       ["GI weldmesh supplied", "11,000 Sq. Mtr."],
       ["GI weldmesh weight (approx.)", "4.785 MT"],
       ["Structural audit coverage (approx.)", "15,000 Sq. Mtr."],
+      ["Purchase orders", "5 POs"],
     ],
     meta: [[ "Client", "RSWM Limited (Lodha)" ], [ "Purchase Order", "25 June – 24 October 2024" ]],
   },
