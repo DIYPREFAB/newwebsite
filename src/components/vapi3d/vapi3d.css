@@ -139,7 +139,10 @@ html:has(body.vp-3d), body.vp-3d { background: #eef4f6; }
   .vp-hero-copy > * { max-width: 100%; }
   .vp-h1 { font-size: clamp(2rem, 9vw, 2.7rem); }
   .vp-sub { margin-top: 14px; font-size: .98rem; line-height: 1.5; }
-  .vp-cta { margin-top: 18px; padding: 5px 5px 5px 20px; font-size: 15px; }
+  /* phone: no step/route block; the CTA floats at the bottom centre of the screen */
+  .vp-hud { display: none; }
+  .vp-hero-copy { position: static; }
+  .vp-cta { position: absolute; left: 0; right: 0; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; width: fit-content; padding: 5px 5px 5px 20px; font-size: 15px; z-index: 5; }
   .vp-cta i { width: 38px; height: 38px; }
   .vp-hud { padding: 0 20px 18px; grid-template-columns: 1fr; }
   .vp-hud li span { font-size: 12px; } .vp-hud li { gap: 2px; }
