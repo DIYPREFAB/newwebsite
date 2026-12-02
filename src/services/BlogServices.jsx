@@ -1,6 +1,11 @@
 import axios from "axios";
 import config from "../../config";
 import staticBlogs from "../data/staticBlogs";
+import { getPost } from "../components/blogthread/blogData";
+
+// /blog/:slug only renders posts that exist in blogData.js. Never hand the list pages (and their "Read More" links) a slug
+// that would land on "We could not find that post".
+const renderable = (list = []) => list.filter((b) => b?.slug && getPost(b.slug));
 
 const BlogServices = {};
 
@@ -8,6 +13,11 @@ BlogServices.blogList = (query) => {
     return new Promise((resolve) => {
         axios.get(`${config.apiUrl}/api/blogs${query}`)
             .then(response => {
+                const list = response?.data?.data;
+                if (Array.isArray(list)) {
+                    const data = renderable(list);
+                    return resolve({ ...response, data: { ...response.data, data, pagination: { ...response.data.pagination, total: data.length } } });
+                }
                 resolve(response);
             })
             .catch(() => {
@@ -15,9 +25,9 @@ BlogServices.blogList = (query) => {
                 const formattedResponse = {
                     data: {
                         status: true,
-                        data: staticBlogs,
+                        data: renderable(staticBlogs),
                         pagination: {
-                            total: staticBlogs.length,
+                            total: renderable(staticBlogs).length,
                             per_page: 10,
                             current_page: 1,
                             total_pages: 1

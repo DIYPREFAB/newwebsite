@@ -180,6 +180,10 @@ const NotFound = () => {
   useBlogBody();
   return (
     <div className="bt-root bt-page">
+      <Helmet>
+        <title>Post not found | DIY PreFab</title>
+        <meta name="robots" content="noindex, follow" />
+      </Helmet>
       <FontLinks />
       <NavBar />
       <div className="bt-wrap bt-404">

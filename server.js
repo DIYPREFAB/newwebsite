@@ -8,7 +8,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { STATIC_PATHS, PATTERN_PATHS } from "./src/seo/indexability.js";
+import { STATIC_PATHS, PATTERN_PATHS, isKnownBlogPath } from "./src/seo/indexability.js";
 import LEGACY_REDIRECTS from "./src/routes/redirects.js";
 
 const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), "dist");
@@ -27,7 +27,7 @@ export const classify = (pathname) => {
   const p = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (LEGACY_REDIRECTS[p]) return { type: "redirect", to: LEGACY_REDIRECTS[p] };
   if (p !== pathname) return { type: "redirect", to: p };           // /about-us/ -> /about-us
-  if (KNOWN.has(p) || PATTERN_PATHS.some((re) => re.test(p))) return { type: "app" };
+  if (KNOWN.has(p) || isKnownBlogPath(p) || PATTERN_PATHS.some((re) => re.test(p))) return { type: "app" };
   return { type: "notfound" };
 };
 

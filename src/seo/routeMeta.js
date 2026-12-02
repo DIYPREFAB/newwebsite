@@ -1,6 +1,6 @@
 import ROUTE_PATHS from "../routes/RoutePath";
 import { navItems } from "../Constants";
-import { NOINDEX_PATHS, STATIC_PATHS } from "./indexability";
+import { NOINDEX_PATHS, STATIC_PATHS, isKnownBlogPath } from "./indexability";
 
 // Route-level SEO defaults: every indexable route gets its own title, description, Open Graph tags and canonical URL.
 // The backend CMS record (GET /api/seo/:slug) still overrides title/description/OG when it exists, but a route can never
@@ -111,6 +111,8 @@ export const ALL_STATIC_PATHS = STATIC_PATHS;
 export function getRouteMeta(pathname) {
   const path = normalizePath(pathname);
   let meta = EXPLICIT[path];
+  // /blog/<unknown-slug> has nothing to claim: no canonical, no "index, follow" (the article page sets noindex itself)
+  if (!meta && /^\/blog\/[^/]+$/.test(path) && !isKnownBlogPath(path)) return null;
   if (!meta) {
     const dyn = DYNAMIC.find((d) => d.pattern.test(path));
     if (dyn) meta = dyn.meta;

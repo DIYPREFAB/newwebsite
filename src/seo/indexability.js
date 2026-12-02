@@ -1,4 +1,5 @@
 import ROUTE_PATHS from "../routes/RoutePath.js";
+import { getPosts } from "../components/blogthread/blogData.js";
 
 // Pure data (no JSX / assets) so the build scripts and the Node server can import it too.
 // Routes that exist but must not be indexed: campaign landing pages and thin utility pages.
@@ -17,4 +18,15 @@ export const STATIC_PATHS = [
 ];
 
 // Parameterised routes, as regular expressions (same shapes as the <Route path> patterns).
-export const PATTERN_PATHS = [/^\/blog\/[^/]+$/, /^\/details\/[^/]+$/, /^\/project-case-studies\/[^/]+$/];
+export const PATTERN_PATHS = [/^\/details\/[^/]+$/, /^\/project-case-studies\/[^/]+$/];
+
+// Blog articles: ONE inventory, read from the same module the article page renders from (blogData.js).
+// The sitemap, the Node server, the route meta tags and the blog list pages all use it, so a slug can never be
+// advertised (or answered with HTTP 200 / index,follow) unless /blog/:slug really renders an article.
+export const BLOG_POSTS = getPosts().map((p) => ({ slug: p.slug, publishedAt: p.publishedAt }));
+export const BLOG_SLUGS = new Set(BLOG_POSTS.map((p) => p.slug));
+export const isKnownBlogPath = (pathname) => {
+  const m = /^\/blog\/([^/]+)$/.exec(pathname);
+  return !!m && BLOG_SLUGS.has(m[1]);
+};
+
