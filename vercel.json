@@ -86,31 +86,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/product-services/wall-roofing-solutions/steel-metal-roofing",
-      "destination": "/index.html"
-    },
-    {
       "source": "/applications",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/applications/residential",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/applications/commercial",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/applications/industrial",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/applications/educational-institutions",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/applications/healthcare-facilities",
       "destination": "/index.html"
     },
     {

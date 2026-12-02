@@ -15,6 +15,40 @@ if (!fs.existsSync(path.join(root, "dist/index.html"))) { console.error("dist/in
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}`;
 let fail = 0;
+// Pages that were retired on purpose: they must stay real 404s (never 200, never in the sitemap, never indexable).
+const RETIRED = [
+  "/about-us/company-overview",
+  "/about-us/our-vision-mission",
+  "/about-us/sustainability-eco-friendly-initiatives",
+  "/about-us/manufacturing-process",
+  "/production-plant",
+  "/product-services/diy-prefab-kits",
+  "/product-services/diy-prefab-kits/home-kit",
+  "/product-services/diy-prefab-kits/office-workspaces",
+  "/product-services/diy-prefab-kits/storage-warehousing",
+  "/product-services/diy-prefab-kits/farmhouses-cottages",
+  "/product-services/wall-roofing-solutions",
+  "/product-services/wall-roofing-solutions/fiber-cement-boards",
+  "/product-services/wall-roofing-solutions/sandwich-panels",
+  "/product-services/wall-roofing-solutions/steel-metal-roofing",
+  "/product-services/portable-structures",
+  "/product-services/portable-structures/site-office",
+  "/product-services/portable-structures/security-cabins",
+  "/product-services/portable-structures/mobile-homes",
+  "/product-services/accessories-customization",
+  "/product-services/accessories-customization/doors-windows",
+  "/product-services/accessories-customization/insulation-materials",
+  "/product-services/accessories-customization/electrical-plumbing-add-ons",
+  "/applications/residential",
+  "/applications/commercial",
+  "/applications/industrial",
+  "/applications/educational-institutions",
+  "/applications/healthcare-facilities",
+  "/blog-news/industry-trends",
+  "/blog-news/construction-tips-tricks",
+  "/blog-news/sustainability-in-prefab",
+];
+
 const check = async (p, status, loc) => {
   const res = await fetch(base + p, { redirect: "manual" });
   const ok = res.status === status && (!loc || res.headers.get("location") === loc);
@@ -27,7 +61,7 @@ for (const [from, to] of Object.entries(LEGACY_REDIRECTS)) await check(from, 301
 await check("/about-us/", 301, "/about-us");
 // unknown / retired article slugs (including the old staticBlogs ones) must be a real 404, not a 200 "not found" page
 const deadBlog = ["/blog/some-post", ...staticBlogs.filter((b) => !BLOG_SLUGS.has(b.slug)).map((b) => `/blog/${b.slug}`)];
-for (const p of ["/nope", "/careers/nothing", "/contact-us/locate-our-dealers", "/blog-news/x/y", ...deadBlog]) {
+for (const p of [...RETIRED, "/nope", "/careers/nothing", "/contact-us/locate-our-dealers", "/blog-news/x/y", ...deadBlog]) {
   const res = await check(p, 404);
   if (res.headers.get("x-robots-tag") !== "noindex") { fail += 1; console.log(`FAIL ${p}: missing X-Robots-Tag noindex`); }
 }
@@ -35,6 +69,7 @@ const sm = path.join(root, "public/sitemap.xml");
 if (fs.existsSync(sm)) {
   const urls = [...fs.readFileSync(sm, "utf8").matchAll(/<loc>https:\/\/diyprefab\.com([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
   for (const u of urls) await check(u, 200);
+  for (const u of urls) if (RETIRED.includes(u)) { fail += 1; console.log(`FAIL ${u}: retired page is still in the sitemap`); }
   console.log(`sitemap: ${urls.length} URLs checked`);
 }
 server.close();

@@ -1,4 +1,3 @@
-import ROUTE_PATHS from "../../routes/RoutePath";
 
 // Same switch as the other 3D pages: false = animate even when the device asks for reduced motion.
 export const RESPECT_REDUCED_MOTION = false;
@@ -8,8 +7,7 @@ export const HERO_HL = new Set(["Five", "sectors."]);
 export const HERO_TEXT =
   "From the homes we live in to the hospitals that care for us, the same pre-engineered steel and panel system adapts to every space you need.";
 
-// The five application sectors. `route` points at the existing sector pages, which stay untouched.
-// `color` is the accent for that chapter. All five share one matte mint accent (hero) so the page stays calm and on-brand.
+// The five application sectors. `color` is the accent for that chapter. All five share one matte mint accent (hero) so the page stays calm and on-brand.
 export const SECTORS = [
   {
     id: "residential",
@@ -17,7 +15,6 @@ export const SECTORS = [
     name: "Residential",
     short: "Homes",
     color: "#86cfc3",
-    route: ROUTE_PATHS.RESIDENTIAL,
     tagline: "Comfortable homes, assembled with precision.",
     text: "From compact homes and farmhouses to staff quarters and holiday cabins, prefab gives families a durable, well-insulated place to live, with a build that stays predictable from first panel to final finish.",
     points: [
@@ -33,7 +30,6 @@ export const SECTORS = [
     name: "Commercial",
     short: "Offices & retail",
     color: "#86cfc3",
-    route: ROUTE_PATHS.COMMERCIAL,
     tagline: "Spaces that open when your business does.",
     text: "Offices, showrooms, cafés and retail units need to be ready on time and look sharp on day one. Steel-frame and modular construction shortens the wait and leaves room for your brand to show.",
     points: [
@@ -49,7 +45,6 @@ export const SECTORS = [
     name: "Industrial",
     short: "Factories & warehouses",
     color: "#86cfc3",
-    route: ROUTE_PATHS.INDUSTRIAL,
     tagline: "Wide spans. Heavy duty. Built to keep running.",
     text: "Pre-engineered steel buildings give factories, warehouses and workshops large clear spans, strong frames and space to grow, without the long schedules of conventional construction.",
     points: [
@@ -65,7 +60,6 @@ export const SECTORS = [
     name: "Educational Institutions",
     short: "Schools & campuses",
     color: "#86cfc3",
-    route: ROUTE_PATHS.EDUCATIONAL_INSTITUTIONS,
     tagline: "Classrooms ready before the term starts.",
     text: "Schools, colleges and training centres can add classrooms, labs and hostels on a schedule that fits the academic calendar, with bright, well-ventilated rooms built to handle everyday campus life.",
     points: [
@@ -81,7 +75,6 @@ export const SECTORS = [
     name: "Healthcare Facilities",
     short: "Clinics & hospitals",
     color: "#86cfc3",
-    route: ROUTE_PATHS.HEALTHCARE_FACILITIES,
     tagline: "Clean, dependable and quick to set up.",
     text: "Clinics, diagnostic centres and wards need hygienic, reliable buildings, sometimes at short notice. Controlled factory quality and easy-to-clean interiors make prefab a practical fit.",
     points: [

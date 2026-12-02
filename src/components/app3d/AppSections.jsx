@@ -350,7 +350,6 @@ export default function AppSections() {
                   <p className="ap-text">{s.text}</p>
                   <ul>{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
                   <div className="ap-uses">{s.uses.map((u) => <span key={u}>{u}</span>)}</div>
-                  <Link to={s.route} className="ap-link" data-mag>Explore {s.name}<i><FaArrowRight aria-hidden="true" /></i></Link>
                 </article>
               ))}
             </div>

@@ -14,7 +14,6 @@ const ImagePath = {
   ChooseUsVideo: "https://diyprefab.com/images/choose-us-video.jpg",
   ChooseUsImg: "https://diyprefab.com/images/choose-us-img.jpg",
   Bg: "https://diyprefab.com/images/background-of-the-geometric-pattern.jpg",
-  VideoBg: "https://diyprefab.com/images/robotic-arms-along-assembly-line-in-modern-factory.jpg",
   PlayButton: "https://diyprefab.com/images/play-button.png",
   Slider1: "https://diyprefab.com/images/choose-us-img.jpg",
   Slider2: "https://diyprefab.com/images/slider-2.webp",

@@ -5,8 +5,6 @@
 
 const SITE = "https://diyprefab.com";
 
-const STEEL_ROOFING = "/product-services/wall-roofing-solutions/steel-metal-roofing";
-
 export const KINDS = {
   guide: { key: "guide", label: "Guide", plural: "Guides" },
   briefing: { key: "briefing", label: "Industry briefing", plural: "Briefings" },
@@ -752,7 +750,7 @@ const posts = [
       {
         t: "note",
         title: "Scope of this checklist",
-        text: "This is a proposed coordination checklist, not a drainage design or construction instruction. The responsible project engineers must determine design rainfall, capacities, structural checks and applicable local requirements. Do not select gutter sizes, pipe sizes or roof slopes from this article. It extends the drainage interfaces already described on our [steel and metal roofing](" + STEEL_ROOFING + ") page.",
+        text: "This is a proposed coordination checklist, not a drainage design or construction instruction. The responsible project engineers must determine design rainfall, capacities, structural checks and applicable local requirements. Do not select gutter sizes, pipe sizes or roof slopes from this article.",
       },
       { t: "h2", id: "map-the-path", text: "Map the complete normal drainage path" },
       {

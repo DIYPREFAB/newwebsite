@@ -30,128 +30,12 @@ export const navItems = [
   {
     title: "About Us",
     link: "/about-us",
-    submenu: [
-      { id: 12, title: "Company Overview", link: "/about-us/company-overview" },
-      {
-        id: 13,
-        title: "Our Vision Mission",
-        link: "/about-us/our-vision-mission",
-      },
-      {
-        id: 14,
-        title: "Sustainability Eco Friendly Initiatives",
-        link: "/about-us/sustainability-eco-friendly-initiatives",
-      },
-      {
-        id: 15,
-        title: "Manufacturing Process",
-        link: "/about-us/manufacturing-process",
-      },
-      {
-        id: 50,
-        title: "Production Plant",
-        link: "/production-plant",
-      },
-    ],
+    submenu: [],
   },
   {
     title: "Product & Services",
     link: "/product-services",
-    submenu: [
-      {
-        id: 16,
-        title: "DIY Prefab Kits",
-        link: "/product-services/diy-prefab-kits",
-        subsubmenu: [
-          {
-            id: 17,
-            title: "Home Kit",
-            link: "/product-services/diy-prefab-kits/home-kit",
-          },
-          {
-            id: 22,
-            title: "Office Workspaces",
-            link: "/product-services/diy-prefab-kits/office-workspaces",
-          },
-          {
-            id: 23,
-            title: "Storage Warehousing",
-            link: "/product-services/diy-prefab-kits/storage-warehousing",
-          },
-          {
-            id: 24,
-            title: "Farmhouses Cottages",
-            link: "/product-services/diy-prefab-kits/farmhouses-cottages",
-          },
-        ],
-      },
-      {
-        id: 18,
-        title: "Wall Roofing Solutions",
-        link: "/product-services/wall-roofing-solutions",
-        subsubmenu: [
-          {
-            id: 19,
-            title: "Fiber Cement Boards",
-            link: "/product-services/wall-roofing-solutions/fiber-cement-boards",
-          },
-          {
-            id: 25,
-            title: "Sandwich Panels",
-            link: "/product-services/wall-roofing-solutions/sandwich-panels",
-          },
-          {
-            id: 26,
-            title: "Steel Metal Roofing",
-            link: "/product-services/wall-roofing-solutions/steel-metal-roofing",
-          },
-        ],
-      },
-      {
-        id: 20,
-        title: "Portable Structures",
-        link: "/product-services/portable-structures",
-        subsubmenu: [
-          {
-            id: 27,
-            title: "Site Office",
-            link: "/product-services/portable-structures/site-office",
-          },
-          {
-            id: 28,
-            title: "Security Cabins",
-            link: "/product-services/portable-structures/security-cabins",
-          },
-          {
-            id: 29,
-            title: "Mobile Homes",
-            link: "/product-services/portable-structures/mobile-homes",
-          },
-        ],
-      },
-      {
-        id: 21,
-        title: "Accessories Customization",
-        link: "/product-services/accessories-customization",
-        subsubmenu: [
-          {
-            id: 30,
-            title: "Doors Windows",
-            link: "/product-services/accessories-customization/doors-windows",
-          },
-          {
-            id: 31,
-            title: "Insulation Materials",
-            link: "/product-services/accessories-customization/insulation-materials",
-          },
-          {
-            id: 32,
-            title: "Electrical Plumbing Add Ons",
-            link: "/product-services/accessories-customization/electrical-plumbing-add-ons",
-          },
-        ],
-      },
-    ],
+    submenu: [],
   },
   {
     title: "Plan in Vapi?",
@@ -161,21 +45,7 @@ export const navItems = [
   {
     title: "Applications",
     link: "/applications",
-    submenu: [
-      { id: 33, title: "Residential", link: "/applications/residential" },
-      { id: 34, title: "Commercial", link: "/applications/commercial" },
-      { id: 35, title: "Industrial", link: "/applications/industrial" },
-      {
-        id: 36,
-        title: "Educational Institutions",
-        link: "/applications/educational-institutions",
-      },
-      {
-        id: 37,
-        title: "Healthcare Facilities",
-        link: "/applications/healthcare-facilities",
-      },
-    ],
+    submenu: [],
   },
   {
     title: "Project & Case Studies",
@@ -185,19 +55,7 @@ export const navItems = [
   {
     title: "Blog & News",
     link: "/blog-news",
-    submenu: [
-      { id: 41, title: "Industry Trends", link: "/blog-news/industry-trends" },
-      {
-        id: 42,
-        title: "Construction Tips Tricks",
-        link: "/blog-news/construction-tips-tricks",
-      },
-      {
-        id: 43,
-        title: "Sustainability In Prefab",
-        link: "/blog-news/sustainability-in-prefab",
-      },
-    ],
+    submenu: [],
   },
   {
     title: "Careers",
