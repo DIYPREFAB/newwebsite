@@ -39,6 +39,10 @@ const posts = [
       },
       { t: "figure", id: "podcast-recording" },
       {
+        t: "p",
+        text: "Want a taste of the conversation before reading on? [Watch a sneak peek of the podcast on LinkedIn](https://lnkd.in/p/gfRFwQJ2).",
+      },
+      {
         t: "note",
         title: "In Viral Jasu Bhai’s words",
         text: "“It is always better to spend three months in designing and planning, rather than jumping into execution and then planning.”",
