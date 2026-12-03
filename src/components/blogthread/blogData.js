@@ -27,7 +27,7 @@ const posts = [
     tags: ["Viral Jasu Bhai", "Podcast", "PEB planning", "Vendor selection", "Tekla detailing", "Rapid fire"],
     cover: "/images/blog/viral-jasu-bhai-rapid-fire.svg",
     coverAlt:
-      "Illustration of six numbered markers along a line labelled delay, cost, rework, vendor, one fix and factory, representing the six rapid-fire questions. Not a photograph.",
+      "Six numbered markers along a line labelled delay, cost, rework, vendor, one fix and factory, representing the six rapid-fire questions, with a small inset photo of two men in conversation during the podcast recording.",
     blocks: [
       {
         t: "p",
