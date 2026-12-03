@@ -25,7 +25,7 @@ const posts = [
     publishedAt: "2026-11-28T18:00:00+05:30",
     sourceLine: "DIYPREFAB Podcast, Rapid Fire Questionnaire with Mr. Viral Jasu Bhai",
     tags: ["Viral Jasu Bhai", "Podcast", "PEB planning", "Vendor selection", "Tekla detailing", "Rapid fire"],
-    cover: "/images/blog/viral-jasu-bhai-rapid-fire.png",
+    cover: "/images/blog/viral-jasu-bhai-rapid-fire.svg",
     coverAlt:
       "Illustration of six numbered markers along a line labelled delay, cost, rework, vendor, one fix and factory, representing the six rapid-fire questions. Not a photograph.",
     blocks: [

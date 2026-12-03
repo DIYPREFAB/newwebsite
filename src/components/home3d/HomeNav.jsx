@@ -11,7 +11,7 @@ import "./homenav-menu.css";
 
 const KEY_BENEFITS = "/key-benefits-of-prefab-construction";
 const LINKEDIN = "https://www.linkedin.com/company/diyprefab";
-const LIVE_URL = "https://www.diyprefab.com/blog/from-navsari-to-vapi-clearer-path-to-your-next-factory-or-warehouse";
+const LIVE_URL = "https://www.diyprefab.com/blog/viral-jasu-bhai-on-getting-peb-projects-right-plan-before-you-build";
 
 // One compact nav, fixed on every page (never hides). Hamburger only appears on small screens.
 export default function HomeNav({ onCta }) {
