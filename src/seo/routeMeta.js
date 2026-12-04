@@ -38,10 +38,9 @@ const EXPLICIT = {
     description:
       "Prefab and pre-engineered steel buildings for residential, commercial, industrial, educational and healthcare use. See how one build system adapts to each sector.",
   },
-  // Banswara Syntex is temporarily hidden: add ", Banswara Syntex" after "Wonder Cement" below (and in pages/ProjectCaseandStudies.jsx) when it returns
   [ROUTE_PATHS.PROJECT_CASE_STUDIES]: {
     title: "Projects & Case Studies | DIY PreFab",
-    description: "Featured pre-engineered building and steel projects delivered by DIY PreFab: Wonder Cement, Assure Buildcon, Tyre Technocrats and RSWM, with case studies, a project gallery and client confirmations.",
+    description: "Featured pre-engineered building and steel projects delivered by DIY PreFab: Wonder Cement, Banswara Syntex, Assure Buildcon, Tyre Technocrats and RSWM, with case studies, a project gallery and client confirmations.",
   },
   [ROUTE_PATHS.PLAN_IN_VAPI]: {
     title: "Plan a PEB in Vapi GIDC | Factory Sheds & Warehouses | DIY PreFab",

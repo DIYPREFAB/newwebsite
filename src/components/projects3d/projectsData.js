@@ -16,8 +16,8 @@ const RS = (n) => `/images/rswm/${n}.webp`; // RSWM Limited (Lodha) photos
 // TEMPORARILY HIDDEN CLIENTS
 // A client listed here is hidden from the Projects page (featured cards, case studies, testimonials, hero count) and
 // its detail page (the URL redirects back to the list). Nothing is deleted: the full data below is untouched.
-// To bring a project back, remove its name from this list (and restore the SEO text noted in routeMeta.js).
-const HIDDEN_CLIENTS = ["Banswara Syntex Limited"];
+// To hide a project again, add its client name here, e.g. ["Banswara Syntex Limited"] (and drop it from the SEO text in routeMeta.js).
+const HIDDEN_CLIENTS = [];
 const isVisible = (x) => !HIDDEN_CLIENTS.includes(x.client);
 // keep "01, 02, 03..." in sequence after hiding so there is no gap
 const renumber = (list) => list.map((x, i) => ({ ...x, n: String(i + 1).padStart(2, "0") }));
