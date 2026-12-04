@@ -268,15 +268,15 @@ export const OliveSigning = () => (
   </figure>
 );
 
-/* Photo from the podcast recording. Kept at its original 16:9 ratio (not cropped). The caption names the event, not the people.
+/* Photo from the podcast recording. Trimmed slightly from the bottom (1600x774); the blog CSS shows wide figures at 3:2. The caption names the event, not the people.
    Confirm permission before publishing identifiable photos. */
 export const PodcastRecording = () => (
   <figure className="bt-fig bt-fig--photo bt-fig--wide">
     <img
       src="/images/blog/viral-jasu-bhai-podcast-recording.webp"
-      alt="Two men seated in a hotel lounge reviewing a printed DIYPREFAB podcast cue card on a table."
-      width={1200}
-      height={675}
+      alt="Two men in conversation in a hotel lounge during the DIYPREFAB podcast recording, one gesturing as he speaks while the other listens."
+      width={1600}
+      height={774}
       loading="lazy"
     />
     <figcaption>During the DIYPREFAB podcast recording, working through the rapid-fire questionnaire.</figcaption>

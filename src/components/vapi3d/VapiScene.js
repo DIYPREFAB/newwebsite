@@ -266,8 +266,10 @@ export function createVapiScene(canvas, { lowPower = false, reduce = false } = {
       b.rotation.y = i * 0.42 + tClock * 0.35;
       b.material.emissiveIntensity = (1 - k) * 0.9;
     });
-    /* 3 · dispatch: a one-shot ~1.1 s burst, driven by time (not scroll), re-armed when the user scrolls back */
-    if (u < 0.84) dispatchT = -1; else if (u >= 0.9 && dispatchT < 0 && !reduce) dispatchT = 0;
+    /* 3 · dispatch: a one-shot ~1.1 s burst, driven by time (not scroll). It starts when the route reaches 0.90 and is
+       re-armed as soon as the user scrolls back just below that point (0.88: a small margin so jitter right at 0.90 does
+       not replay it). Re-arming also puts the crates back on the plot, so scrolling back and forward plays it again. */
+    if (u < 0.88) dispatchT = -1; else if (u >= 0.9 && dispatchT < 0 && !reduce) dispatchT = 0;
     if (dispatchT >= 0) dispatchT += dt;
     const playing = dispatchT >= 0 && !reduce;
     if (playing) { truck.updateMatrixWorld(true); ms[2].g.updateMatrixWorld(true); cargoLocal.set(0, 3.8, 7.9); truck.localToWorld(cargoLocal); ms[2].props.worldToLocal(cargoLocal); }

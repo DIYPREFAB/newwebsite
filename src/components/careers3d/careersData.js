@@ -152,6 +152,32 @@ export const JOBS = [
       ],
     },
   },
+  {
+    id: 4, title: "Frontend Developer Intern", category: "Engineer", company: "DIY PreFab", location: "Udaipur, India", postedOn: "04/12/2026", vacancies: 1,
+    detail: {
+      role: "Frontend Developer Intern",
+      type: "Internship, on-site (Udaipur)", experience: "Final year / recent graduate",
+      about: "You will own the frontend layer of DIYPREFAB \u2014 translating complex engineering and procurement workflows into clean, fast, accessible interfaces. You will work closely with backend and 3D engineers to build everything from drawing viewers and structural dashboards to vendor portals and mobile-ready procurement UIs.",
+      sections: [
+        { h: "What you will work on", pts: [
+          "Engineering drawing viewer with sheet navigation, extraction overlays and annotation controls",
+          "Project workflow dashboard with progress states, conflict resolution and revision history",
+          "Client and vendor onboarding flows, qualification forms and document upload UIs",
+          "Responsive vendor portal: opportunity discovery, bid submission, auction participation and order tracking",
+          "Design-system components, accessibility and cross-browser consistency"] },
+        { h: "Must have", pts: [
+          "Strong React / Next.js with TypeScript \u2014 component architecture, state management, performance tuning",
+          "Solid CSS / Tailwind skills \u2014 you can match a design without pixel-level hand-holding",
+          "Experience consuming REST or GraphQL APIs and handling loading, error and empty states cleanly",
+          "Git workflow, code review habits and basic testing (unit + integration)"] },
+        { h: "Nice to have", pts: [
+          "Experience with WebGL, Three.js, Canvas or any 2D/3D rendering in the browser",
+          "Exposure to construction-tech, ERP or B2B SaaS interfaces",
+          "Animation, motion design or data visualisation skills (D3, Recharts, etc.)",
+          "Figma-to-code workflow experience"] },
+      ],
+    },
+  },
 ];
 
 export const getJob = (id) => JOBS.find((j) => String(j.id) === String(id));
