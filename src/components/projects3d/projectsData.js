@@ -179,7 +179,7 @@ const ALL_PROJECTS = [
     logo: "/images/clients/assure-buildcon.svg",
     logoBg: "#16181b",
     cover: { src: AS("cover-aerial"), alt: "Aerial view of the pre-engineered steel frame on site" },
-    kpi: { big: "PEB", unit: "", label: "Supply & installation" },
+    kpi: { big: "9,150", unit: "Sq. Mtr.", label: "Built-up area" },
     share: {
       tag: "PEB supply & installation",
       tagR: "Scope of work",
@@ -203,7 +203,7 @@ const ALL_PROJECTS = [
     location: "Kalvach, Gandevi, Navsari, Gujarat",
     territory: "Gujarat",
     badge: "Completed 30 March 2026",
-    area: "",
+    area: "9,150 Sq. Mtr.",
     overview:
       "A PEB project involving the supply and installation of pre-engineered building structures at Kalvach, Gandevi, Navsari.",
     scope: [
