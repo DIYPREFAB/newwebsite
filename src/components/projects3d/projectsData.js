@@ -40,7 +40,7 @@ export const HERO = {
   sub: "Explore our work across industrial buildings, structural steel fabrication, supply and installation.",
   chips: [
     { b: "05", t: "Featured projects", e: "Rajasthan, Gujarat & Zambia" },
-    { b: "22,511+", t: "Sq. m documented", e: "Across our featured buildings" },
+    { b: "45,261+", t: "Sq. m documented", e: "Across our featured buildings" },
   ],
 };
 

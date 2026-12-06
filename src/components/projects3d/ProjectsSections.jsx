@@ -1198,7 +1198,7 @@ export default function ProjectsSections() {
             <b>{pad2(PROJECTS.length)}</b><strong>{HERO.chips[0].t}</strong><em>{HERO.chips[0].e}</em>
           </button>
           <button type="button" className="pj-stat" onClick={() => jump("#cases")} data-cursor="Go" aria-label="Jump to case studies">
-            <b><span className="pj-cnt-h" data-to="22511">22,511</span>+</b><strong>{HERO.chips[1].t}</strong><em>{HERO.chips[1].e}</em>
+            <b><span className="pj-cnt-h" data-to="45261">45,261</span>+</b><strong>{HERO.chips[1].t}</strong><em>{HERO.chips[1].e}</em>
           </button>
         </div>
       </header>
