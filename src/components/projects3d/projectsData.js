@@ -11,6 +11,7 @@ const ZM = (n) => `/images/zambia/${n}.webp`; // Zambia site photos
 const BS = (n) => `/images/banswara/${n}.webp`; // Banswara Syntex site photos
 const AS = (n) => `/images/assure/${n}.webp`; // Assure Buildcon site photos
 const RS = (n) => `/images/rswm/${n}.webp`; // RSWM Limited (Lodha) photos
+const AL = (n) => `/images/alpha/${n}.webp`; // Alpha Natural Minerals site photos
 
 // ---------------------------------------------------------------------------------------------------------------
 // TEMPORARILY HIDDEN CLIENTS
@@ -39,8 +40,8 @@ export const HERO = {
     "From prefabricated steel structures to large-scale industrial PEB facilities, our project experience reflects a commitment to engineering, quality and reliable execution.",
   sub: "Explore our work across industrial buildings, structural steel fabrication, supply and installation.",
   chips: [
-    { b: "05", t: "Featured projects", e: "Rajasthan, Gujarat & Zambia" },
-    { b: "45,261+", t: "Sq. m documented", e: "Across our featured buildings" },
+    { b: "06", t: "Featured projects", e: "Rajasthan, Gujarat, Zambia & more" },
+    { b: "46,167+", t: "Sq. m documented", e: "Across our featured buildings" },
   ],
 };
 
@@ -330,6 +331,58 @@ const ALL_PROJECTS = [
     ],
     meta: [[ "Client", "RSWM Limited (Lodha)" ], [ "Purchase Order", "25 June – 24 October 2024" ]],
   },
+  {
+    id: "alpha",
+    logo: "/images/clients/alpha-natural-minerals.png",
+    logoBg: "#ffffff",
+    cover: { src: AL("cover"), alt: "Pre-engineered steel building frame under erection with a mobile crane on site" },
+    kpi: { big: "906", unit: "Sq. Mtr.", label: "Building area" },
+    share: {
+      tag: "PEB supply & erection",
+      tagR: "Scope of work",
+      label: "Status of each package in the supply and erection scope",
+      bars: [
+        { name: "Supply of steel structure", value: "Completed", pct: 100 },
+        { name: "Erection of steel structure", value: "Completed", pct: 100 },
+        { name: "Roofing & wall sheeting", value: "Completed", pct: 100 },
+      ],
+    },
+    galleryWide: true,
+    galleryNote: "A look at the Alpha Natural Minerals site: the steel frame going up, with the crane and the primary structure in place.",
+    gallery: [
+      { src: AL("gallery-2"), alt: "Mobile crane lifting a rafter into place on the steel frame", cap: "Rafter lifting" },
+      { src: AL("gallery-3"), alt: "Portal frames with foundations and stacked steel sections on site", cap: "Frames and foundations" },
+      { src: AL("site-1"), alt: "Steel columns, rafters and purlins under erection with a crane beside the building", cap: "Frame under erection" },
+      { src: AL("site-2"), alt: "Curved primary frames with roof sheeting going on and steel sections laid out below", cap: "Roof framing and sheeting" },
+    ],
+    n: "06",
+    client: "Alpha Natural Minerals",
+    title: "Pre-Engineered Building Supply & Erection",
+    location: "India",
+    territory: "",
+    badge: "Completed",
+    area: "906 Sq. Mtr.",
+    overview:
+      "We successfully completed a Pre-Engineered Building (PEB) project for Alpha Natural Minerals, involving the supply and erection of a steel structure with complete roofing and wall sheeting. The project included a 75 ft × 130 ft building with a clear height of 20 ft, covering approximately 9,750 sq. ft., plus an additional lean-to section.",
+    scope: [
+      "Supply of the pre-engineered steel structure.",
+      "Primary and secondary structural framing.",
+      "Complete roofing and wall sheeting.",
+      "Additional lean-to section.",
+      "Erection of the steel structure on site.",
+      "Final project handover.",
+    ],
+    outcome: "The pre-engineered building was supplied and erected with complete roofing and wall sheeting, a 75 ft × 130 ft building with an additional lean-to, about 30 tonnes of structural steel in total.",
+    specs: [
+      ["Length", "130 ft"],
+      ["Width", "75 ft"],
+      ["Clear Height", "20 ft"],
+      ["Building Area", "9,750 Sq. Ft."],
+      ["Lean-to Section", "1 Additional Bay"],
+      ["Total Structural Weight", "30 Tonnes"],
+    ],
+    meta: [["Client", "Alpha Natural Minerals"]],
+  },
 ];
 export const PROJECTS = renumber(ALL_PROJECTS.filter(isVisible));
 
@@ -409,6 +462,20 @@ const ALL_CASES = [
       { k: "Engineering & fabrication", d: "A structural audit, site survey and steel and concrete testing across about 15,000 Sq. Mtr., with a load assessment for solar panels." },
       { k: "Supply & installation", d: "AC sheet removal and new roof sheets on 22,750 Sq. Mtr., bubble insulation over 15,000 Sq. Mtr., and 11,000 Sq. Mtr. of hot-dip galvanised weldmesh supplied and installed." },
       { k: "Outcome", d: "The full scope was completed on 31 March 2025." },
+    ],
+  },
+  {
+    n: "06",
+    client: "Alpha Natural Minerals",
+    title: "A 9,750 sq. ft. PEB with a lean-to, supplied and erected",
+    place: "India",
+    metric: { big: "9,750", unit: "Sq. Ft.", cap: "75 ft × 130 ft building, plus an additional lean-to section" },
+    timeline: ["Scope · Supply & erection", "Status · Completed"],
+    stages: [
+      { k: "Brief", d: "A pre-engineered building of 75 ft by 130 ft with a 20 ft clear height, plus a lean-to section, for Alpha Natural Minerals." },
+      { k: "Engineering & fabrication", d: "Primary and secondary structural steel designed and fabricated in-house, about 30 tonnes in total with the lean-to." },
+      { k: "Supply & erection", d: "Steel structure supplied to site and erected, with complete roofing and wall sheeting." },
+      { k: "Outcome", d: "Handed over complete: the building, lean-to, roofing and wall sheeting all delivered." },
     ],
   },
 ];
@@ -495,6 +562,18 @@ const ALL_TESTIMONIALS = [
     logo: "/images/clients/rswm-limited.png",
     logoBg: "#ffffff",
     photo: { src: RS("new-roof-aerial"), alt: "Aerial view of a new silver roof at the RSWM facility" },
+    letter: "",
+  },
+  {
+    client: "Alpha Natural Minerals",
+    project: "PEB Supply & Erection",
+    place: "India",
+    tag: "Completed project",
+    confirm: "Supply and erection of the pre-engineered steel building, with complete roofing and wall sheeting, was successfully completed.",
+    doc: "Project completion",
+    date: "",
+    logo: "/images/clients/alpha-natural-minerals.png",
+    logoBg: "#ffffff",
     letter: "",
   },
 ];

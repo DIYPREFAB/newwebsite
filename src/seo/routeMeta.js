@@ -40,7 +40,7 @@ const EXPLICIT = {
   },
   [ROUTE_PATHS.PROJECT_CASE_STUDIES]: {
     title: "Projects & Case Studies | DIY PreFab",
-    description: "Featured pre-engineered building and steel projects delivered by DIY PreFab: Wonder Cement, Banswara Syntex, Assure Buildcon, Tyre Technocrats and RSWM, with case studies, a project gallery and client confirmations.",
+    description: "Featured pre-engineered building and steel projects delivered by DIY PreFab: Wonder Cement, Banswara Syntex, Assure Buildcon, Tyre Technocrats, RSWM and Alpha Natural Minerals, with case studies, a project gallery and client confirmations.",
   },
   [ROUTE_PATHS.PLAN_IN_VAPI]: {
     title: "Plan a PEB in Vapi GIDC | Factory Sheds & Warehouses | DIY PreFab",
