@@ -602,10 +602,10 @@ function Sheet({ index, onClose, onSwitch, onTalk, lenisRef }) {
             <div className="pj-sh-gal-h">
               <h3 className="pj-sh-k">Project gallery</h3>
             </div>
-            {/* Rows of two. Every frame takes its photo's exact ratio and the two frames in a row share one height, so the
-                photos are never cropped and the whole set (four photos = two rows) stays on one screen. */}
+            {/* Always two rows (the first one takes the extra photo: 2+2, 3+2, 3+3). Every frame takes its photo's exact ratio and the frames
+                in a row share one height, so the photos are never cropped and the whole set stays on one screen. */}
             <div className="pj-gg">
-              {Array.from({ length: Math.ceil(p.gallery.length / 2) }, (_, r) => p.gallery.slice(r * 2, r * 2 + 2).map((g, j) => ({ g, i: r * 2 + j }))).map((row, ri) => (
+              {[p.gallery.slice(0, Math.ceil(p.gallery.length / 2)), p.gallery.slice(Math.ceil(p.gallery.length / 2))].map((row, r) => row.map((g, j) => ({ g, i: r ? Math.ceil(p.gallery.length / 2) + j : j }))).filter((row) => row.length).map((row, ri) => (
                 <div className="pj-gr" key={ri} style={{ "--n": row.length, "--sum": row.reduce((a, { g }) => a + (ratios[g.src] || 1.5), 0) }}>
                   {row.map(({ g, i }) => (
                     <div className="pj-gf" key={g.src} style={{ "--ar": ratios[g.src] || 1.5 }}>

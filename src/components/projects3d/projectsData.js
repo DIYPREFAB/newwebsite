@@ -120,7 +120,7 @@ const ALL_PROJECTS = [
     id: "banswara",
     logo: "/images/clients/banswara-syntex.png",
     logoBg: "#ffffff",
-    cover: { src: BS("cover-structure"), alt: "Completed pre-engineered steel structure against a clear sky" },
+    cover: { src: BS("cover-structure"), alt: "Completed pre-engineered steel structure against a clear sky", cap: "Completed steel structure" },
     kpi: { big: "5,565", unit: "Sq. Mtr.", label: "Across 3 facilities" },
     share: {
       tag: "Multi-facility PEB",
@@ -179,7 +179,7 @@ const ALL_PROJECTS = [
     id: "assure",
     logo: "/images/clients/assure-buildcon.svg",
     logoBg: "#16181b",
-    cover: { src: AS("cover-aerial"), alt: "Aerial view of the pre-engineered steel frame on site" },
+    cover: { src: AS("cover-aerial"), alt: "Aerial view of the pre-engineered steel frame on site", cap: "Aerial view of the steel frame" },
     kpi: { big: "9,150", unit: "Sq. Mtr.", label: "Built-up area" },
     share: {
       tag: "PEB supply & installation",
@@ -230,7 +230,7 @@ const ALL_PROJECTS = [
     id: "zambia",
     logo: "/images/clients/tyre-technocrats.png",
     logoBg: "#ffffff",
-    cover: { src: ZM("cover"), alt: "Pre-engineered steel building frame under erection in Zambia" },
+    cover: { src: ZM("cover"), alt: "Pre-engineered steel building frame under erection in Zambia", cap: "Steel frame under erection" },
     kpi: { big: "5,600", unit: "Sq. Mtr.", label: "Main building area" },
     share: {
       tag: "Main building & mezzanine",
@@ -283,7 +283,7 @@ const ALL_PROJECTS = [
     id: "rswm",
     logo: "/images/clients/rswm-limited.png",
     logoBg: "#ffffff",
-    cover: { src: RS("plant-aerial"), alt: "Aerial view of the RSWM manufacturing plant with large industrial roofs and a tree-lined internal road" },
+    cover: { src: RS("plant-aerial"), alt: "Aerial view of the RSWM manufacturing plant with large industrial roofs and a tree-lined internal road", cap: "RSWM plant from above" },
     kpi: { big: "22,750", unit: "Sq. Mtr.", label: "Roof sheet replaced" },
     share: {
       tag: "Roof replacement",
@@ -335,7 +335,7 @@ const ALL_PROJECTS = [
     id: "alpha",
     logo: "/images/clients/alpha-natural-minerals.png",
     logoBg: "#ffffff",
-    cover: { src: AL("cover"), alt: "Pre-engineered steel building frame under erection with a mobile crane on site" },
+    cover: { src: AL("cover"), alt: "Pre-engineered steel building frame under erection with a mobile crane on site", cap: "Crane on site, frame going up" },
     kpi: { big: "906", unit: "Sq. Mtr.", label: "Building area" },
     share: {
       tag: "PEB supply & erection",
@@ -384,7 +384,16 @@ const ALL_PROJECTS = [
     meta: [["Client", "Alpha Natural Minerals"]],
   },
 ];
-export const PROJECTS = renumber(ALL_PROJECTS.filter(isVisible));
+// The cover photo shown in a project’s hero is also part of that project’s gallery. It is added once, as the last photo,
+// unless the gallery already contains it (so Wonder Cement, whose cover is already its first photo, is left as it is).
+const withCoverInGallery = (p) => {
+  if (!p.cover?.src) return p;
+  const gallery = p.gallery || [];
+  if (gallery.some((g) => g.src === p.cover.src)) return p;
+  return { ...p, gallery: [...gallery, { src: p.cover.src, alt: p.cover.alt, cap: p.cover.cap || p.cover.alt }] };
+};
+
+export const PROJECTS = renumber(ALL_PROJECTS.map(withCoverInGallery).filter(isVisible));
 
 export const CASES_HEAD = {
   tag: "02 · Case Studies",
