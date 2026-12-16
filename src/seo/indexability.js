@@ -23,10 +23,16 @@ export const PATTERN_PATHS = [/^\/details\/[^/]+$/, /^\/project-case-studies\/[^
 // Blog articles: ONE inventory, read from the same module the article page renders from (blogData.js).
 // The sitemap, the Node server, the route meta tags and the blog list pages all use it, so a slug can never be
 // advertised (or answered with HTTP 200 / index,follow) unless /blog/:slug really renders an article.
-export const BLOG_POSTS = getPosts().map((p) => ({ slug: p.slug, publishedAt: p.publishedAt }));
+export const BLOG_POSTS = getPosts().map((p) => ({ slug: p.slug, publishedAt: p.publishedAt, hasGallery: !!p.gallery?.length }));
 export const BLOG_SLUGS = new Set(BLOG_POSTS.map((p) => p.slug));
+export const BLOG_GALLERY_SLUGS = new Set(BLOG_POSTS.filter((p) => p.hasGallery).map((p) => p.slug));
+export const isKnownBlogGalleryPath = (pathname) => {
+  const m = /^\/blog\/([^/]+)\/gallery$/.exec(pathname);
+  return !!m && BLOG_GALLERY_SLUGS.has(m[1]);
+};
+// An article, or the Blog Gallery page of an article that has photos
 export const isKnownBlogPath = (pathname) => {
   const m = /^\/blog\/([^/]+)$/.exec(pathname);
-  return !!m && BLOG_SLUGS.has(m[1]);
+  return (!!m && BLOG_SLUGS.has(m[1])) || isKnownBlogGalleryPath(pathname);
 };
 

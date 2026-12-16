@@ -23,6 +23,7 @@ const P = {
 
   BlogandNews: page(() => import("../../pages/BlogandNews")),
   BlogDetails: page(() => import("../../pages/BlogDetails")),
+  BlogGallery: page(() => import("../../pages/BlogGallery")),
 
   Career: page(() => import("../../pages/Career")),
   JobOpening: page(() => import("../../pages/JobOpening")),
@@ -77,6 +78,7 @@ const ROUTES = [
 
   [ROUTE_PATHS.BLOG_NEWS, P.BlogandNews],
   [ROUTE_PATHS.BLOG_DETAILS, P.BlogDetails],
+  [ROUTE_PATHS.BLOG_GALLERY, P.BlogGallery],
 
   [ROUTE_PATHS.CAREERS, P.Career],
   [ROUTE_PATHS.JOB_OPENINGS, P.JobOpening],

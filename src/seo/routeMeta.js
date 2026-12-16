@@ -100,6 +100,7 @@ export const normalizePath = (p = "/") => {
 
 // Dynamic routes keep their own metadata (blog posts come from the API); they only get safe defaults here.
 const DYNAMIC = [
+  { pattern: /^\/blog\/[^/]+\/gallery$/, meta: { title: "Blog Gallery | DIY PreFab", description: "Photos from this DIY PreFab blog post." } },
   { pattern: /^\/blog\/[^/]+$/, meta: { title: "Blog | DIY PreFab", description: "Read this article from DIY PreFab on prefab and steel construction." } },
   { pattern: /^\/project-case-studies\/[^/]+$/, meta: { title: "Project Details | DIY PreFab", description: "Scope, specifications, gallery and completion record of a DIY PreFab pre-engineered steel building project." } },
   { pattern: /^\/details\/[^/]+$/, meta: { title: "Details | DIY PreFab", description: "Details of this DIY PreFab offering.", robots: "noindex, follow" } },
@@ -111,7 +112,7 @@ export function getRouteMeta(pathname) {
   const path = normalizePath(pathname);
   let meta = EXPLICIT[path];
   // /blog/<unknown-slug> has nothing to claim: no canonical, no "index, follow" (the article page sets noindex itself)
-  if (!meta && /^\/blog\/[^/]+$/.test(path) && !isKnownBlogPath(path)) return null;
+  if (!meta && /^\/blog\/[^/]+(\/gallery)?$/.test(path) && !isKnownBlogPath(path)) return null;
   if (!meta) {
     const dyn = DYNAMIC.find((d) => d.pattern.test(path));
     if (dyn) meta = dyn.meta;

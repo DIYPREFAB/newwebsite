@@ -283,6 +283,58 @@ export const PodcastRecording = () => (
   </figure>
 );
 
+/* E-Summit'26 (IIT Bombay) photos, supplied with the Build for Billions recap. Captions follow the recap. */
+const EsPortrait = ({ src, alt, w, h, caption, natural }) => (
+  <figure className={`bt-fig bt-fig--photo ${natural ? "bt-fig--natural" : "bt-fig--portrait"}`}>
+    <img src={src} alt={alt} width={w} height={h} loading="lazy" />
+    <figcaption>{caption}</figcaption>
+  </figure>
+);
+export const EsVikram = () => (
+  <EsPortrait src="/images/blog/esummit26/vikram-tanna-garvit.webp" w={728} h={910}
+    alt="Vikram Tanna and Garvit Agrawal standing side by side and smiling at E-Summit'26, IIT Bombay."
+    caption="Vikram Tanna, with DIYPREFAB founder Garvit Agrawal." />
+);
+export const EsPraveen = () => (
+  <EsPortrait src="/images/blog/esummit26/praveen-das.webp" w={900} h={1000} natural
+    alt="Garvit Agrawal standing with Praveen Das, who holds a framed memento, in the covered walkway at E-Summit'26."
+    caption="Praveen Das, with DIYPREFAB founder Garvit Agrawal." />
+);
+export const EsQuestion = () => (
+  <EsPortrait src="/images/blog/esummit26/the-question.webp" w={800} h={1129} natural
+    alt="Garvit Agrawal standing in the audience with a microphone, asking the panel a question at E-Summit'26."
+    caption="The question, asked from the floor during the Q&A." />
+);
+export const EsStage = () => (
+  <figure className="bt-fig bt-fig--photo bt-fig--natural bt-fig--center">
+    <img src="/images/blog/esummit26/stage-panel.webp" alt="The Build for Billions panel on stage at E-Summit'26, with the speakers' photos on the screen behind them." width={1000} height={976} loading="lazy" />
+    <figcaption>The Build for Billions panel on stage, E-Cell, IIT Bombay.</figcaption>
+  </figure>
+);
+export const EsAvinash = () => (
+  <EsPortrait src="/images/blog/esummit26/avinash-mudaliar.webp" w={1000} h={947} natural
+    alt="Garvit Agrawal standing beside Avinash Mudaliar at E-Summit'26."
+    caption="Avinash Mudaliar, with DIYPREFAB founder Garvit Agrawal." />
+);
+export const EsAmit = () => (
+  <figure className="bt-fig bt-fig--photo bt-fig--square">
+    <img src="/images/blog/esummit26/amit-dabke.webp" alt="AmIIT Dabke speaking into a microphone on a stage lit in orange, from the Summit Spotlight poster." width={1000} height={950} loading="lazy" />
+    <figcaption>AmIIT Dabke, Summit Spotlight speaker at E-Summit&rsquo;26.</figcaption>
+  </figure>
+);
+export const EsVenue = () => (
+  <div className="bt-fig-pair">
+    <figure className="bt-fig bt-fig--photo bt-fig--wide">
+      <img src="/images/blog/esummit26/arena-floor.webp" alt="Garvit Agrawal and AmIIT Dabke at the Open Air Theatre, IIT Bombay, with the E-Summit'26 stage set behind them." width={900} height={600} loading="lazy" />
+      <figcaption>With AmIIT Dabke at the Open Air Theatre (OAT), IIT Bombay.</figcaption>
+    </figure>
+    <figure className="bt-fig bt-fig--photo bt-fig--wide">
+      <img src="/images/blog/esummit26/team-at-venue.webp" alt="Four men standing together at the E-Summit'26 venue." width={900} height={600} loading="lazy" />
+      <figcaption>With the team at the venue.</figcaption>
+    </figure>
+  </div>
+);
+
 export const FIGURES = {
   "evidence-flow": EvidenceFlow,
   "drainage-map": DrainageMap,
@@ -295,4 +347,11 @@ export const FIGURES = {
   "vapi-meeting": VapiMeeting,
   "olive-signing": OliveSigning,
   "podcast-recording": PodcastRecording,
+  "es-vikram": EsVikram,
+  "es-praveen": EsPraveen,
+  "es-avinash": EsAvinash,
+  "es-amit": EsAmit,
+  "es-venue": EsVenue,
+  "es-question": EsQuestion,
+  "es-stage": EsStage,
 };

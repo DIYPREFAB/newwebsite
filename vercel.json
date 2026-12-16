@@ -138,6 +138,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/blog/:slug/gallery",
+      "destination": "/index.html"
+    },
+    {
       "source": "/project-case-studies/:projectId",
       "destination": "/index.html"
     },

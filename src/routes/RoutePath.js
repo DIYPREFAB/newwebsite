@@ -12,6 +12,7 @@ const ROUTE_PATHS = {
 
   BLOG_NEWS: "/blog-news",
   BLOG_DETAILS: "/blog/:slug",
+  BLOG_GALLERY: "/blog/:slug/gallery",
 
   CAREERS: "/careers",
   JOB_OPENINGS: "/careers/job-openings",

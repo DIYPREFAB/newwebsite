@@ -64,6 +64,14 @@ const ArticleBody = ({ blocks }) => (
               </dl>
             </motion.aside>
           );
+        case "word":
+          return (
+            <motion.div key={i} className="bt-word" {...rise}>
+              <span className="bt-word-n">{b.n}</span>
+              <strong>{b.word}</strong>
+              <span className="bt-word-who"><Inline text={b.who} /></span>
+            </motion.div>
+          );
         case "split": {
           const Fig = FIGURES[b.figure];
           return (

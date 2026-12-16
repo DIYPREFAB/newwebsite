@@ -64,7 +64,7 @@ const PostCard = ({ post, index }) => {
         </header>
 
         <Link to={href} className="bt-cover" tabIndex={-1} aria-hidden="true">
-          <img src={post.cover} alt="" loading={index === 0 ? "eager" : "lazy"} width="1200" height="630" />
+          <img src={post.cardCover || post.cover} alt="" loading={index === 0 ? "eager" : "lazy"} width="1200" height="630" />
         </Link>
         {/* cover alt text lives with the article page; in the feed the image is decorative beside the title link */}
 

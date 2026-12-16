@@ -11,7 +11,7 @@ import "./homenav-menu.css";
 
 const KEY_BENEFITS = "/key-benefits-of-prefab-construction";
 const LINKEDIN = "https://www.linkedin.com/company/diyprefab";
-const LIVE_URL = "https://www.diyprefab.com/blog/viral-jasu-bhai-on-getting-peb-projects-right-plan-before-you-build";
+const LIVE_URL = "https://www.diyprefab.com/blog/build-for-billions-iit-bombay-esummit26-meet-the-speakers";
 
 // One compact nav, fixed on every page (never hides). Hamburger only appears on small screens.
 export default function HomeNav({ onCta }) {
@@ -26,7 +26,7 @@ export default function HomeNav({ onCta }) {
     // Products & Services also opens its page directly (no dropdown); the product pages are reached from inside it
     if (/^products?\s*(&|and)/i.test(n.title?.trim() || "")) return { title: n.title, link: n.link, submenu: [] };
     // Blog & News also opens its page directly (no dropdown); the articles are reached from inside it
-    if (/^blog/i.test(n.title?.trim() || "")) return { title: n.title, link: n.link, submenu: [] };
+    if (/^blog/i.test(n.title?.trim() || "")) return { title: n.title, link: n.link, submenu: [], alsoActive: "/blog/" };
     // Project & Case Studies also opens its page directly (no dropdown); projects, case studies, gallery and testimonials are sections inside it
     if (/^project/i.test(n.title?.trim() || "")) return { title: n.title, link: n.link, submenu: [] };
     // Applications also opens its page directly; the sector pages are reached from inside it
@@ -37,6 +37,9 @@ export default function HomeNav({ onCta }) {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  // Keeps a nav item lit on its child pages too (Blog & News stays active while reading an article or its gallery)
+  const navCls = (n) => ({ isActive }) =>
+    isActive || (n.alsoActive && location.pathname.startsWith(n.alsoActive)) ? "active" : undefined;
   const burgerRef = useRef(null);
   const closeRef = useRef(null);
   const menuRef = useRef(null);
@@ -172,7 +175,7 @@ export default function HomeNav({ onCta }) {
           <ul>
             {items.map((n, i) => (
               <li key={n.title} style={{ "--i": i }}>
-                <NavLink to={n.link} replace={inMenu} end={n.link === "/"} onClick={close} tabIndex={tab}>
+                <NavLink to={n.link} replace={inMenu} end={n.link === "/"} className={navCls(n)} onClick={close} tabIndex={tab}>
                   <em>{pad(i + 1)}</em>
                   <span>{n.title}</span>
                   <b aria-hidden="true"><FaArrowRight /></b>
@@ -212,7 +215,7 @@ export default function HomeNav({ onCta }) {
             const id = `hn-drop-${String(n.title).replace(/\W+/g, "-").toLowerCase()}`;
             return (
               <div className={`hn-item${has ? " has-drop" : ""}${isOpen ? " open" : ""}`} key={n.title} data-drop={has ? n.title : undefined}>
-                <NavLink to={n.link} end={n.link === "/"} onClick={() => setDrop(null)}>{n.title}</NavLink>
+                <NavLink to={n.link} end={n.link === "/"} className={navCls(n)} onClick={() => setDrop(null)}>{n.title}</NavLink>
                 {has && (
                   <>
                     <button

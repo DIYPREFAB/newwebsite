@@ -12,6 +12,173 @@ export const KINDS = {
 };
 
 const posts = [
+  /* ------------------------------------------------------------------ 16 Dec: E-Summit'26, IIT Bombay, Build for Billions ------------ */
+  {
+    id: "build-for-billions-esummit26",
+    territory: "Maharashtra",
+    slug: "build-for-billions-iit-bombay-esummit26-meet-the-speakers",
+    kind: "briefing",
+    title: "Build for Billions: what three words taught us about trust",
+    seoTitle: "Build for Billions at IIT Bombay E-Summit’26: What Three Words Taught Us About Trust",
+    seoDescription:
+      "At E-Summit’26, IIT Bombay, DIYPREFAB founder Garvit Agrawal asked the Build for Billions panel what makes people trust what a creator shares. Three one-word answers now shape how we present our work, and how we intend to grow.",
+    dek: "At E-Summit’26, IIT Bombay, a single question about trust drew three one-word answers. Together, they now shape how DIYPREFAB presents its work, and how we intend to grow.",
+    publishedAt: "2026-12-16T14:00:00+05:30",
+    sourceLine: "Firsthand account by Garvit Agrawal, founder of DIYPREFAB, from the Build for Billions session at E-Summit’26, IIT Bombay",
+    tags: ["E-Summit’26", "IIT Bombay", "E-Cell", "Build for Billions", "Trust", "DIYPREFAB", "AmIIT Dabke"],
+    cover: "/images/blog/esummit26/iit-bombay-cover.webp",
+    // Feed card and "more posts" cards use the photo from slide 1 of the Build for Billions deck; the article page keeps the IIT Bombay photo
+    cardCover: "/images/blog/esummit26/cover-slide1.webp",
+    ogImage: "/images/blog/og/build-for-billions-esummit26.jpg",
+    coverAlt:
+      "Garvit Agrawal, founder of DIYPREFAB, standing in front of the Indian Institute of Technology Bombay name wall with the institute emblem above.",
+    // Photos for the Blog Gallery page (/blog/<slug>/gallery). Full images open in the viewer; thumbs fill the grid.
+    gallery: [
+      { src: "/images/blog/esummit26/gallery/01-iit-bombay.webp", w: 1800, h: 1350, caption: "Arriving at IIT Bombay for E-Summit’26.", alt: "Garvit Agrawal in front of the IIT Bombay name wall." },
+      { src: "/images/blog/esummit26/gallery/02-the-question.webp", w: 1020, h: 1440, caption: "The question, asked from the floor during the Q&A.", alt: "Garvit Agrawal holding a microphone in the audience." },
+      { src: "/images/blog/esummit26/gallery/03-stage.webp", w: 1148, h: 1120, caption: "The Build for Billions panel on stage.", alt: "The panel seated on stage with the speakers’ photos on the screen." },
+      { src: "/images/blog/esummit26/gallery/04-vikram-tanna.webp", w: 1140, h: 1160, caption: "With Vikram Tanna, who answered “Creator”.", alt: "Vikram Tanna and Garvit Agrawal smiling together." },
+      { src: "/images/blog/esummit26/gallery/05-praveen-das.webp", w: 1440, h: 1600, caption: "With Praveen Das, who answered “Knowledge”.", alt: "Garvit Agrawal with Praveen Das, who holds a framed memento." },
+      { src: "/images/blog/esummit26/gallery/07-avinash-mudaliar.webp", w: 1465, h: 1388, caption: "With Avinash Mudaliar, who answered “People”.", alt: "Garvit Agrawal standing beside Avinash Mudaliar." },
+      { src: "/images/blog/esummit26/gallery/08-amit-dabke.webp", w: 1162, h: 1104, caption: "AmIIT Dabke, Summit Spotlight speaker.", alt: "AmIIT Dabke speaking into a microphone on an orange-lit stage." },
+      { src: "/images/blog/esummit26/gallery/09-arena-floor.webp", w: 900, h: 600, caption: "With AmIIT Dabke at the Open Air Theatre (OAT), IIT Bombay.", alt: "Garvit Agrawal and AmIIT Dabke on the arena floor with the stage behind them." },
+      { src: "/images/blog/esummit26/gallery/10-team-at-venue.webp", w: 900, h: 600, caption: "With the team at the venue.", alt: "Four men standing together at the E-Summit’26 venue." },
+    ],
+    blocks: [
+      {
+        t: "p",
+        text: "Every pre-engineered building begins long before the first steel is cut. It begins when a client decides to trust the people who will design, fabricate and erect it. Earning that trust has always been central to our work at DIYPREFAB, and today, much of it is earned online, through what we choose to share and how we share it.",
+      },
+      {
+        t: "p",
+        text: "That is what brought our founder, Garvit Agrawal, to Build for Billions at E-Summit’26, hosted by E-Cell at IIT Bombay on 12 and 13 December. The session examined the evolution of digital platforms and the new models shaping how content is created and distributed.[1]",
+      },
+      { t: "h2", id: "the-question", text: "The question we brought" },
+      {
+        t: "split",
+        figure: "es-question",
+        items: [
+          "During the audience Q&A, Garvit put a single question to the panel:",
+          "**“In one word, what makes people trust the content a creator shares?”**",
+          "For a company that builds factories and warehouses, this is a practical question. A client reviewing our work online cannot walk the fabrication floor or inspect a weld. Their confidence rests on what we present, and on whether it reflects genuine competence.",
+          "Three panellists answered, each in a single word. Taken together, their answers formed a clear framework.",
+        ],
+      },
+      { t: "h2", id: "creator", text: "Creator: who stands behind the work" },
+      { t: "word", n: "Answer 01", word: "“Creator”", who: "Vikram Tanna, **CEO, Eros Universe and Eros Now**" },
+      {
+        t: "split",
+        figure: "es-vikram",
+        items: [
+          "Vikram Tanna is **CEO of Eros Universe and Eros Now**, bringing more than two decades of experience across media and digital platforms.",
+          "His answer placed the individual at the centre. People assess the messenger before they assess the message.",
+          "**For DIYPREFAB,** this means our projects will be presented by the people who delivered them: the engineers who designed each structure and the site teams who erected it. Clients should hear directly from those accountable for the work.",
+        ],
+      },
+      { t: "h2", id: "knowledge", text: "Knowledge: the reasoning behind it" },
+      { t: "word", n: "Answer 02", word: "“Knowledge”", who: "Praveen Das, **Lead Partnerships Manager, South Asia, Wikimedia Foundation**" },
+      {
+        t: "split",
+        figure: "es-praveen",
+        items: [
+          "Praveen Das is **Lead Partnerships Manager, South Asia** at the **Wikimedia Foundation**, the nonprofit behind Wikipedia.",
+          "His answer moved the focus to substance. Once people know who is speaking, they look for evidence of understanding.",
+          "**For DIYPREFAB,** this means sharing the reasoning behind each decision, not just the outcome: why a design was revised, and what was verified before the steel left our factory. When the reasoning is visible, clients can judge it for themselves.",
+        ],
+      },
+      { t: "h2", id: "people", text: "People: the client it serves" },
+      { t: "word", n: "Answer 03", word: "“People”", who: "Avinash Mudaliar, **Co-founder and CEO, HT Labs (HT Media)**" },
+      {
+        t: "split",
+        figure: "es-avinash",
+        items: [
+          "Avinash Mudaliar is **Co-founder and CEO of HT Labs** at **HT Media**, and earlier co-founded the music platform **Gaana**.",
+          "His answer turned to the audience itself. Content earns trust when it exists to meet a real need.",
+          "**For DIYPREFAB,** this means starting with the questions our clients actually ask: how long a project will take, and what happens when site conditions change. Content that answers those questions is content worth reading.",
+        ],
+      },
+      { t: "h2", id: "one-framework", text: "Three answers, one framework" },
+      {
+        t: "p",
+        text: "Read together, the three answers describe a single principle: **trust is built when people know who stands behind the work, can follow the reasoning, and recognise that it was created for them.** This is our own reading of the session, not a position the panel stated jointly.",
+      },
+      {
+        t: "example",
+        title: "How DIYPREFAB will present its projects",
+        rows: [
+          ["Creator", "Each project is presented, by name, by the engineer or site lead who delivered it."],
+          ["Knowledge", "Each presentation explains the key decisions: what changed, what was checked, and why."],
+          ["People", "Each one begins with a question a client would ask, and answers it clearly."],
+        ],
+      },
+      { t: "h2", id: "trust-within", text: "Trust begins within the organisation" },
+      {
+        t: "split",
+        figure: "es-amit",
+        items: [
+          "**AmIIT Dabke** | [LinkedIn](https://www.linkedin.com/in/amiit-dabke-7617233)",
+          "**Summit Spotlight speaker** and **Eureka! jury member** at E-Summit’26. **Fractional CHRO**, **Certified Independent Director** and **Executive Coach**, working with founder-led companies on leadership and organisational transformation.",
+          "The framework raised a further question, one that reaches beyond communication. If clients are to hear from the people who do the work, those people must be empowered to own their decisions. That question shaped our conversation with AmIIT Dabke at the **Open Air Theatre (OAT)**, the outdoor arena in IIT Bombay’s Student Activity Centre that hosts E-Summit’s evening events.",
+        ],
+      },
+      {
+        t: "p",
+        text: "Garvit shared the direction DIYPREFAB is taking: **quick commerce for industrial construction, built on trust.** Our aim is to connect approved drawings, material requirements, suppliers and site teams, so that the right material reaches the right site with fewer delays, and without compromising engineering or quality checks.",
+      },
+      {
+        t: "p",
+        text: "He also shared the challenge that comes with that growth: establishing clear ownership and developing leaders who can make sound decisions independently, without every decision returning to the founders. It reflects a lesson from twelve years as an entrepreneur, more than four of them in pre-engineered steel buildings. Projects move faster when everyone knows who owns the next decision and can rely on the information in front of them.",
+      },
+      {
+        t: "p",
+        text: "AmIIT saw ownership, decision-making and reliable information not as operational priorities alone, but as the foundations of an organisation that can scale sustainably. In his experience, the transition from an entrepreneur-led business to a professionally managed one takes more than hiring or HR processes. It requires leadership capability, clear accountability, sound decision-making frameworks, and close alignment between people, performance and business priorities.",
+      },
+      {
+        t: "note",
+        title: "AmIIT Dabke’s objective",
+        text: "To help founders move from being the centre of every decision to building a team that can take ownership, make sound decisions and deliver results independently.",
+      },
+      { t: "h2", id: "the-way-forward", text: "The way forward" },
+      {
+        t: "p",
+        text: "This is where the two parts of the summit came together. The panel described how clients come to trust what a company shares. Our conversation with AmIIT showed that the same three principles must first hold true inside the company.",
+      },
+      {
+        t: "example",
+        title: "The same three principles, inside DIYPREFAB",
+        rows: [
+          ["Creator", "Every decision has a clear owner, rather than defaulting to the founders."],
+          ["Knowledge", "Every team works from the same reliable information: approved drawings, material requirements and quality checks."],
+          ["People", "Leaders are equipped to decide independently, so clients are never kept waiting."],
+        ],
+      },
+      {
+        t: "p",
+        text: "Clients can trust what we present only if the team behind it owns its decisions and works from shared, reliable information. As DIYPREFAB grows, we are exploring how a fractional CHRO engagement can help us build that foundation.",
+      },
+      {
+        t: "note",
+        title: "Our commitment",
+        text: "Every project we share will show who delivered it, the reasoning behind it, and the client question it answers. We would value your perspective: in one word, what makes you trust a company’s work?",
+      },
+      { t: "figure", id: "es-venue" },
+      {
+        t: "p",
+        text: "View the full set of photographs from E-Summit’26 in the [Blog Gallery](/blog/build-for-billions-iit-bombay-esummit26-meet-the-speakers/gallery). Related reading: [Plan before you build: Viral Jasu Bhai on getting PEB projects right](/blog/viral-jasu-bhai-on-getting-peb-projects-right-plan-before-you-build).",
+      },
+    ],
+    sources: [
+      {
+        n: 1,
+        title: "Build for Billions session, E-Summit’26, IIT Bombay",
+        meta: "Firsthand account by Garvit Agrawal, founder of DIYPREFAB, with photographs taken at E-Summit’26 (12–13 December 2026).",
+      },
+    ],
+    sourceNote:
+      "Only the one-word answers are attributed to the panellists. The interpretation of each answer, the framework and DIYPREFAB’s plans are our own.",
+    cta: { label: "Talk to our team", to: "/contact-us" },
+    next: "viral-jasu-bhai-on-getting-peb-projects-right-plan-before-you-build",
+  },
   /* ------------------------------------------------------------------ 28 Nov: Podcast rapid fire with Viral Jasu Bhai ------------ */
   {
     id: "viral-jasu-bhai-rapid-fire",

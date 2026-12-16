@@ -10,9 +10,10 @@ import ArticleBody, { Inline } from "../components/blogthread/ArticleBody";
 import { sharePost } from "../components/blogthread/PostCard";
 import { FontLinks, useBlogBody } from "../components/blogthread/PageShell";
 import { getPost, getPosts, KINDS, absoluteUrl } from "../components/blogthread/blogData";
-import { IconArrow, IconBack, IconClock, IconPin, IconQuery, IconShare } from "../components/blogthread/icons";
+import { IconArrow, IconBack, IconClock, IconGallery, IconPin, IconQuery, IconShare } from "../components/blogthread/icons";
 import { formatDate, formatDay } from "../components/blogthread/utils";
 import "../components/blogthread/blogthread.css";
+import "../components/blogthread/gallery.css";
 
 const ease = [0.2, 0.7, 0.2, 1];
 
@@ -79,6 +80,9 @@ const ArticlePage = ({ post }) => {
             <Link to="/blog-news"><IconBack width={16} height={16} /> Blog and news</Link>
             <span className="bt-badges">
               <Link to={`/blog-news?territory=${post.territory.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="bt-terr-pill" title={`More posts from ${post.territory}`}><IconPin width={14} height={14} />{post.territory}</Link>
+              {post.gallery?.length ? (
+                <Link to={`/blog/${post.slug}/gallery`} className="bt-gallery-pill" title={`${post.gallery.length} photos from this post`}><IconGallery />Blog Gallery</Link>
+              ) : null}
               <span className={`bt-kind bt-kind--${post.kind}`}>{kind.label}</span>
             </span>
           </motion.nav>
@@ -159,7 +163,7 @@ const ArticlePage = ({ post }) => {
             {[next, ...others].filter(Boolean).map((p, i) => (
               <motion.div key={p.id} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, margin: "-60px" }} transition={{ duration: 0.45, delay: i * 0.08, ease }}>
                 <Link to={`/blog/${p.slug}`} className={`bt-more-card${i === 0 ? " is-next" : ""}`}>
-                  <img src={p.cover} alt="" loading="lazy" width="1200" height="630" />
+                  <img src={p.cardCover || p.cover} alt="" loading="lazy" width="1200" height="630" />
                   <span className={`bt-kind bt-kind--${p.kind}`}>{KINDS[p.kind].label}</span>
                   <strong>{p.title}</strong>
                   <span className="bt-more-meta">{formatDay(p.publishedAt)} · {p.readMin} min read</span>
