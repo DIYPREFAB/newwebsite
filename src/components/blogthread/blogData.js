@@ -40,7 +40,7 @@ const posts = [
       { src: "/images/blog/esummit26/gallery/04-vikram-tanna.webp", w: 1140, h: 1160, caption: "With Vikram Tanna, who answered “Creator”.", alt: "Vikram Tanna and Garvit Agrawal smiling together." },
       { src: "/images/blog/esummit26/gallery/05-praveen-das.webp", w: 1440, h: 1600, caption: "With Praveen Das, who answered “Knowledge”.", alt: "Garvit Agrawal with Praveen Das, who holds a framed memento." },
       { src: "/images/blog/esummit26/gallery/07-avinash-mudaliar.webp", w: 1465, h: 1388, caption: "With Avinash Mudaliar, who answered “People”.", alt: "Garvit Agrawal standing beside Avinash Mudaliar." },
-      { src: "/images/blog/esummit26/gallery/08-amit-dabke.webp", w: 1162, h: 1104, caption: "AmIIT Dabke, Summit Spotlight speaker.", alt: "AmIIT Dabke speaking into a microphone on an orange-lit stage." },
+      { src: "/images/blog/esummit26/gallery/08-amit-dabke.webp", w: 1162, h: 1104, caption: "AmIIT Dabke, Summit Spotlight Jury Member.", alt: "AmIIT Dabke speaking into a microphone on an orange-lit stage." },
       { src: "/images/blog/esummit26/gallery/09-arena-floor.webp", w: 900, h: 600, caption: "With AmIIT Dabke at the Open Air Theatre (OAT), IIT Bombay.", alt: "Garvit Agrawal and AmIIT Dabke on the arena floor with the stage behind them." },
       { src: "/images/blog/esummit26/gallery/10-team-at-venue.webp", w: 900, h: 600, caption: "With the team at the venue.", alt: "Four men standing together at the E-Summit’26 venue." },
     ],
