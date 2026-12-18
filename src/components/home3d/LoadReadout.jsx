@@ -3,19 +3,19 @@ import "./loadreadout.css";
 
 /**
  * Small engineering read-out in the top-right corner of the home page.
- * Visible from the very first screen. It follows the hero's scroll: Line load (kN/m) -> Moment (kN·m) -> Force (kN), and the Force then stays on screen for every
- * scroll after that. It is rendered into <body> (fixed) so it is not carried away when the pinned hero releases.
+ * Visible from the very first screen. It follows the hero's scroll, Force first: Support reaction (kN) -> Line load (kN/m) -> Moment (kN·m),
+ * and the Moment then stays on screen for every scroll after that. It is rendered into <body> (fixed) so it is not carried away when the pinned hero releases.
  *
  * The three numbers are one consistent worked example for the building shown (illustrative, not a design calculation):
  *   w = 9.38 kN/m on the rafter (6.25 m bay x 1.5 kN/m² design pressure)
- *   M = w·L²/8   (simply supported span)        F = w·L/2   (end reaction)
+ *   M = w·L²/8   (simply supported span)        R = w·L/2   (ONE support reaction, not the total applied load w·L)
  */
 const W = 9.375; // kN/m  (6.25 m x 1.5 kN/m²)
 
 const readings = (span) => [
+  { key: "reaction", label: "Support reaction", unit: "kN", value: (W * span) / 2, dec: 1 },
   { key: "line", label: "Line load", unit: "kN/m", value: W, dec: 2 },
   { key: "moment", label: "Moment", unit: "kN·m", value: (W * span * span) / 8, dec: 1 },
-  { key: "force", label: "Force", unit: "kN", value: (W * span) / 2, dec: 1 },
 ];
 
 const fmt = (v, d) => v.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });

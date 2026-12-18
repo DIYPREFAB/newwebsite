@@ -1,5 +1,6 @@
 import ROUTE_PATHS from "../routes/RoutePath.js";
 import { getPosts } from "../components/blogthread/blogData.js";
+import { JOB_IDS } from "../components/careers3d/jobsData.js";
 
 // Pure data (no JSX / assets) so the build scripts and the Node server can import it too.
 // Routes that exist but must not be indexed: campaign landing pages and thin utility pages.
@@ -19,6 +20,10 @@ export const STATIC_PATHS = [
 
 // Parameterised routes, as regular expressions (same shapes as the <Route path> patterns).
 export const PATTERN_PATHS = [/^\/details\/[^/]+$/, /^\/project-case-studies\/[^/]+$/];
+
+// Job detail pages: only the ids of jobs that exist answer 200 (an unknown id stays a real 404, never a soft 404).
+export const JOB_DETAIL_PATHS = JOB_IDS.map((id) => `${ROUTE_PATHS.JOB_OPENINGS}/${id}`);
+export const isKnownJobPath = (pathname) => JOB_DETAIL_PATHS.includes(pathname);
 
 // Blog articles: ONE inventory, read from the same module the article page renders from (blogData.js).
 // The sitemap, the Node server, the route meta tags and the blog list pages all use it, so a slug can never be

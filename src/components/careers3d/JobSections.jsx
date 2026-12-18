@@ -147,7 +147,7 @@ export default function JobSections() {
           <p className="ct-hero-p">{JOB_TEXT}</p>
           <div className="ct-hero-cta">
             <button type="button" className="ct-btn" onClick={() => scrollToEl(lenisRef, root.current?.querySelector(".cr-list"))}>Browse roles<i><FaArrowRight /></i></button>
-            <Link to={ROUTE_PATHS.CAREERS} className="ct-btn ct-btn--ghost">Our culture</Link>
+            <Link to={ROUTE_PATHS.WORK_CULTURE} className="ct-btn ct-btn--ghost">Our culture</Link>
           </div>
         </div>
         <div className="ct-scroll" aria-hidden="true"><i />Scroll</div>
@@ -238,7 +238,7 @@ export default function JobSections() {
           <span className="ct-tag">Not sure yet?</span>
           <h2 className="ct-h2">See what it is like to <span className="hl">work with us.</span></h2>
           <p className="ct-hero-p">Our values, our team and the way we grow people.</p>
-          <Link to={ROUTE_PATHS.CAREERS} className="ct-btn">Our work culture<i><FaArrowRight /></i></Link>
+          <Link to={ROUTE_PATHS.WORK_CULTURE} className="ct-btn">Our work culture<i><FaArrowRight /></i></Link>
         </div>
       </section>
     </div>

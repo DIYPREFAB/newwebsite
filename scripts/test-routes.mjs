@@ -6,7 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { server } from "../server.js";
-import { STATIC_PATHS, BLOG_SLUGS } from "../src/seo/indexability.js";
+import { STATIC_PATHS, BLOG_SLUGS, JOB_DETAIL_PATHS } from "../src/seo/indexability.js";
+import ROUTE_PATHS from "../src/routes/RoutePath.js";
 import staticBlogs from "../src/data/staticBlogs.js";
 import LEGACY_REDIRECTS from "../src/routes/redirects.js";
 
@@ -56,12 +57,23 @@ const check = async (p, status, loc) => {
   return res;
 };
 for (const p of STATIC_PATHS) await check(p, 200);
-for (const p of ["/details/anything", ...[...BLOG_SLUGS].map((s) => `/blog/${s}`)]) await check(p, 200);
+for (const p of ["/details/anything", ...JOB_DETAIL_PATHS, ...[...BLOG_SLUGS].map((s) => `/blog/${s}`)]) await check(p, 200);
+
+// Vercel serves only what vercel.json rewrites: every concrete route and every real job page needs its own exact
+// rewrite there, and no job id that does not exist may have one (it would turn a real 404 into a soft 404).
+const vercel = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"));
+const rewrites = new Set((vercel.rewrites || []).map((r) => r.source));
+for (const p of [...STATIC_PATHS.filter((p) => p !== "/"), ...JOB_DETAIL_PATHS]) {
+  if (!rewrites.has(p)) { fail += 1; console.log(`FAIL vercel.json: no rewrite for ${p} (direct load would 404 on Vercel)`); }
+}
+for (const s of rewrites) {
+  if (s.startsWith(`${ROUTE_PATHS.JOB_OPENINGS}/`) && !JOB_DETAIL_PATHS.includes(s)) { fail += 1; console.log(`FAIL vercel.json: rewrite ${s} is not a current job`); }
+}
 for (const [from, to] of Object.entries(LEGACY_REDIRECTS)) await check(from, 301, to);
 await check("/about-us/", 301, "/about-us");
 // unknown / retired article slugs (including the old staticBlogs ones) must be a real 404, not a 200 "not found" page
 const deadBlog = ["/blog/some-post", ...staticBlogs.filter((b) => !BLOG_SLUGS.has(b.slug)).map((b) => `/blog/${b.slug}`)];
-for (const p of [...RETIRED, "/nope", "/careers/nothing", "/contact-us/locate-our-dealers", "/blog-news/x/y", ...deadBlog]) {
+for (const p of [...RETIRED, "/nope", "/careers/nothing", "/careers/job-openings/99", "/careers/job-openings/abc", "/contact-us/locate-our-dealers", "/blog-news/x/y", ...deadBlog]) {
   const res = await check(p, 404);
   if (res.headers.get("x-robots-tag") !== "noindex") { fail += 1; console.log(`FAIL ${p}: missing X-Robots-Tag noindex`); }
 }

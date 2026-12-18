@@ -526,7 +526,7 @@ const ALL_TESTIMONIALS = [
     doc: "Work Completion Certificate",
     date: "29 March 2026",
     logo: "/images/clients/wonder-cement.png",
-    letter: "/docs/completion/wonder-cement-work-completion-certificate.pdf",
+    letter: "", // add public/docs/completion/wonder-cement-work-completion-certificate.pdf, then set "/docs/completion/wonder-cement-work-completion-certificate.pdf" (file was never committed, link 404'd)
   },
   {
     client: "Tyre Technocrats (India) Pvt. Ltd.",
@@ -548,7 +548,7 @@ const ALL_TESTIMONIALS = [
     doc: "Work Completion Letter",
     date: "19 February 2025",
     logo: "/images/clients/banswara-syntex.png",
-    letter: "/docs/completion/banswara-syntex-work-completion-letter.pdf",
+    letter: "", // add public/docs/completion/banswara-syntex-work-completion-letter.pdf, then set "/docs/completion/banswara-syntex-work-completion-letter.pdf" (file was never committed, link 404'd)
   },
   {
     client: "Assure Buildcon Private Limited",
@@ -559,7 +559,7 @@ const ALL_TESTIMONIALS = [
     date: "30 March 2026",
     logo: "/images/clients/assure-buildcon.svg",
     logoBg: "#16181b",
-    letter: "/docs/completion/assure-buildcon-project-completion.pdf",
+    letter: "", // add public/docs/completion/assure-buildcon-project-completion.pdf, then set "/docs/completion/assure-buildcon-project-completion.pdf" (file was never committed, link 404'd)
   },
   {
     client: "RSWM Limited (Lodha)",
