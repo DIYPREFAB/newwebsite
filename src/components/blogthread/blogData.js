@@ -43,6 +43,7 @@ const posts = [
       { src: "/images/blog/esummit26/gallery/08-amit-dabke.webp", w: 1162, h: 1104, caption: "AmIIT Dabke, Summit Spotlight Jury Member.", alt: "AmIIT Dabke speaking into a microphone on an orange-lit stage." },
       { src: "/images/blog/esummit26/gallery/09-arena-floor.webp", w: 900, h: 600, caption: "With AmIIT Dabke at the Open Air Theatre (OAT), IIT Bombay.", alt: "Garvit Agrawal and AmIIT Dabke on the arena floor with the stage behind them." },
       { src: "/images/blog/esummit26/gallery/10-team-at-venue.webp", w: 900, h: 600, caption: "With the team at the venue.", alt: "Four men standing together at the E-Summit’26 venue." },
+      { src: "/images/blog/esummit26/gallery/11-civil-engineering.webp", w: 1800, h: 819, caption: "Having coffee outside the Civil Engineering department, IIT Bombay.", alt: "A man in a checked blazer holding a coffee cup outside the Civil Engineering building at IIT Bombay, its name shown in Hindi and English." },
     ],
     blocks: [
       {
