@@ -1,4 +1,4 @@
-import { createElement, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import ROUTE_PATHS from "../../routes/RoutePath";
 import gsap from "gsap";
@@ -11,6 +11,7 @@ import SteelBits from "../home3d/SteelBits";
 import BimHero from "./BimHero";
 import TerritoryDropdown from "../../common/TerritoryDropdown";
 import HeroBackdrop from "./HeroBackdrop";
+import TrustDemo from "./TrustDemo";
 import Cursor from "../home3d/Cursor";
 import { bookCall } from "../home3d/booking";
 import {
@@ -743,6 +744,16 @@ export function ProjectDetailView({ projectId }) {
 export default function ProjectsSections() {
   const root = useRef(null);
   const lenisRef = useRef(null);
+  const [trustOpen, setTrustOpen] = useState(false);
+  const [trustFrom, setTrustFrom] = useState(null);
+  const trustBtn = useRef(null);
+  // where the Trust Demo button sits, as an offset from the screen centre: the popup grows out of it and shrinks back into it
+  const measureTrust = () => {
+    const r = trustBtn.current?.getBoundingClientRect();
+    if (r) setTrustFrom({ x: r.left + r.width / 2 - innerWidth / 2, y: r.top + r.height / 2 - innerHeight / 2 });
+  };
+  const openTrust = () => { measureTrust(); setTrustOpen(true); };
+  const closeTrust = useCallback(() => { measureTrust(); setTrustOpen(false); }, []);
   const navigate = useNavigate();
   const navType = useNavigationType();
   // the global "Presenting DIYPREFAB project" screen (ProjectsPresenting, mounted in App.jsx) asks us to glide to the projects once it lifts
@@ -866,7 +877,10 @@ export default function ProjectsSections() {
             .from(".pj-hero-p, .pj-hero-s, .pj-hero-cta > *", { y: 30, opacity: 0, stagger: 0.08, duration: 0.8, clearProps: "opacity,transform" }, 0.9)
             .fromTo(".pj-bim", { clipPath: "inset(0% 0% 100% 0% round 30px)", scale: 0.94 }, { clipPath: "inset(0% 0% 0% 0% round 30px)", scale: 1, duration: 1.4, ease: "power4.inOut", clearProps: "clipPath,transform" }, 0.5)
             .from(".pj-bim-hud > *", { y: 24, opacity: 0, stagger: 0.14, duration: 0.9, clearProps: "opacity,transform" }, 1.3)
-            .from(".pj-hero-foot > *", { y: 46, opacity: 0, stagger: 0.1, duration: 0.9, clearProps: "opacity,transform" }, 1.35);
+            .from(".pj-hero-foot > .pj-stat", { y: 46, opacity: 0, stagger: 0.1, duration: 0.9, clearProps: "opacity,transform" }, 1.35)
+            // the Trust Demo row fades in only after the stat cards have landed, so they never slide across it
+            // (">+0.4": the cards also carry a .3s CSS transform transition, so wait for that to settle too)
+            .from(".pj-trust-row", { y: 10, opacity: 0, duration: 0.6, clearProps: "opacity,transform" }, ">+0.4");
           if (heroCount) {
             heroCount.textContent = "0";
             intro.to(hc, { v: Number(heroCount.dataset.to), duration: 1.9, ease: "power2.out", onUpdate: () => { heroCount.textContent = fmtNum(hc.v, 0); } }, 1.5);
@@ -1170,6 +1184,7 @@ export default function ProjectsSections() {
     <div className="pj-root" ref={root}>
       <Cursor />
       <i className="pj-progress" aria-hidden="true" />
+      <TrustDemo open={trustOpen} onClose={closeTrust} lenisRef={lenisRef} from={trustFrom} />
 
       {/* ============ Hero ============ */}
       <header className="pj-sec pj-hero">
@@ -1194,12 +1209,19 @@ export default function ProjectsSections() {
         </div>
 
         <div className="pj-hero-foot">
-          <button type="button" className="pj-stat" onClick={() => jump("#projects")} data-cursor="Go" aria-label="Jump to featured projects">
+          <button type="button" className="pj-stat" onClick={() => jump("#projects")} aria-label="Jump to featured projects">
             <b>{pad2(PROJECTS.length)}</b><strong>{HERO.chips[0].t}</strong><em>{HERO.chips[0].e}</em>
           </button>
-          <button type="button" className="pj-stat" onClick={() => jump("#cases")} data-cursor="Go" aria-label="Jump to case studies">
+          <button type="button" className="pj-stat" onClick={() => jump("#cases")} aria-label="Jump to case studies">
             <b><span className="pj-cnt-h" data-to="46167">46,167</span>+</b><strong>{HERO.chips[1].t}</strong><em>{HERO.chips[1].e}</em>
           </button>
+          <div className="pj-trust-row">
+            <button type="button" className="pj-trust-btn" ref={trustBtn} onClick={openTrust} aria-haspopup="dialog">
+              <span className="pj-trust-k">Trust Demo 01</span>
+              <span>See what a drawing change changes</span>
+              <FaArrowRight className="pj-trust-go" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </header>
 

@@ -757,3 +757,14 @@ body.pj-reduce .pj-card:hover .pj-card-tilt { transform: none; }
 /* ---- territory filter (Featured projects): dropdown, styles in common/territoryDropdown.css */
 .pj-sec > .pj-terr, .pj-terr { position: relative; z-index: 8; display: flex; justify-content: flex-start; max-width: 1320px; margin: clamp(22px, 3.4vh, 34px) auto 0; }
 .pj-sec > .pj-terr { z-index: 8; } /* beats ".pj-sec > *:not(.sh-dots) { z-index: 2 }" so the open menu sits above the cards */
+
+/* Trust Demo 01 button: a quiet outlined pill on its own row under the hero stat cards */
+.pj-trust-row { flex: 1 1 100%; display: flex; margin-top: 2px; }
+.pj-root .pj-trust-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 18px; font: 600 14px/1.3 Lato, Arial, sans-serif; color: #d4e6ea; text-align: left; cursor: pointer; border-radius: 999px; border: 1px solid rgba(134, 207, 195, .3); background: rgba(0, 21, 36, .45); transition: border-color .25s, color .25s, background .25s; }
+.pj-trust-k { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--mint); padding-right: 12px; border-right: 1px solid rgba(134, 207, 195, .3); }
+.pj-trust-go { flex: none; font-size: 12px; color: var(--mint); transition: transform .25s; }
+.pj-root .pj-trust-btn:hover { color: #fff; border-color: var(--mint); background: rgba(134, 207, 195, .08); }
+.pj-root .pj-trust-btn:hover .pj-trust-go { transform: translateX(3px); }
+.pj-root .pj-trust-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 767px) { .pj-root .pj-trust-btn { width: 100%; border-radius: 14px; } .pj-trust-go { margin-left: auto; } }
+@media (prefers-reduced-motion: reduce) { .pj-root .pj-trust-btn, .pj-trust-go { transition: none; } }
