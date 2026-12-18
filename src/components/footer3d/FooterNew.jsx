@@ -78,7 +78,7 @@ const FooterNew = () => {
               <div className="ft3-card"><p>Head Office:</p><strong>32_C Nakoda Nagar II, Udaipur 313001</strong></div>
               <div className="ft3-card"><p>Additional Sales Office:</p><strong>Ahmedabad, Noida</strong></div>
               <div className="ft3-card"><p>Email:</p><strong>info@diyprefab.com</strong></div>
-              <div className="ft3-card"><p>Phone:</p><strong>+91 8619015622</strong></div>
+              <div className="ft3-card"><p>Phone:</p><strong>+91 8302451653</strong></div>
             </div>
           </div>
         </div>

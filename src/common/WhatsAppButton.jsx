@@ -78,7 +78,7 @@ function useChatBubble() {
 
 const WhatsAppButton = () => {
   // WhatsApp number and first message
-  const whatsappNumber = '+918619015622';
+  const whatsappNumber = '918302451653'; // wa.me wants digits only: country code + number, no + or spaces
   const message = 'Hello! I would like to know more about your services.';
 
   const navigate = useNavigate();

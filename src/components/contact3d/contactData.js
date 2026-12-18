@@ -13,8 +13,8 @@ export const HERO_TEXT =
 
 export const ADDRESS = "32_C Nakoda Nagar II, Udaipur 313001";
 export const EMAIL = "info@diyprefab.com";
-export const PHONE_LABEL = "+91 8619015622";
-export const PHONE_HREF = "tel:+918619015622";
+export const PHONE_LABEL = "+91 8302451653";
+export const PHONE_HREF = "tel:+918302451653";
 export const MAPS_HREF = "https://www.google.com/maps/search/?api=1&query=32_C+Nakoda+Nagar+II+Udaipur+313001";
 
 export const CHANNELS = [

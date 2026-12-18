@@ -190,7 +190,7 @@ export default function HomeNav({ onCta }) {
           <div className="hnm-foot">
             <div className="hnm-contact">
               <a href="mailto:info@diyprefab.com" tabIndex={tab}>info@diyprefab.com</a>
-              <a href="tel:+918619015622" tabIndex={tab}>(+91) 8619015622</a>
+              <a href="tel:+918302451653" tabIndex={tab}>(+91) 8302451653</a>
             </div>
             <div className="hnm-soc">
               <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="DIY Prefab on LinkedIn" tabIndex={tab}><FaLinkedinIn /></a>
