@@ -13,7 +13,7 @@ const KEY_BENEFITS = "/key-benefits-of-prefab-construction";
 const LINKEDIN = "https://www.linkedin.com/company/diyprefab";
 const LIVE_URL = "https://www.diyprefab.com/blog/build-for-billions-iit-bombay-esummit26-meet-the-speakers";
 
-// One compact nav, fixed on every page (never hides). Hamburger only appears on small screens.
+// One compact nav, fixed on every page (never hides). Hamburger only appears on phones and small portrait tablets (breakpoint in home3d.css).
 export default function HomeNav({ onCta }) {
   // "Home" opens the Key Benefits page with no dropdown; the logo goes to the 3D home ("/").
   // The "Inquiry Form" dropdown is removed: any submenu entry with that title is dropped, so Contact Us (and Careers) open their pages directly.

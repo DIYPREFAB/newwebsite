@@ -123,7 +123,7 @@ body.sh-cursor, body.sh-cursor a, body.sh-cursor button, body.sh-cursor [data-cu
 .hn-side a:hover { color:#a8dadc; }
 .hn-soc { display:flex; gap:10px; }
 .hn-soc a { width:42px; height:42px; border-radius:50%; background:rgba(168,218,220,.16); display:flex; align-items:center; justify-content:center; }
-@media (max-width:1000px) { .hn-links { display:none; } .hn-right { margin-left:auto; } .hn-side { display:none; } .hn-chips { display:none; } }
+@media (max-width:1000px) { .hn-side { display:none; } .hn-chips { display:none; } }
 @media (max-width:560px) { .hn-talk { display:none; } }
 
 /* ---------- Floating dots (shared) ---------- */
@@ -194,7 +194,9 @@ body.has-hn:not(.home-3d) { padding-top:96px !important; }
 .hn.open .hn-burger i:nth-of-type(1) { top:21px; transform:rotate(45deg); }
 .hn.open .hn-burger i:nth-of-type(2) { top:21px; transform:rotate(-45deg); }
 @media (min-width:1500px) { .hn-login { display:inline; } }
-@media (max-width:1440px) { .hn-links { display:none; } .hn-burger { display:block; } .hn-right { margin-left:auto; } .hn-side { display:flex; } }
+/* menu button: phones (either way up) and small portrait tablets only. Every wider screen shows the options, see "Nav fit" below */
+@media (max-width:899.98px), (max-width:1000px) and (max-height:500px) { .hn-links { display:none; } .hn-burger { display:block; } .hn-right { margin-left:auto; } }
+@media (max-width:1440px) { .hn-side { display:flex; } }
 @media (max-width:560px) { .hn { padding:0 12px; } .hn-talk { display:none; } .hn-signup { padding:10px 16px; } .hn-big > li > a { font-size:30px; } .hn-overlay { flex-direction:column; padding-top:100px; } .hn-side { flex:none; } .hn-chips { display:flex; margin-left:0; } }
 
 /* ---------- Cursor ---------- */
@@ -349,3 +351,12 @@ a.hnm-cta { display: flex; }
 .hn { top: 0 !important; padding: 0 !important; }
 .hn-bar { border-radius: 0 0 28px 28px; border-top-width: 0; padding-left: max(14px, 3vw); padding-right: max(10px, 3vw); }
 .hn.open .hn-bar { border-radius: 0; }
+
+/* Nav fit: from 900px to 1340px the options, their spacing and the bar's side padding scale with the window so all of them stay on one line */
+@media (min-width:900px) and (max-width:1340px) {
+  .hn-bar { gap: 10px; padding-left: calc(16px + (100vw - 1000px) * .07); padding-right: calc(16px + (100vw - 1000px) * .07); }
+  .hn-item > a { font-size: max(12px, calc(12px + (100vw - 1000px) * .006)); padding: 9px max(4px, calc(4px + (100vw - 1000px) * .024)); }
+  .hn-item > a[href="/plan-in-vapi"]::after { margin-left: 5px; margin-right: 2px; }
+  .hn-live, .hn-talk { padding: 9px 13px; font-size: 13px; }
+}
+@media (min-width:900px) and (max-width:999.98px) { .hn-bar { padding-left: 14px; padding-right: 14px; } a.hn-talk { display: none; } } /* Contact Us is in the options */
