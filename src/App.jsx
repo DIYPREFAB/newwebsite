@@ -7,6 +7,7 @@ import PageNotFound from "./pages/PageNotFound";
 import { Suspense } from "react";
 import useScrollToTop from "./hooks/useScrollToTop";
 import WhatsAppButton from "./common/WhatsAppButton";
+import ChatBot from "./components/chatbot/ChatBot";
 import RouteMetaTags from "./seo/RouteMetaTags";
 import ProjectsPresenting from "./components/projects3d/ProjectsPresenting";
 
@@ -30,6 +31,9 @@ const App = () => {
       
       {/* Global WhatsApp Button - Available on all pages */}
       <WhatsAppButton />
+
+      {/* DIY Assist chatbot: launcher (bottom-right) and chat panel, on all pages */}
+      <ChatBot />
 
       {/* "Presenting DIYPREFAB project" screen: opened from the home popup, survives the route change */}
       <ProjectsPresenting />

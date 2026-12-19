@@ -1,0 +1,141 @@
+/* DIY Assist chat panel. The launcher itself (.fab-chat) is styled in common/floatingActions.css.
+   Quiet by design: white surface, hairlines instead of boxes, one dark action per screen.
+   Every rule is scoped under .da so the page's own styles and the panel never affect each other. */
+.da {
+  --ink: #0b1f2a; --text: #22363f; --mute: #5a6d75; --line: #e6ecec; --teal: #0e6b62; --tint: #e8f3f1; --bad: #b3261e;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  position: fixed; right: 20px; bottom: 20px; z-index: 9999; display: flex; flex-direction: column; overflow: hidden;
+  width: 384px; height: min(620px, calc(100dvh - 40px)); border-radius: 16px; background: #fff; color: var(--text);
+  font-family: Lato, "Nirmala UI", Arial, sans-serif; font-size: 15px; line-height: 1.55; text-align: left;
+  box-shadow: 0 0 0 1px rgba(11, 31, 42, .06), 0 24px 64px -12px rgba(0, 12, 22, .42);
+  transform-origin: 100% 100%; transform: translateY(12px) scale(.97); opacity: 0; visibility: hidden;
+  transition: transform .2s ease-in, opacity .18s, visibility 0s .2s;
+}
+.da.is-open { transform: none; opacity: 1; visibility: visible; transition: transform .36s var(--ease), opacity .22s, visibility 0s; }
+.da:focus { outline: none; }
+.da p, .da dl, .da dd, .da dt, .da ol, .da li { margin: 0; padding: 0; font-size: inherit; line-height: inherit; color: inherit; font-family: inherit; }
+.da ol { list-style: none; }
+.da button, .da input { font-family: inherit; }
+.da button { cursor: pointer; }
+.da svg { flex: none; }
+.da :is(button, a, input):focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.da-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- header */
+.da-head { flex: none; display: flex; align-items: center; gap: 12px; padding: 16px 12px 15px 20px; }
+.da-logo { flex: none; width: 38px; height: 38px; border-radius: 9px; object-fit: contain; background: #f4f3ec; box-shadow: 0 0 0 1px var(--line); }
+.da-id { flex: 1; min-width: 0; display: grid; }
+.da-id strong { font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.da-id span { font-size: 13px; line-height: 1.35; color: var(--mute); }
+.da-tools { display: flex; }
+.da-tools button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 8px; color: var(--mute); background: transparent; transition: background .18s, color .18s; }
+.da-tools button:hover { color: var(--ink); background: #f1f5f5; }
+.da-tools button:disabled { opacity: .4; cursor: default; }
+.da-progress { flex: none; height: 2px; background: var(--line); transform: scaleY(.5); transition: transform .3s; }
+.da-progress.is-on { transform: none; }
+.da-progress i { display: block; height: 100%; background: var(--teal); transform-origin: 0 50%; transition: transform .6s var(--ease); }
+
+/* ---- conversation: the assistant speaks in plain text, only the visitor's words get a bubble */
+.da-log { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px 20px 16px; scrollbar-width: thin; scrollbar-color: #d5dfdf transparent; }
+.da-log ol { display: grid; gap: 10px; }
+.da-log ol:empty { display: none; }
+.da-log ol + .da-msg { margin-top: 10px; }
+.da-msg { display: flex; animation: da-in .35s var(--ease) both; }
+.da-msg.is-bot { padding-right: 24px; }
+.da-msg.is-user { justify-content: flex-end; padding-left: 60px; margin: 10px 0; }
+.da-text { min-width: 0; overflow-wrap: anywhere; }
+.da-bubble { min-width: 0; padding: 8px 14px !important; border-radius: 14px 14px 4px 14px; overflow-wrap: anywhere; color: var(--ink) !important; background: var(--tint); }
+.da-text dl { display: grid; gap: 10px; margin: 14px 0 !important; }
+.da-text dl:last-child { margin-bottom: 0 !important; }
+.da-text dt { font-weight: 700; color: var(--ink); }
+.da-text dd { font-size: 14px; line-height: 1.5; color: var(--mute); }
+.da-link { display: inline-flex; align-items: center; gap: 3px; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--teal); text-decoration: none; }
+.da-policy { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 107, 98, .35); }
+.da-link:hover, .da-policy:hover { color: var(--ink); }
+.da-typing { display: flex; align-items: center; gap: 5px; height: 23px; }
+.da-typing i { width: 6px; height: 6px; border-radius: 50%; background: #7d969b; animation: da-dot 1.2s ease-in-out infinite; }
+.da-typing i:nth-of-type(2) { animation-delay: .15s; }
+.da-typing i:nth-of-type(3) { animation-delay: .3s; }
+
+/* ---- choices */
+.da-options { margin-top: 18px; border-top: 1px solid var(--line); animation: da-in .4s var(--ease) both; }
+.da-options button { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 15px; font-weight: 400; line-height: 1.4; text-align: left; color: var(--ink); background: transparent; transition: color .18s; }
+/* light green highlight, a little wider than the text so the words never touch its edge */
+.da-options button::before { content: ""; position: absolute; inset: 0 -12px; z-index: -1; border-radius: 10px; background: #dcf2ea; opacity: 0; transition: opacity .18s; }
+.da-options button svg { color: #9bacb1; transition: color .18s; }
+.da-options button:active::before { opacity: 1; }
+@media (hover: hover) { /* not on touch screens, where a tapped row would stay green */
+  .da-options button:hover::before { opacity: 1; }
+  .da-options button:hover, .da-options button:hover svg { color: var(--teal); }
+}
+.da .da-options button:focus-visible { outline-offset: -2px; border-radius: 6px; }
+.da-cancel { margin-top: 10px; padding: 4px 0; border: 0; font-size: 13.5px; color: var(--mute); background: transparent; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c3cfd1; }
+.da-cancel:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+/* ---- review */
+.da-card { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; animation: da-in .4s var(--ease) both; }
+.da-details { border-top: 1px solid var(--line); }
+.da-details > div { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0 !important; border-bottom: 1px solid var(--line); }
+.da-details dt { flex: none; font-size: 14px; font-weight: 400; color: var(--mute); }
+.da-details dd { min-width: 0; text-align: right; color: var(--ink); overflow-wrap: anywhere; }
+.da-consent { display: flex; gap: 10px; margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--text); cursor: pointer; }
+.da-consent input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--teal); cursor: pointer; }
+.da-consent.is-missing input { outline: 2px solid var(--bad); outline-offset: 1px; border-radius: 3px; }
+.da-policy { align-self: flex-start; margin: -12px 0 0 28px; font-size: 13px; }
+.da-row { display: flex; gap: 10px; }
+/* the buttons stay pinned to the bottom, so a message appearing above can never push them out of sight */
+.da-card .da-row { position: sticky; bottom: -16px; z-index: 1; margin: -4px 0 -16px; padding: 12px 0 calc(16px + env(safe-area-inset-bottom, 0px)); background: #fff; }
+.da-log:has(.da-card) { scroll-padding-bottom: 84px; }
+.da-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 20px; border-radius: 10px; border: 1px solid transparent; font-size: 15px; font-weight: 700; line-height: 1.2; transition: background .18s, border-color .18s; }
+.da-btn.is-main { flex: 1; color: #fff; background: var(--ink); }
+.da-btn.is-main:hover { background: var(--teal); }
+.da-btn.is-quiet { color: var(--ink); background: #fff; border-color: #d3dddd; }
+.da-btn.is-quiet:hover { border-color: var(--ink); }
+.da-btn:disabled { opacity: .5; cursor: default; }
+.da-spin { width: 15px; height: 15px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff; animation: da-spin .75s linear infinite; }
+.da .da-err { font-size: 13.5px; line-height: 1.45; color: var(--bad); }
+.da-fail { display: grid; gap: 4px; font-size: 14px; color: var(--bad); }
+.da-fail a { justify-self: start; font-weight: 700; color: var(--ink); text-underline-offset: 3px; }
+.da-field { display: grid; gap: 5px; }
+.da-field label { margin: 0; font-size: 13.5px; line-height: 1.35; color: var(--mute); }
+.da-field input { width: 100%; height: 44px; padding: 0 13px; border-radius: 10px; border: 1px solid #cdd9d9; font-size: 16px; color: var(--ink); background: #fff; }
+.da-field input[aria-invalid="true"] { border-color: var(--bad); }
+.da-success { display: flex; gap: 12px; padding: 4px 0; color: var(--ink); }
+.da-success svg { width: 24px; height: 24px; margin-top: 0; fill: none; stroke: var(--teal); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.da-success circle { --len: 132; stroke-dasharray: 132; animation: da-draw .6s var(--ease) both; }
+.da-success path { --len: 28; stroke-dasharray: 28; animation: da-draw .35s .4s var(--ease) both; }
+
+/* ---- composer */
+.da-compose { flex: none; margin: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) 20px; border-top: 1px solid var(--line); }
+.da-compose .da-err { padding: 2px 8px 4px 0; }
+.da-inputrow { display: flex; align-items: center; gap: 8px; }
+.da-inputrow input { flex: 1; min-width: 0; height: 40px; padding: 0; border: 0; outline: none !important; box-shadow: none; font-size: 16px; color: var(--ink); background: transparent; caret-color: var(--teal); }
+.da input::placeholder { color: #6b7e85; opacity: 1; }
+.da-inputrow button { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: var(--ink); transition: background .18s, color .18s; }
+.da-inputrow button[aria-disabled="true"] { color: #8b9ca1; background: #eff3f3; cursor: default; }
+.da-inputrow button:not([aria-disabled="true"]):hover { background: var(--teal); }
+.da .da-demo { padding-top: 4px; font-size: 12px; color: #8a5a00; }
+
+/* ---- "details will be cleared" */
+.da-confirm { position: absolute; inset: 0; z-index: 2; display: grid; align-items: end; background: rgba(11, 31, 42, .38); animation: da-fade .2s both; }
+.da-confirm > div { padding: 22px 20px 20px; border-radius: 16px 16px 0 0; background: #fff; animation: da-in .35s var(--ease) both; }
+.da-confirm strong { font-size: 17px; font-weight: 700; color: var(--ink); }
+.da-confirm p { margin: 4px 0 18px; color: var(--mute); }
+
+/* ---- phones: full-screen sheet that follows the visible area above the keyboard */
+@media (max-width: 640px) {
+  .da { left: 0; right: 0; bottom: auto; top: var(--vv-top, 0px); width: 100%; height: var(--vv-h, 100dvh); border-radius: 0; z-index: 10001; box-shadow: none; transform: translateY(32px); }
+  .da-head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  .da-tools button { width: 42px; height: 42px; }
+  .da-options button { min-height: 52px; font-size: 16px; }
+}
+
+@keyframes da-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes da-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes da-dot { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }
+@keyframes da-spin { to { transform: rotate(360deg); } }
+@keyframes da-draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .da, .da.is-open { transition: opacity .15s, visibility 0s; transform: none; }
+  .da *, .da *::before { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
