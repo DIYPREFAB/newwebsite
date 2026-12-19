@@ -8,7 +8,7 @@ import { DEMO_MODE } from "./chatApi";
 import useChat from "./useChat";
 import "./chatbot.css";
 
-// DIY Assist: the bottom-right launcher and its chat panel. Mounted once in App.jsx, so the conversation survives page changes.
+// DIY-VA: the bottom-right launcher and its chat panel. Mounted once in App.jsx, so the conversation survives page changes.
 // Minimise keeps the conversation; Close ends it; Restart begins again.
 
 const Svg = ({ size = 18, children, ...rest }) => (
@@ -18,19 +18,23 @@ const Svg = ({ size = 18, children, ...rest }) => (
 );
 
 const ICONS = {
-  chat: (
-    <Svg size={20}>
-      <path d="M6.5 6.5h8a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H10.5L7 19.5v-3a3 3 0 0 1-3-3v-4a3 3 0 0 1 2.5-3z" />
-      <path d="M8.2 11.5h.01M11 11.5h.01M13.8 11.5h.01" strokeWidth="2.4" />
-      <path d="M19.2 2.6l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="currentColor" strokeWidth="1" />
-    </Svg>
-  ),
   restart: <Svg><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4" /><path d="M19.8 3.5v4h-4" /></Svg>,
   minimise: <Svg><path d="M6 12.5h12" /></Svg>,
   close: <Svg><path d="m6.5 6.5 11 11M17.5 6.5l-11 11" /></Svg>,
   send: <Svg><path d="M12 19V5.5M6 11l6-6 6 6" strokeWidth="2.1" /></Svg>,
   next: <Svg size={15}><path d="m9 6 6 6-6 6" /></Svg>,
 };
+
+// DIY-VA's face: a site robot in a hard hat. Colours come from the CSS variables on .da-bot, so it works on dark and mint.
+const BotIcon = ({ size }) => (
+  <svg className="da-bot" viewBox="0 0 40 40" width={size} height={size} aria-hidden="true">
+    <path className="da-bot-hat" d="M8.5 25.5a1.9 1.9 0 0 1-1.9 1.9H6A2.5 2.5 0 0 1 3.5 24.9v-1.8A2.5 2.5 0 0 1 6 20.6h2.5zM31.5 25.5a1.9 1.9 0 0 0 1.9 1.9h.6a2.5 2.5 0 0 0 2.5-2.5v-1.8a2.5 2.5 0 0 0-2.5-2.5h-2.5z" />
+    <path className="da-bot-head" d="M9 17h22v11.5a7 7 0 0 1-7 7h-8a7 7 0 0 1-7-7z" />
+    <rect className="da-bot-visor" x="11.8" y="20" width="16.4" height="9.6" rx="4.8" />
+    <g className="da-bot-eyes"><rect x="15" y="22.6" width="3" height="4.4" rx="1.5" /><rect x="22" y="22.6" width="3" height="4.4" rx="1.5" /></g>
+    <path className="da-bot-hat" d="M16.2 5.4v7.2h1.6V4.3c0-.7.5-1.2 1.2-1.2h2c.7 0 1.2.5 1.2 1.2v8.3h1.6V5.4A10.5 10.5 0 0 1 31 15h.8a1.6 1.6 0 0 1 0 3.2H8.2a1.6 1.6 0 0 1 0-3.2H9a10.5 10.5 0 0 1 7.2-9.6z" />
+  </svg>
+);
 
 // One aligned list for every set of choices: no boxes, just rows with a hairline between them.
 const Options = ({ label, items }) => (
@@ -278,7 +282,7 @@ export default function ChatBot() {
         onClick={openChat}
         tabIndex={open ? -1 : 0}
       >
-        {ICONS.chat}
+        <BotIcon size={32} />
         <i className="fab-dot" aria-hidden="true" />
         <span className="fab-tip fab-tip--l" aria-hidden="true">{stage === "idle" ? `Ask ${BOT_NAME}` : "Continue your chat"}</span>
       </button>
@@ -295,7 +299,7 @@ export default function ChatBot() {
         data-lenis-prevent
       >
         <header className="da-head">
-          <img className="da-logo" src="/logo.png" alt="" width="38" height="38" />
+          <span className="da-avatar"><BotIcon size={30} /></span>
           <div className="da-id">
             <strong>{BOT_NAME}</strong>
             <span>{enquiring ? `Step ${stepIndex + 1} of 4: ${stepName}` : BOT_TAGLINE}</span>

@@ -1,12 +1,12 @@
-// DIY Assist: everything the chatbot says, in one place. Edit wording here; the conversation logic is in useChat.js.
+// DIY-VA: everything the chatbot says, in one place. Edit wording here; the conversation logic is in useChat.js.
 // General questions are answered from this file only (no API call). The single API call is in chatApi.js.
 import ROUTE_PATHS from "../../routes/RoutePath";
 
-export const BOT_NAME = "DIY Assist";
+export const BOT_NAME = "DIY-VA";
 export const BOT_TAGLINE = "Virtual assistant";
 
 export const WELCOME =
-  "Hello! 👋 Welcome to DIY PREFAB. I'm DIY Assist, your virtual assistant. How can I help you today?";
+  "Hello! 👋 Welcome to DIY PREFAB. I'm DIY-VA, your virtual assistant. How can I help you today?";
 
 // Quick replies, in display order.
 //   id       also the key of the answer in ANSWERS, unless flow is set

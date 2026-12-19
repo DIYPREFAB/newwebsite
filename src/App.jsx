@@ -32,7 +32,7 @@ const App = () => {
       {/* Global WhatsApp Button - Available on all pages */}
       <WhatsAppButton />
 
-      {/* DIY Assist chatbot: launcher (bottom-right) and chat panel, on all pages */}
+      {/* DIY-VA chatbot: launcher (bottom-right) and chat panel, on all pages */}
       <ChatBot />
 
       {/* "Presenting DIYPREFAB project" screen: opened from the home popup, survives the route change */}
