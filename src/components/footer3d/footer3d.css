@@ -13,6 +13,7 @@
 .ft3-brand p { margin: 22px 0 0; max-width: 440px; font-size: 15px; line-height: 1.75; color: #3f5a66; }
 .ft3-social { display: flex; gap: 12px; margin-top: 24px; }
 .ft3-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 17px; color: #001524; text-decoration: none; background: #fff; border: 1px solid rgba(0, 21, 36, .12); transition: background .3s, color .3s, transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .3s, border-color .3s; }
+.ft3-social a + a { font-size: 20px; } /* outline icons look smaller than the solid LinkedIn mark */
 .ft3-social a:hover { color: #001524; background: #2fd4c0; border-color: #2fd4c0; transform: translateY(-4px) rotate(-8deg); box-shadow: 0 12px 28px -8px rgba(14, 159, 143, .55); }
 .ft3-links { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .ft3-links a { position: relative; display: inline-flex; align-items: center; padding: 6px 0; font-size: 15px; font-weight: 600; color: #1d3a47; text-decoration: none; transition: color .3s, transform .35s cubic-bezier(.2, .7, .2, 1); }
@@ -21,9 +22,10 @@
 .ft3-links a:hover::before { width: 16px; margin-right: 10px; }
 .ft3-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ft3-card { padding: 16px 18px; border-radius: 16px; background: linear-gradient(165deg, #ffffff 0%, #f6fbfa 100%); border: 1px solid rgba(0, 21, 36, .08); box-shadow: 0 18px 36px -22px rgba(0, 21, 36, .25), inset 0 1px 0 rgba(255, 255, 255, .9); transition: border-color .35s, translate .4s cubic-bezier(.2, .7, .2, 1); }
+.ft3-card--wide { grid-column: 1 / -1; }
 .ft3-card:hover { translate: 0 -4px; border-color: rgba(14, 159, 143, .55); }
-.ft3-card p { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #0b7f73; }
-.ft3-card strong { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.45; color: #001524; overflow-wrap: anywhere; }
+.ft3-card p { margin: 0 0 5px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #0b7f73; }
+.ft3-card strong { display: block; font-size: 14px; font-weight: 400; line-height: 1.55; color: #24404d; overflow-wrap: anywhere; }
 .ft3-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; margin-top: clamp(44px, 8vh, 80px); padding: 22px 0 26px; border-top: 1px solid rgba(0, 21, 36, .12); font-size: 13.5px; color: #4a6672; }
 .ft3-bottom a { color: #0b7f73; text-decoration: none; transition: color .3s; }
 .ft3-bottom a:hover { color: #001524; }

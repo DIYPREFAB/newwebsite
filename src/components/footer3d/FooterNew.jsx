@@ -3,10 +3,13 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FaLinkedinIn, FaArrowRight } from "react-icons/fa";
+import { MdOutlineEmail } from "react-icons/md";
+import { IoCallOutline } from "react-icons/io5";
 import ImagePath from "../../assets/ImagePath";
 import ROUTE_PATHS from "../../routes/RoutePath";
 import SteelBits from "../home3d/SteelBits";
-import { RESPECT_REDUCED_MOTION } from "../contact3d/contactData";
+import { mailAttrs } from "../../utils/mailLink";
+import { EMAIL, PHONE_HREF, PHONE_LABEL, PLANT_ADDRESS, RESPECT_REDUCED_MOTION } from "../contact3d/contactData";
 import "./footer3d.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -51,6 +54,8 @@ const FooterNew = () => {
             </p>
             <div className="ft3-social">
               <a href="https://www.linkedin.com/company/diyprefab" target="_blank" rel="noopener noreferrer" aria-label="DIY Prefab on LinkedIn"><FaLinkedinIn /></a>
+              <a {...mailAttrs(EMAIL)} aria-label={`Email us at ${EMAIL}`} title={EMAIL}><MdOutlineEmail /></a>
+              <a href={PHONE_HREF} aria-label={`Call us on ${PHONE_LABEL}`} title={PHONE_LABEL}><IoCallOutline /></a>
             </div>
           </div>
 
@@ -77,8 +82,7 @@ const FooterNew = () => {
             <div className="ft3-cards">
               <div className="ft3-card"><p>Head Office:</p><strong>32_C Nakoda Nagar II, Udaipur 313001</strong></div>
               <div className="ft3-card"><p>Additional Sales Office:</p><strong>Ahmedabad, Noida</strong></div>
-              <div className="ft3-card"><p>Email:</p><strong>info@diyprefab.com</strong></div>
-              <div className="ft3-card"><p>Phone:</p><strong>+91 8302451653</strong></div>
+              <div className="ft3-card ft3-card--wide"><p>Manufacturing Plant:</p><strong>{PLANT_ADDRESS}</strong></div>
             </div>
           </div>
         </div>

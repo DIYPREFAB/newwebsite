@@ -3194,7 +3194,7 @@ thead tr th {
   to { opacity: 1; }
 }
 
-/* floating contact actions live in src/common/floatingActions.css; keep the scroll-to-top button clear of them on phones */
+/* floating contact actions live in src/common/floatingActions.css; on phones the scroll-to-top button sits right above the chatbot icon (14px + 38px icon + 10px gap) */
 @media (max-width: 768px) {
-  .scroll-to-top { bottom: 14px !important; right: 12px !important; width: 40px !important; height: 40px !important; }
+  .scroll-to-top { bottom: 62px !important; right: 12px !important; width: 38px !important; height: 38px !important; }
 }
