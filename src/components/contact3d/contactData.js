@@ -1,6 +1,7 @@
 import { MdOutlineEmail } from "react-icons/md";
 import { IoCallOutline } from "react-icons/io5";
 import { ImOffice } from "react-icons/im";
+import { LuFactory } from "react-icons/lu";
 
 // Same switch as the Key Benefits page: false = animate even when the device asks for reduced motion
 // (some phones turn it on by default with battery saver). Set to true to honour the OS setting.
@@ -16,9 +17,13 @@ export const EMAIL = "info@diyprefab.com";
 export const PHONE_LABEL = "+91 8302451653";
 export const PHONE_HREF = "tel:+918302451653";
 export const MAPS_HREF = "https://www.google.com/maps/search/?api=1&query=32_C+Nakoda+Nagar+II+Udaipur+313001";
+export const PLANT_ADDRESS = "Plot No. 24, Smart Industrial Park, Near NATRIP, Pithampur, Dhar, Madhya Pradesh 454774";
+export const PLANT_MAPS_HREF =
+  "https://www.google.com/maps/search/?api=1&query=Arman+Steelcon+Pvt+Ltd+Madhopur&query_place_id=ChIJPTmt_vpRYjkRmJat-GhDheM";
 
 export const CHANNELS = [
   { id: "office", Icon: ImOffice, label: "Head Office", value: ADDRESS, action: "Open in Maps", href: MAPS_HREF, external: true },
+  { id: "plant", Icon: LuFactory, label: "Manufacturing Plant", value: PLANT_ADDRESS, action: "Open in Maps", href: PLANT_MAPS_HREF, external: true },
   { id: "email", Icon: MdOutlineEmail, label: "Email Us", value: EMAIL, action: "Write to us", href: `mailto:${EMAIL}`, mail: EMAIL },
   { id: "phone", Icon: IoCallOutline, label: "Let's Talk", value: PHONE_LABEL, action: "Call now", href: PHONE_HREF },
 ];

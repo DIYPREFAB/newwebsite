@@ -116,11 +116,11 @@ export default function ContactSections() {
           all: "(min-width: 0px)",
           lg: "(min-width: 1001px)",
           md: "(min-width: 601px) and (max-width: 1000px)",
-          cols3: "(min-width: 761px)",
+          cols4: "(min-width: 1001px)",
           steps3: "(min-width: 861px)",
         },
         (c) => {
-          const { lg, md, cols3, steps3 } = c.conditions;
+          const { lg, md, cols4, steps3 } = c.conditions;
           const k = lg ? 1 : md ? 0.75 : 0.55; // motion strength per device class
           const $ = (s) => gsap.utils.toArray(s);
           // parallax scrub over the whole time a section is on screen
@@ -151,14 +151,15 @@ export default function ContactSections() {
           gsap.fromTo(".ct-ch-grid", { y: 50 * k }, { y: -50 * k, ease: "none", scrollTrigger: par(".ct-ch") });
           const chFrom = [
             { x: "-18vw", rotation: -6, rotationY: 30 },
-            { y: 130, rotationX: -30 },
+            { x: "-6vw", y: 130, rotationX: -30 },
+            { x: "6vw", y: 130, rotationX: -30 },
             { x: "18vw", rotation: 6, rotationY: -30 },
           ];
           $(".ct-ch-card").forEach((el, i) => {
-            const f = cols3 ? chFrom[i] : { x: i % 2 ? 60 : -60, y: 40 };
+            const f = cols4 ? chFrom[i] : { x: i % 2 ? 60 : -60, y: 40 };
             gsap.fromTo(el, { opacity: 0, scale: 1 - 0.18 * k, transformPerspective: 900, ...f }, {
               opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, rotationX: 0, rotationY: 0,
-              duration: 1.1, delay: cols3 ? i * 0.12 : 0, ease: "power3.out",
+              duration: 1.1, delay: cols4 ? i * 0.12 : 0, ease: "power3.out",
               scrollTrigger: io(el, "top 92%", "bottom 8%"),
             });
             // icon + text move at different speeds inside the card
