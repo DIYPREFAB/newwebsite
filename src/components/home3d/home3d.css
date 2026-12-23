@@ -24,7 +24,7 @@
 .sh-scroll.on { opacity:1; }
 
 /* 2 & 4. Horizontal tracks */
-.sh-h { height:var(--vh); overflow:hidden; display:flex; align-items:center; }
+.sh-h { touch-action:pan-y pinch-zoom; height:var(--vh); overflow:hidden; display:flex; align-items:center; }
 .sh-h--light { background:#eef4f4; color:var(--navy); }
 .sh-h--dark { background:var(--ink); }
 .sh-track { display:flex; align-items:center; gap:3vw; padding:0 6vw; will-change:transform; }

@@ -14,6 +14,7 @@ import { Reveal, animateReveal } from "./Reveal";
 import SteelBits from "./SteelBits";
 import { ClientStrip } from "./ClientMarquee";
 import Cursor from "./Cursor";
+import { swipeTrack } from "./swipeTrack";
 import { bookCall } from "./booking";
 import "./home3d.css";
 import "./home3d-v4.css";
@@ -52,6 +53,7 @@ export default function ScrollHome({ onCta }) {
     document.body.classList.add("home-3d");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lenis, tick;
+    const swipes = [];
     if (!reduce) {
       lenis = new Lenis(lenisOptions);
       lenis.on("scroll", ScrollTrigger.update);
@@ -88,6 +90,7 @@ export default function ScrollHome({ onCta }) {
         if (bits) tl.to(bits, { x: () => -dist() * 0.5 }, 0);
         wrap.querySelectorAll(".sh-photo img").forEach((img) => tl.fromTo(img, { xPercent: -8 }, { xPercent: 8 }, 0));
         wrap.querySelectorAll(".sh-card").forEach((card, i) => tl.fromTo(card, { y: i % 2 ? 26 : -26 }, { y: i % 2 ? -26 : 26 }, 0));
+        swipes.push(swipeTrack(wrap, tl.scrollTrigger, lenis)); // touch: the track can be swiped sideways too
       };
       makeH(hs[0]);
 
@@ -123,6 +126,7 @@ export default function ScrollHome({ onCta }) {
     }, root);
 
     return () => {
+      swipes.forEach((off) => off());
       ctx.revert();
       document.body.classList.remove("home-3d");
       if (lenis) {
