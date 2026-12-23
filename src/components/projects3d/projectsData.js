@@ -12,6 +12,7 @@ const BS = (n) => `/images/banswara/${n}.webp`; // Banswara Syntex site photos
 const AS = (n) => `/images/assure/${n}.webp`; // Assure Buildcon site photos
 const RS = (n) => `/images/rswm/${n}.webp`; // RSWM Limited (Lodha) photos
 const AL = (n) => `/images/alpha/${n}.webp`; // Alpha Natural Minerals site photos
+const MB = (n) => `/images/mubea/${n}.webp`; // Mubea Sanand: views rendered from the 3D review model
 
 // ---------------------------------------------------------------------------------------------------------------
 // TEMPORARILY HIDDEN CLIENTS
@@ -57,10 +58,70 @@ export const PROJECTS_HEAD = {
   tag: "01 · Featured Projects",
   title: "Featured work, built in steel.",
   hl: ["built", "in", "steel."],
-  text: "Selected projects from our recent work, each one engineered, fabricated and delivered by one team. Open any project for its scope, specifications and completion record.",
+  text: "Selected projects from our recent work, each one engineered, fabricated and delivered by one team. Open any project for its scope and specifications, or see what is in progress now.",
 };
 
 const ALL_PROJECTS = [
+  {
+    // ONGOING: `ongoing: true` keeps a project out of the delivered-project count, swaps "Project outcome" for
+    // "Project status", and shows `status` where the others show their purchase order. `preview` adds the hero button.
+    // Dimensions are nominal, from the GA drawings of 20 December 2026; update them when the revised GA is verified.
+    // When it is completed: remove `ongoing`, `status` and `preview`, and write the outcome from the completion paperwork.
+    id: "mubea",
+    logo: "/images/clients/mubea.svg",
+    logoBg: "#ffffff",
+    ongoing: true,
+    status: "Under engineering review",
+    preview: { url: "https://j301-side-wall-expansion-review.garvitagrawal08.chatgpt.site/", label: "Click to preview in 3D" },
+    cover: { src: MB("cover"), alt: "3D model of the existing building with a proposed lean-to expansion along each side wall", cap: "Proposed expansion, full view" },
+    kpi: { big: "6,250", unit: "Sq. Mtr.", label: "Nominal expansion area" },
+    share: {
+      tag: "Lean-to expansion",
+      tagR: "Key dimensions",
+      label: "Length, width and high-side peak height of each expansion area, compared with its longest side",
+      bars: [
+        { name: "Length", value: "125 m", pct: 100 },
+        { name: "Width, each area", value: "25 m", pct: 20 },
+        { name: "High-side peak height", value: "14.694 m", pct: 11.8 },
+      ],
+    },
+    galleryWide: true,
+    galleryNote: "Views from the 3D review model. For review only, not for construction.",
+    gallery: [
+      { src: MB("gallery-1"), alt: "3D model without sheeting, showing the frames, purlins and girts of both expansion areas", cap: "Frames, purlins and girts" },
+      { src: MB("gallery-2"), alt: "End view of the 3D model with an expansion area on each side of the existing building", cap: "End view, both areas" },
+      { src: MB("gallery-3"), alt: "View inside one expansion area of the 3D model, looking along the frames", cap: "Inside an expansion area" },
+      { src: MB("gallery-4"), alt: "Corner of the 3D model where the lean-to roof meets the existing roof", cap: "Lean-to and existing roof" },
+    ],
+    n: "01",
+    client: "Mubea Sanand",
+    title: "Side-wall / Lean-to Expansion",
+    location: "Sanand, Gujarat",
+    territory: "Gujarat",
+    badge: "Ongoing project",
+    area: "6,250 Sq. Mtr.",
+    overview:
+      "A proposed side-wall expansion for Mubea Sanand, with a lean-to along each side of the existing building. Each area is 125 m long and 25 m wide on the column grid, about 6,250 Sq. Mtr. in total.",
+    scope: [
+      "Two expansion areas: One lean-to along each side wall, 3,125 Sq. Mtr. each.",
+      "Main frames and end columns: Steel framing on a 125 m × 25 m column grid per area.",
+      "Purlins and girts: Secondary members that carry the roof and wall sheeting.",
+      "Roof and wall sheeting: Lean-to roofs at a slope of 1 in 20.",
+      "Roof junction: The detail where the new roofs meet the existing building.",
+      "Drawings and 3D model: General arrangement drawings and an interactive review model.",
+    ],
+    outcome:
+      "The expansion is under engineering review. The general arrangement drawings of 20 December 2026 were returned with comments on 22 December 2026. All dimensions are nominal, exclude the existing building and canopies, and may change in the revised drawings.",
+    specs: [
+      ["Length (c/c)", "125 m"],
+      ["Width per area (c/c)", "25 m"],
+      ["Clear Height", "12.154 m"],
+      ["Eave Height", "13.440 m"],
+      ["High-side Peak Height", "14.694 m"],
+      ["Roof Slope", "1 in 20"],
+    ],
+    meta: [["Client", "Mubea Sanand"], ["Status", "Under engineering review"], ["Total area", "6,250 Sq. Mtr. (approx. 67,300 Sq. Ft.)"], ["Drawings dated", "20 December 2026"]],
+  },
   {
     id: "wonder",
     logo: "/images/clients/wonder-cement.png",
@@ -394,6 +455,8 @@ const withCoverInGallery = (p) => {
 };
 
 export const PROJECTS = renumber(ALL_PROJECTS.map(withCoverInGallery).filter(isVisible));
+// Delivered projects only: ongoing ones are listed on the page but never counted as delivered work
+export const DELIVERED_COUNT = PROJECTS.filter((p) => !p.ongoing).length;
 
 export const CASES_HEAD = {
   tag: "02 · Case Studies",

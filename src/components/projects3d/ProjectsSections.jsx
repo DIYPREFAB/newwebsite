@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { lenisOptions, lenisTick } from "../../utils/lenisTick";
-import { FaArrowDown, FaArrowRight, FaCheck, FaChevronLeft, FaChevronRight, FaClipboardCheck, FaDraftingCompass, FaExternalLinkAlt, FaFileSignature, FaHardHat, FaIndustry, FaLayerGroup, FaMapMarkerAlt, FaTimes, FaTools, FaTruck, FaWarehouse } from "react-icons/fa";
+import { FaArrowDown, FaArrowRight, FaCheck, FaChevronLeft, FaChevronRight, FaClipboardCheck, FaDraftingCompass, FaExternalLinkAlt, FaCube, FaFileSignature, FaHardHat, FaIndustry, FaLayerGroup, FaMapMarkerAlt, FaTimes, FaTools, FaTruck, FaWarehouse } from "react-icons/fa";
 import { navItems } from "../../Constants";
 import SteelBits from "../home3d/SteelBits";
 import BimHero from "./BimHero";
@@ -15,7 +15,7 @@ import TrustDemo from "./TrustDemo";
 import Cursor from "../home3d/Cursor";
 import { bookCall } from "../home3d/booking";
 import {
-  RESPECT_REDUCED_MOTION, HERO, PROJECTS_HEAD, PROJECTS, CASES_HEAD, CASES, APPROACH,
+  RESPECT_REDUCED_MOTION, HERO, PROJECTS_HEAD, PROJECTS, DELIVERED_COUNT, CASES_HEAD, CASES, APPROACH,
   TESTIMONIALS_HEAD, TESTIMONIALS, CTA,
 } from "./projectsData";
 import "../home3d/home3d.css";
@@ -26,6 +26,7 @@ import "./projects3d.css";
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+const CARDS_PER_PAGE = 6; // featured projects shown at a time; the arrows bring the rest
 const pad2 = (v) => String(v).padStart(2, "0");
 
 // scroll-triggered entrance that plays on the way down and reverses on the way back up
@@ -84,10 +85,11 @@ const reducedNow = () => RESPECT_REDUCED_MOTION && typeof matchMedia !== "undefi
 
 // "16.2 m" -> ["16.2", "m"]; "Banswara" -> ["Banswara", ""]
 const splitNum = (v) => {
+  if (/^\d+ in \d+$/.test(v)) return [String(v), ""]; // a slope such as "1 in 20" stays whole
   const m = /^(\d[\d.,]*)\s*(.*)$/.exec(String(v));
   return m ? [m[1], m[2]] : [String(v), ""];
 };
-const countAttrs = (raw) => ({ "data-to": parseFloat(raw.replace(/,/g, "")), "data-dec": (raw.split(".")[1] || "").length });
+const countAttrs = (raw) => ({ "data-to": / in /.test(raw) ? "none" : parseFloat(raw.replace(/,/g, "")), "data-dec": (raw.split(".")[1] || "").length });
 // picks a line icon for a scope item from its wording (falls back to a tick)
 const SCOPE_ICONS = [
   [/supervis|inspect|quality|safety/i, FaClipboardCheck],
@@ -153,7 +155,7 @@ function ProjectCard({ p, i, onOpen, hidden }) {
             <div className="pj-card-viz" aria-hidden="true">
               <i className="pj-card-grid" />
               <CardLogo p={p} />
-              <span className="pj-card-badge">{p.badge}</span>
+              <span className={`pj-card-badge${p.ongoing ? " is-live" : ""}`}>{p.badge}</span>
               <span className="pj-card-no">{String(i + 1).padStart(2, "0")}</span>
             </div>
             <div className="pj-card-body">
@@ -165,6 +167,7 @@ function ProjectCard({ p, i, onOpen, hidden }) {
               <dl className="pj-card-stats">
                 <div><dt>{p.kpi.label}</dt><dd>{p.kpi.big}{p.kpi.unit && <small>{p.kpi.unit}</small>}</dd></div>
                 {po && <div><dt>Purchase order</dt><dd>{po}</dd></div>}
+                {p.ongoing && <div><dt>Status</dt><dd>{p.status}</dd></div>}
               </dl>
               <span className="pj-card-go" aria-hidden="true">View project<i><FaArrowRight /></i></span>
             </div>
@@ -439,7 +442,7 @@ function Sheet({ index, onClose, onSwitch, onTalk, lenisRef }) {
     return () => { clearTimeout(r1); clearTimeout(r2); pointerOff.forEach((f) => f()); ctx.revert(); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const cvDate = p.meta.find(([l]) => /purchase|contract/i.test(l)) || null;
+  const cvDate = p.ongoing ? ["Status", p.status] : p.meta.find(([l]) => /purchase|contract/i.test(l)) || null;
   const goOverview = () => {
     const ov = sheet.current && sheet.current.querySelector(".pj-sh-ov");
     if (!ov) return;
@@ -467,10 +470,15 @@ function Sheet({ index, onClose, onSwitch, onTalk, lenisRef }) {
           <div className="pj-sh-cv-copy">
             <div className="pj-sh-cv-top pj-sh-cv-fade">
               <span className="pj-sh-cv-tag">Project {pad2(index + 1)}</span>
-              <span className="pj-sh-badge">{p.badge}</span>
+              <span className={`pj-sh-badge${p.ongoing ? " is-live" : ""}`}>{p.badge}</span>
             </div>
             <span className="pj-client pj-sh-cv-fade">{p.client}</span>
             <h2 id="pj-sh-title" className="pj-sh-h" aria-label={p.title}><Words text={p.title} /></h2>
+            {p.preview && (
+              <a className="pj-cv-pv pj-sh-cv-fade" href={p.preview.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.preview.label}: ${p.client} ${p.title} (opens in a new tab)`}>
+                <FaCube aria-hidden="true" /><span>{p.preview.label}</span><FaExternalLinkAlt className="pj-cv-pv-go" aria-hidden="true" />
+              </a>
+            )}
             <div className="pj-sh-cv-facts pj-sh-cv-fade">
               <div className="pj-cvf pj-cvf--kpi">
                 <span className="pj-cvf-l">{p.kpi.label}</span>
@@ -574,10 +582,10 @@ function Sheet({ index, onClose, onSwitch, onTalk, lenisRef }) {
         </section>
 
         {/* ---- outcome (light) */}
-        <section className="pj-sh-out" aria-label="Project outcome">
+        <section className="pj-sh-out" aria-label={p.ongoing ? "Project status" : "Project outcome"}>
           <div className="pj-sh-in pj-out-g">
             <div className="pj-out-main">
-              <h3 className="pj-sh-k">Project outcome</h3>
+              <h3 className="pj-sh-k">{p.ongoing ? "Project status" : "Project outcome"}</h3>
               <div className="pj-out-txt">
                 <i className="pj-out-rail" aria-hidden="true"><b /></i>
                 <p className="pj-sh-out-t" aria-label={p.outcome}><Words text={p.outcome} /></p>
@@ -769,13 +777,48 @@ export default function ProjectsSections() {
     PROJECTS.forEach((p) => p.territory && m.set(p.territory, (m.get(p.territory) || 0) + 1));
     return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, []);
+  // Featured projects come in pages of six. Coming back from a project (browser back / Close) reopens the page it was on.
+  const [page, setPage] = useState(() => {
+    if (navType !== "POP") return 0;
+    try { return Math.max(0, Number(sessionStorage.getItem("pj-page")) || 0); } catch { return 0; }
+  });
+  useEffect(() => { try { sessionStorage.removeItem("pj-page"); } catch { /* storage unavailable */ } }, []);
+  const shown = PROJECTS.map((p, i) => i).filter((i) => terr === "all" || PROJECTS[i].territory === terr);
+  const pages = Math.max(1, Math.ceil(shown.length / CARDS_PER_PAGE));
+  const curPage = Math.min(page, pages - 1);
+  const onPage = new Set(shown.slice(curPage * CARDS_PER_PAGE, (curPage + 1) * CARDS_PER_PAGE));
+  const pageDir = useRef(0); // 1 = next, -1 = previous, 0 = no slide
+  const cardsEl = useRef(null);
+  const cardSwipe = useRef(null);
+  const goPage = (d) => {
+    const n = curPage + d;
+    if (n < 0 || n >= pages) return;
+    pageDir.current = d;
+    setPage(n);
+  };
+  useLayoutEffect(() => {
+    const el = cardsEl.current;
+    const d = pageDir.current;
+    pageDir.current = 0;
+    if (!el || !d) return undefined;
+    // pages can differ in height: when the top of the cards is off screen, bring it back so the new page is seen from its start
+    const top = el.getBoundingClientRect().top;
+    if (top < 80) {
+      const y = Math.max(0, top + window.scrollY - 150);
+      if (lenisRef.current) { lenisRef.current.resize(); lenisRef.current.scrollTo(y, { immediate: true, force: true }); } else window.scrollTo(0, y);
+    }
+    if (reducedNow()) return undefined;
+    const cards = [...el.querySelectorAll(".pj-card:not([hidden])")];
+    const tw = gsap.fromTo(cards, { x: 70 * d, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: "power3.out", clearProps: "transform,opacity" });
+    return () => { tw.revert(); };
+  }, [curPage]);
   const firstFilter = useRef(true);
   useEffect(() => {
     if (firstFilter.current) { firstFilter.current = false; return undefined; }
     // heights below the grid changed: let every ScrollTrigger re-measure (cards that become visible then play their reveal)
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(id);
-  }, [terr]);
+  }, [terr, curPage]);
   const [ti, setTi] = useState(0); // testimonial in front (small screens; on large screens scrolling drives it)
   const tmST = useRef(null); // the pinned testimonial ScrollTrigger, when active
   const tmCur = useRef(0);
@@ -797,7 +840,7 @@ export default function ProjectsSections() {
   /* ---- a project opens on its own page (/project-case-studies/<id>); the list remembers where it was scrolled to */
   const projectPath = (i) => `${ROUTE_PATHS.PROJECT_CASE_STUDIES}/${PROJECTS[i].id}`;
   const openProject = (i) => {
-    try { sessionStorage.setItem("pj-scroll", String(Math.round(window.scrollY))); } catch { /* storage unavailable */ }
+    try { sessionStorage.setItem("pj-scroll", String(Math.round(window.scrollY))); sessionStorage.setItem("pj-page", String(curPage)); } catch { /* storage unavailable */ }
     navigate(projectPath(i), { state: { fromList: true } });
   };
   // old links of the form /project-case-studies#project-<id> go to the project's page
@@ -936,7 +979,7 @@ export default function ProjectsSections() {
             const kpiDec = kpiNum === null ? 0 : (kpiRaw.split(".")[1] || "").length;
             const d = (i % cols) * 0.1;
             const cnt = { v: 0 };
-            const once = { trigger: card, start: "top 92%", once: true };
+            const once = { trigger: card, start: "top 92%", toggleActions: "play none none none" }; // not `once: true`: that removes triggers mid-refresh and crashes the page when it opens already scrolled
 
             const tl = gsap.timeline({ defaults: { ease: "power3.out" }, scrollTrigger: once });
             tl.fromTo(inn, { clipPath: "inset(100% 0% 0% 0% round 16px)", y: 48 * k, scale: 0.97 }, { clipPath: "inset(0% 0% 0% 0% round 16px)", y: 0, scale: 1, duration: 1.05, ease: "power4.inOut", clearProps: "clipPath,transform" }, d)
@@ -1210,7 +1253,7 @@ export default function ProjectsSections() {
 
         <div className="pj-hero-foot">
           <button type="button" className="pj-stat" onClick={() => jump("#projects")} aria-label="Jump to featured projects">
-            <b>{pad2(PROJECTS.length)}</b><strong>{HERO.chips[0].t}</strong><em>{HERO.chips[0].e}</em>
+            <b>{pad2(DELIVERED_COUNT)}</b><strong>{HERO.chips[0].t}</strong><em>{HERO.chips[0].e}</em>
           </button>
           <button type="button" className="pj-stat" onClick={() => jump("#cases")} aria-label="Jump to case studies">
             <b><span className="pj-cnt-h" data-to="46167">46,167</span>+</b><strong>{HERO.chips[1].t}</strong><em>{HERO.chips[1].e}</em>
@@ -1239,14 +1282,32 @@ export default function ProjectsSections() {
             <TerritoryDropdown
               variant="dark"
               value={terr}
-              onChange={setTerr}
+              onChange={(t) => { setTerr(t); setPage(0); }}
               options={[{ value: "all", label: "All territories", n: PROJECTS.length }, ...territories.map(([t, n]) => ({ value: t, label: t, n }))]}
             />
           </div>
         )}
-        <div className="pj-cards">
-          {PROJECTS.map((p, i) => <ProjectCard key={p.id} p={p} i={i} onOpen={openProject} hidden={terr !== "all" && p.territory !== terr} />)}
+        <div
+          className="pj-cards"
+          ref={cardsEl}
+          onTouchStart={(e) => { cardSwipe.current = [e.touches[0].clientX, e.touches[0].clientY]; }}
+          onTouchEnd={(e) => {
+            if (!cardSwipe.current) return;
+            const dx = e.changedTouches[0].clientX - cardSwipe.current[0];
+            const dy = e.changedTouches[0].clientY - cardSwipe.current[1];
+            cardSwipe.current = null;
+            if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.8) goPage(dx < 0 ? 1 : -1);
+          }}
+        >
+          {PROJECTS.map((p, i) => <ProjectCard key={p.id} p={p} i={i} onOpen={openProject} hidden={!onPage.has(i)} />)}
         </div>
+        {pages > 1 && (
+          <div className="pj-pager" role="group" aria-label="More projects">
+            <button type="button" onClick={() => goPage(-1)} disabled={curPage === 0} aria-label="Previous projects"><FaChevronLeft aria-hidden="true" /></button>
+            <span aria-live="polite"><b>{pad2(curPage + 1)}</b> / {pad2(pages)}</span>
+            <button type="button" onClick={() => goPage(1)} disabled={curPage === pages - 1} aria-label="Next projects"><FaChevronRight aria-hidden="true" /></button>
+          </div>
+        )}
       </section>
 
       {/* ============ 02 Case studies ============ */}

@@ -676,9 +676,9 @@ body.pj-reduce .pj-bg-grid { animation: none; }
 /* =====================================================================  FEATURED PROJECTS: compact, scalable card grid */
 .pj-pj.pj-ch { padding-top: clamp(40px, 6vh, 64px); padding-bottom: clamp(56px, 8vh, 88px); }
 .pj-pj .pj-lead { margin-top: 16px; }
-/* Fixed-width tracks that wrap: 2 projects or 20 look the same size, and the grid stays centred. */
-.pj-cards { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 320px)); justify-content: center; gap: clamp(14px, 1.5vw, 22px); max-width: 1380px; margin: clamp(26px, 4vh, 40px) auto 0; }
-.pj-card { position: relative; display: flex; }
+/* Fixed-width cards that wrap: 2 projects or 20 look the same size, and a part-filled last row stays centred. */
+.pj-cards { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 1.5vw, 22px); max-width: 1010px; margin: clamp(26px, 4vh, 40px) auto 0; }
+.pj-card { position: relative; display: flex; flex: 0 0 min(100%, 320px); min-width: 0; }
 .pj-card[hidden] { display: none; }
 .pj-card-drift, .pj-card-tilt { display: flex; width: 100%; }
 .pj-card-tilt { transition: transform .55s cubic-bezier(.2, .7, .2, 1); }
@@ -737,7 +737,8 @@ body.pj-reduce .pj-bg-grid { animation: none; }
 }
 @keyframes pj-redraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (max-width: 560px) {
-  .pj-cards { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+  .pj-cards { max-width: 420px; }
+  .pj-card { flex-basis: 100%; }
 }
 body.pj-reduce .pj-card-tilt, body.pj-reduce .pj-card-grid, body.pj-reduce .pj-sk { transition: none; }
 body.pj-reduce .pj-card-in:hover .pj-sk .ln { animation: none; }
@@ -768,3 +769,22 @@ body.pj-reduce .pj-card:hover .pj-card-tilt { transform: none; }
 .pj-root .pj-trust-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (max-width: 767px) { .pj-root .pj-trust-btn { width: 100%; border-radius: 14px; } .pj-trust-go { margin-left: auto; } }
 @media (prefers-reduced-motion: reduce) { .pj-root .pj-trust-btn, .pj-trust-go { transition: none; } }
+
+/* ---- ongoing projects: live badge, "Click to preview" button in the hero */
+.pj-card-badge.is-live, .pj-sh-badge.is-live { letter-spacing: .08em; text-transform: uppercase; }
+.pj-card-badge.is-live::before, .pj-sh-badge.is-live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; vertical-align: 1px; background: #0b6b5c; animation: pjLive 1.8s ease-in-out infinite; }
+@keyframes pjLive { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+.pj-sheet .pj-cv-pv { display: inline-flex; align-items: center; gap: 11px; min-height: 46px; margin-top: 22px; padding: 10px 20px; border-radius: 999px; font: 700 14.5px/1.3 Lato, Arial, sans-serif; color: #001524; background: #86cfc3; text-decoration: none; transition: background .25s; }
+.pj-cv-pv svg { flex: none; font-size: 15px; }
+.pj-cv-pv .pj-cv-pv-go { font-size: 11.5px; opacity: .75; }
+.pj-sheet .pj-cv-pv:hover { color: #001524; background: #a5e0d6; }
+.pj-sheet .pj-cv-pv:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+body.pj-reduce .pj-card-badge.is-live::before, body.pj-reduce .pj-sh-badge.is-live::before { animation: none; }
+
+/* ---- featured projects: previous / next page (three cards a row, two rows a page) */
+.pj-pager { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 28px; font-size: 13px; font-weight: 600; letter-spacing: .06em; color: #9dbcc4; }
+.pj-pager b { font-weight: 700; color: #fff; }
+.pj-pager button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(134, 207, 195, .4); font-size: 13px; color: var(--mint); background: rgba(134, 207, 195, .1); cursor: pointer; transition: background .25s, color .25s, opacity .25s; }
+.pj-pager button:hover:not(:disabled) { color: #001524; background: var(--mint); }
+.pj-pager button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.pj-pager button:disabled { opacity: .35; cursor: default; }

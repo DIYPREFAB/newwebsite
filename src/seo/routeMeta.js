@@ -102,6 +102,8 @@ export const normalizePath = (p = "/") => {
 const DYNAMIC = [
   { pattern: /^\/blog\/[^/]+\/gallery$/, meta: { title: "Blog Gallery | DIY PreFab", description: "Photos from this DIY PreFab blog post." } },
   { pattern: /^\/blog\/[^/]+$/, meta: { title: "Blog | DIY PreFab", description: "Read this article from DIY PreFab on prefab and steel construction." } },
+  // ongoing project: described as in progress, not as a completion record
+  { pattern: /^\/project-case-studies\/mubea$/, meta: { title: "Side-wall / Lean-to Expansion | Mubea Sanand | DIY PreFab", description: "Ongoing project: a proposed side-wall lean-to expansion for Mubea Sanand, Gujarat, now under engineering review. Key dimensions, scope and a 3D preview.", image: `${SITE_URL}/images/mubea/share.jpg` } },
   { pattern: /^\/project-case-studies\/[^/]+$/, meta: { title: "Project Details | DIY PreFab", description: "Scope, specifications, gallery and completion record of a DIY PreFab pre-engineered steel building project." } },
   { pattern: /^\/details\/[^/]+$/, meta: { title: "Details | DIY PreFab", description: "Details of this DIY PreFab offering.", robots: "noindex, follow" } },
 ];
@@ -129,6 +131,6 @@ export function getRouteMeta(pathname) {
     ...meta,
     robots: meta.robots || (NOINDEX_PATHS.includes(path) ? "noindex, follow" : "index, follow"),
     canonical: `${SITE_URL}${path === "/" ? "/" : path}`,
-    image: DEFAULT_OG_IMAGE,
+    image: meta.image || DEFAULT_OG_IMAGE,
   };
 }

@@ -13,6 +13,7 @@ export const LOGOS = [
   { img: "/images/clients/wonder-cement.png", alt: "Wonder Cement - Cement Industry Partner" },
   { img: "/images/clients/rbl.png", alt: "RBL - Rajasthan Barytes Limited" },
   { img: "/images/clients/associated-golcha-minerals.png", alt: "Associated Golcha Minerals" },
+  { img: "/images/clients/mubea.svg", alt: "Mubea Sanand" },
 ];
 
 // Logo tile: image, or a clean text label (name before " - ") if the image fails to load.
