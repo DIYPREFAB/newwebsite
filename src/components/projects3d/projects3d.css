@@ -788,3 +788,9 @@ body.pj-reduce .pj-card-badge.is-live::before, body.pj-reduce .pj-sh-badge.is-li
 .pj-pager button:hover:not(:disabled) { color: #001524; background: var(--mint); }
 .pj-pager button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .pj-pager button:disabled { opacity: .35; cursor: default; }
+
+/* galleries of very wide pictures: one per row on phones, so pictures and captions stay readable */
+@media (max-width: 600px) {
+  .pj-gg.is-stack .pj-gr { flex-direction: column; width: 100%; max-width: none; }
+  .pj-gg.is-stack .pj-gf { width: 100%; height: auto; }
+}

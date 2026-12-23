@@ -12,7 +12,7 @@ const BS = (n) => `/images/banswara/${n}.webp`; // Banswara Syntex site photos
 const AS = (n) => `/images/assure/${n}.webp`; // Assure Buildcon site photos
 const RS = (n) => `/images/rswm/${n}.webp`; // RSWM Limited (Lodha) photos
 const AL = (n) => `/images/alpha/${n}.webp`; // Alpha Natural Minerals site photos
-const MB = (n) => `/images/mubea/${n}.webp`; // Mubea Sanand: views rendered from the 3D review model
+const MB = (n) => `/images/mubea/${n}.webp`; // Mubea Sanand: views of the 3D review model
 
 // ---------------------------------------------------------------------------------------------------------------
 // TEMPORARILY HIDDEN CLIENTS
@@ -73,7 +73,7 @@ const ALL_PROJECTS = [
     ongoing: true,
     status: "Under engineering review",
     preview: { url: "https://j301-side-wall-expansion-review.garvitagrawal08.chatgpt.site/", label: "Click to preview in 3D" },
-    cover: { src: MB("cover"), alt: "3D model of the existing building with a proposed lean-to expansion along each side wall", cap: "Proposed expansion, full view" },
+    cover: { src: MB("hero-overview"), alt: "Overhead 3D view of the existing building with a proposed lean-to expansion along each side wall", cap: "Proposed expansion, full view" },
     kpi: { big: "6,250", unit: "Sq. Mtr.", label: "Nominal expansion area" },
     share: {
       tag: "Lean-to expansion",
@@ -87,11 +87,12 @@ const ALL_PROJECTS = [
     },
     galleryWide: true,
     galleryNote: "Views from the 3D review model. For review only, not for construction.",
+    galleryStack: true, // wide pictures: one per row on phones
     gallery: [
-      { src: MB("gallery-1"), alt: "3D model without sheeting, showing the frames, purlins and girts of both expansion areas", cap: "Frames, purlins and girts" },
-      { src: MB("gallery-2"), alt: "End view of the 3D model with an expansion area on each side of the existing building", cap: "End view, both areas" },
-      { src: MB("gallery-3"), alt: "View inside one expansion area of the 3D model, looking along the frames", cap: "Inside an expansion area" },
-      { src: MB("gallery-4"), alt: "Corner of the 3D model where the lean-to roof meets the existing roof", cap: "Lean-to and existing roof" },
+      { src: MB("end-view"), alt: "End view of the 3D model with an expansion area on each side of the existing building", cap: "End view, both areas" },
+      { src: MB("roof-junction"), alt: "3D model of two lean-to rafters meeting the existing columns below the existing roof", cap: "Lean-to and existing building" },
+      { src: MB("inside-area"), alt: "View inside the 3D model, looking along the existing columns towards expansion area 01", cap: "Inside the expansion" },
+      { src: MB("connection-detail"), alt: "Close view of the bolted rafter connections at the existing columns in the 3D model", cap: "Rafter connection, for review" },
     ],
     n: "01",
     client: "Mubea Sanand",
