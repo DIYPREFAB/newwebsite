@@ -15,7 +15,7 @@ import TrustDemo from "./TrustDemo";
 import Cursor from "../home3d/Cursor";
 import { bookCall } from "../home3d/booking";
 import {
-  RESPECT_REDUCED_MOTION, HERO, PROJECTS_HEAD, PROJECTS, DELIVERED_COUNT, CASES_HEAD, CASES, APPROACH,
+  RESPECT_REDUCED_MOTION, HERO, PROJECTS_HEAD, PROJECTS, CASES_HEAD, CASES, APPROACH,
   TESTIMONIALS_HEAD, TESTIMONIALS, CTA,
 } from "./projectsData";
 import "../home3d/home3d.css";
@@ -1253,10 +1253,10 @@ export default function ProjectsSections() {
 
         <div className="pj-hero-foot">
           <button type="button" className="pj-stat" onClick={() => jump("#projects")} aria-label="Jump to featured projects">
-            <b>{pad2(DELIVERED_COUNT)}</b><strong>{HERO.chips[0].t}</strong><em>{HERO.chips[0].e}</em>
+            <b>{pad2(PROJECTS.length)}</b><strong>{HERO.chips[0].t}</strong><em>{HERO.chips[0].e}</em>
           </button>
           <button type="button" className="pj-stat" onClick={() => jump("#cases")} aria-label="Jump to case studies">
-            <b><span className="pj-cnt-h" data-to="46167">46,167</span>+</b><strong>{HERO.chips[1].t}</strong><em>{HERO.chips[1].e}</em>
+            <b><span className="pj-cnt-h" data-to="52417">52,417</span>+</b><strong>{HERO.chips[1].t}</strong><em>{HERO.chips[1].e}</em>
           </button>
           <div className="pj-trust-row">
             <button type="button" className="pj-trust-btn" ref={trustBtn} onClick={openTrust} aria-haspopup="dialog">

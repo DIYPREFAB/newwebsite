@@ -41,8 +41,8 @@ export const HERO = {
     "From prefabricated steel structures to large-scale industrial PEB facilities, our project experience reflects a commitment to engineering, quality and reliable execution.",
   sub: "Explore our work across industrial buildings, structural steel fabrication, supply and installation.",
   chips: [
-    { b: "06", t: "Featured projects", e: "Rajasthan, Gujarat, Zambia & more" },
-    { b: "46,167+", t: "Sq. m documented", e: "Across our featured buildings" },
+    { b: "07", t: "Featured projects", e: "Rajasthan, Gujarat, Zambia & more" },
+    { b: "52,417+", t: "Sq. m documented", e: "Including ongoing projects" }, // 46,167 delivered + 6,250 nominal (Mubea Sanand, ongoing),
   ],
 };
 
@@ -63,7 +63,7 @@ export const PROJECTS_HEAD = {
 
 const ALL_PROJECTS = [
   {
-    // ONGOING: `ongoing: true` keeps a project out of the delivered-project count, swaps "Project outcome" for
+    // ONGOING: `ongoing: true` swaps "Project outcome" for
     // "Project status", and shows `status` where the others show their purchase order. `preview` adds the hero button.
     // Dimensions are nominal, from the GA drawings of 20 December 2026; update them when the revised GA is verified.
     // When it is completed: remove `ongoing`, `status` and `preview`, and write the outcome from the completion paperwork.
@@ -456,8 +456,6 @@ const withCoverInGallery = (p) => {
 };
 
 export const PROJECTS = renumber(ALL_PROJECTS.map(withCoverInGallery).filter(isVisible));
-// Delivered projects only: ongoing ones are listed on the page but never counted as delivered work
-export const DELIVERED_COUNT = PROJECTS.filter((p) => !p.ongoing).length;
 
 export const CASES_HEAD = {
   tag: "02 · Case Studies",
