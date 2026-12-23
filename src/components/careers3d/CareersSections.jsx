@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FaArrowRight } from "react-icons/fa";
 import SteelBits from "../home3d/SteelBits";
 import Cursor from "../home3d/Cursor";
+import { swipeTrack } from "../home3d/swipeTrack";
 import ImagePath from "../../assets/ImagePath";
 import ROUTE_PATHS from "../../routes/RoutePath";
 import useScrollStage, { useHeroFallback, scrollToEl } from "./useScrollStage";
@@ -33,7 +34,7 @@ export default function CareersSections() {
   const root = useRef(null);
 
   useHeroFallback(root);
-  const lenisRef = useScrollStage(root, ({ reduce, ctx, mm }) => {
+  const lenisRef = useScrollStage(root, ({ reduce, ctx, mm, lenis }) => {
     if (reduce) return;
     const $ = gsap.utils.toArray;
 
@@ -60,6 +61,7 @@ export default function CareersSections() {
       (c) => {
         const { lg, md, cols3, stats4 } = c.conditions;
         const k = lg ? 1 : md ? 0.75 : 0.55; // motion strength per device class
+        const cleanups = [];
         const par = (trigger, scrub = 0.8) => ({ trigger, start: "top bottom", end: "bottom top", scrub });
 
         /* ============ HERO: scroll-out + parallax ============ */
@@ -115,7 +117,7 @@ export default function CareersSections() {
         });
         gsap.to(".cr-ghost2", { xPercent: -30, ease: "none", scrollTrigger: par(".cr-story") });
 
-        /* ============ CULTURE: pinned horizontal run on desktop, flying cards below that ============ */
+        /* ============ CULTURE: pinned horizontal run on desktop, a row of cards to swipe below that ============ */
         gsap.fromTo(".cr-cult-head > *", { y: 50 * k, opacity: 0 }, {
           y: 0, opacity: 1, stagger: 0.12, duration: 0.9, ease: "power3.out", // On desktop this block is pinned, so it never scrolls past the "bottom 10%" line the way a normal element would; a trigger
           // on the head itself would reverse (hide) it as soon as the pin starts. Trigger on the section and only reverse when scrolling back up.
@@ -124,12 +126,15 @@ export default function CareersSections() {
         if (lg) {
           const track = root.current.querySelector(".cr-track");
           const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+          // progress bar and background grid follow the track itself, so swipes move them too
+          const extras = gsap.timeline({ paused: true, defaults: { ease: "none", duration: 1 } })
+            .to(".cr-prog i", { scaleX: 1 }, 0)
+            .to(".cr-cult-bg", { backgroundPositionX: "-900px" }, 0);
           const slide = gsap.to(track, {
-            x: () => -dist(), ease: "none",
+            x: () => -dist(), ease: "none", onUpdate() { extras.progress(this.progress()); },
             scrollTrigger: { trigger: ".cr-cult", start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true },
           });
-          gsap.to(".cr-prog i", { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".cr-cult", start: "top top", end: () => `+=${dist()}`, scrub: true, invalidateOnRefresh: true } });
-          gsap.to(".cr-cult-bg", { backgroundPositionX: "-900px", ease: "none", scrollTrigger: { trigger: ".cr-cult", start: "top top", end: () => `+=${dist()}`, scrub: true, invalidateOnRefresh: true } });
+          cleanups.push(swipeTrack(root.current.querySelector(".cr-cult"), slide, lenis)); // touch: swipe the cards sideways
           // The track stops moving once the last card is at the right edge, so that card never reaches the usual
           // "left 48%" / "left 40%" end points and stayed tilted and faded. Finish its animations at its resting position instead.
           const lastPan = $(".cr-pan").pop();
@@ -153,9 +158,15 @@ export default function CareersSections() {
             });
           });
         } else {
+          // phones and tablets: the row scrolls sideways natively (see .cr-track in careers3d.css); the bar shows how far along it is
+          const track = root.current.querySelector(".cr-track");
+          const bar = gsap.to(".cr-prog i", { scaleX: 1, ease: "none", paused: true });
+          const onRow = () => bar.progress(gsap.utils.clamp(0, 1, track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth)));
+          track.addEventListener("scroll", onRow, { passive: true });
+          cleanups.push(() => track.removeEventListener("scroll", onRow));
           $(".cr-pan").forEach((pan, i) => {
-            gsap.fromTo(pan, { opacity: 0, x: (i % 2 ? 1 : -1) * 60, y: 60, rotationX: -18, transformPerspective: 900 }, {
-              opacity: 1, x: 0, y: 0, rotationX: 0, duration: 1, ease: "power3.out", scrollTrigger: io(pan, "top 90%", "bottom 8%"),
+            gsap.fromTo(pan, { opacity: 0, y: 50 }, {
+              opacity: 1, y: 0, duration: 0.9, delay: Math.min(i, 2) * 0.1, ease: "power3.out", scrollTrigger: io(pan, "top 90%", "bottom 8%"),
             });
             gsap.fromTo(pan.querySelector(".num"), { y: 40 }, { y: -40, ease: "none", scrollTrigger: par(pan, 0.6) });
             gsap.fromTo(pan.querySelectorAll("li"), { x: 40, opacity: 0 }, {
@@ -207,6 +218,8 @@ export default function CareersSections() {
           if (!bits.length) return;
           gsap.to(bits, { y: (i, el) => -(Number(el.dataset.sp) || 0.5) * 300 * k, ease: "none", scrollTrigger: par(sec, true) });
         });
+
+        return () => cleanups.forEach((fn) => fn());
       }
     );
   });

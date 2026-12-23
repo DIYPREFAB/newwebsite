@@ -42,6 +42,7 @@ export function swipeTrack(wrap, tl, lenis) {
     gliding = true;
     const step = (now) => {
       if (!t0) t0 = now;
+      if (y1 === y0 && Math.abs(window.scrollY - y0) > 2) { gliding = false; frame = 0; return; } // the page was scrolled meanwhile (e.g. back to top): that wins
       const left = Math.exp(-(now - t0) / GLIDE);
       pos = clamp(0, dist(), from + travel * (1 - left));
       const atEdge = (pos === 0 && travel <= 0) || (pos === dist() && travel >= 0);

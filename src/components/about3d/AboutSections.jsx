@@ -8,6 +8,7 @@ import { FaArrowRight, FaBolt, FaCheck, FaCubes, FaRecycle, FaRulerCombined, FaS
 import ROUTE_PATHS from "../../routes/RoutePath";
 import SteelBits from "../home3d/SteelBits";
 import Cursor from "../home3d/Cursor";
+import { swipeTrack } from "../home3d/swipeTrack";
 import { RESPECT_REDUCED_MOTION, NAV_SECTIONS, HERO, OVERVIEW, FOUNDERS, VISION, GREEN, PROCESS, PLANT, CTA } from "./aboutData";
 import "../home3d/home3d.css";
 import "../home3d/home3d-v4.css";
@@ -267,8 +268,9 @@ export default function AboutSections() {
             const gal = rootEl.querySelector(".ab-gal");
             const track = rootEl.querySelector(".ab-gal-track");
             const dist = () => Math.max(0, track.scrollWidth - gal.clientWidth);
-            const slide = gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: gal, start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true } });
-            gsap.to(".ab-gal-bar i", { scaleX: 1, ease: "none", scrollTrigger: { trigger: gal, start: "top top", end: () => `+=${dist()}`, scrub: true } });
+            const bar = gsap.to(".ab-gal-bar i", { scaleX: 1, ease: "none", paused: true }); // follows the track, so swipes move it too
+            const slide = gsap.to(track, { x: () => -dist(), ease: "none", onUpdate() { bar.progress(this.progress()); }, scrollTrigger: { trigger: gal, start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true } });
+            cleanups.push(swipeTrack(gal, slide, lenis)); // touch: swipe the gallery sideways
             $(".ab-gc").forEach((card, i) => {
               const img = card.querySelector("img");
               const st = (extra = {}) => ({ trigger: card, containerAnimation: slide, start: "left 105%", end: "right -5%", scrub: true, ...extra });
@@ -600,18 +602,20 @@ export default function AboutSections() {
         </div>
         <div className="ab-iso"><FaCheck aria-hidden="true" />{PLANT.badge}</div>
 
-        <div className="ab-gal" aria-label={PLANT.galleryTitle}>
-          <div className="ab-gal-head">
-            <span className="ab-tag">{PLANT.galleryTitle}</span>
-            <div className="ab-gal-bar" aria-hidden="true"><i /></div>
-          </div>
-          <div className="ab-gal-track">
-            {PLANT.gallery.map((g, i) => (
-              <figure className="ab-gc" key={g.t}>
-                <div className="ab-gc-img"><img src={g.src} alt={g.alt} loading="eager" decoding="async" width="1400" height="788" /></div>
-                <figcaption><em>{pad2(i + 1)}</em><h4>{g.t}</h4><p>{g.d}</p></figcaption>
-              </figure>
-            ))}
+        <div className="ab-gal-wrap">
+          <div className="ab-gal" aria-label={PLANT.galleryTitle}>
+            <div className="ab-gal-head">
+              <span className="ab-tag">{PLANT.galleryTitle}</span>
+              <div className="ab-gal-bar" aria-hidden="true"><i /></div>
+            </div>
+            <div className="ab-gal-track">
+              {PLANT.gallery.map((g, i) => (
+                <figure className="ab-gc" key={g.t}>
+                  <div className="ab-gc-img"><img src={g.src} alt={g.alt} loading="eager" decoding="async" width="1400" height="788" /></div>
+                  <figcaption><em>{pad2(i + 1)}</em><h4>{g.t}</h4><p>{g.d}</p></figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
 

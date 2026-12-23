@@ -457,7 +457,9 @@ body.ab-reduce .ab-orbit-base i, body.ab-reduce .ab-chip-in, body.ab-reduce .ab-
 .ab-pl { background: linear-gradient(180deg, #001524 0%, #03192b 55%, #001524 100%); padding-bottom: clamp(80px, 13vh, 150px); }
 .ab-pl-head { max-width: 1320px; margin: 0 auto; }
 .ab-iso { display: flex; width: max-content; max-width: 100%; align-items: center; gap: 12px; margin: 26px auto 0; padding: 12px 22px; border-radius: 40px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: var(--mint); box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .6); }
-.ab-gal { position: relative; margin: clamp(60px, 10vh, 110px) -6vw 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 4vh, 44px); padding: calc(var(--nav) + 10px) 0 clamp(30px, 6vh, 60px); overflow: hidden; background: radial-gradient(60% 50% at 80% 20%, rgba(31, 84, 118, .4), transparent 70%), #001524; border-top: 1px solid rgba(168, 218, 220, .1); border-bottom: 1px solid rgba(168, 218, 220, .1); }
+/* the wrapper holds the full-bleed margins: a pinned element with negative margins of its own ends up narrower than the screen */
+.ab-gal-wrap { margin: clamp(60px, 10vh, 110px) -6vw 0; }
+.ab-gal { touch-action: pan-y pinch-zoom; position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 4vh, 44px); padding: calc(var(--nav) + 10px) 0 clamp(30px, 6vh, 60px); overflow: hidden; background: radial-gradient(60% 50% at 80% 20%, rgba(31, 84, 118, .4), transparent 70%), #001524; border-top: 1px solid rgba(168, 218, 220, .1); border-bottom: 1px solid rgba(168, 218, 220, .1); }
 .ab-gal-head { display: flex; align-items: center; gap: 24px; padding: 0 6vw; }
 .ab-gal-head .ab-tag { margin: 0; flex: none; }
 .ab-gal-bar { position: relative; flex: 1; height: 3px; border-radius: 3px; background: rgba(168, 218, 220, .16); }
@@ -520,7 +522,7 @@ body.ab-reduce .ab-orbit-base i, body.ab-reduce .ab-chip-in, body.ab-reduce .ab-
   .ab-mt ul { grid-template-columns: 1fr; }
   .ab-caps ul { grid-template-columns: 1fr; }
   .ab-cap { min-height: 0; }
-  .ab-gal { margin-left: -20px; margin-right: -20px; }
+  .ab-gal-wrap { margin-left: -20px; margin-right: -20px; }
   .ab-gal-head, .ab-gal-track { padding-left: 20px; padding-right: 20px; }
   .ab-gc { width: 80vw; }
   .ab-index a { padding: 7px 11px; font-size: 11px; }
