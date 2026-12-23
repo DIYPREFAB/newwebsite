@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -45,7 +45,6 @@ const spot = (e) => {
 export default function ScrollHome({ onCta }) {
   const root = useRef(null);
   const progress = useRef(0);
-  const [plantIdx, setPlantIdx] = useState(0);
 
   const openBooking = (e) => bookCall(onCta, e);
 
@@ -82,15 +81,23 @@ export default function ScrollHome({ onCta }) {
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: wrap, start: `top ${HEADER}px`, end: () => `+=${dist()}`, pin: true, scrub: 1, invalidateOnRefresh: true,
-            onUpdate: (self) => { if (wrap.dataset.counter) setPlantIdx(Math.round(self.progress * (PLANT.length - 1))); },
           },
+        });
+        // load every photo before the section arrives, so none pops in half way through a swipe
+        const photos = wrap.querySelectorAll(".sh-photo img");
+        if (photos.length) ScrollTrigger.create({ trigger: wrap, start: "top bottom+=100%", once: true, onEnter: () => photos.forEach((img) => { img.loading = "eager"; }) });
+        // photo counter: written straight to the page, a React update here would re-render the whole landing page mid-scroll
+        const count = wrap.querySelector(".sh-count span");
+        if (count) tl.eventCallback("onUpdate", () => {
+          const n = String(Math.round(tl.progress() * (PLANT.length - 1)) + 1).padStart(2, "0");
+          if (count.textContent !== n) count.textContent = n;
         });
         tl.to(track, { x: () => -dist() }, 0);
         const bits = wrap.querySelector(".sh-dots");
         if (bits) tl.to(bits, { x: () => -dist() * 0.5 }, 0);
         wrap.querySelectorAll(".sh-photo img").forEach((img) => tl.fromTo(img, { xPercent: -8 }, { xPercent: 8 }, 0));
         wrap.querySelectorAll(".sh-card").forEach((card, i) => tl.fromTo(card, { y: i % 2 ? 26 : -26 }, { y: i % 2 ? -26 : 26 }, 0));
-        swipes.push(swipeTrack(wrap, tl.scrollTrigger, lenis)); // touch: the track can be swiped sideways too
+        swipes.push(swipeTrack(wrap, tl, lenis)); // touch: the track can be swiped sideways too
       };
       makeH(hs[0]);
 
@@ -183,7 +190,7 @@ export default function ScrollHome({ onCta }) {
           <div className="sh-intro">
             <span className="sh-tag">Process control</span>
             <h2>Inside the plant.</h2>
-            <p className="sh-count">{String(plantIdx + 1).padStart(2, "0")} / {String(PLANT.length).padStart(2, "0")}</p>
+            <p className="sh-count"><span>01</span> / {String(PLANT.length).padStart(2, "0")}</p>
           </div>
           {PLANT.map(([label, file], i) => (
             <figure className="sh-photo" key={file} data-cursor="View">
