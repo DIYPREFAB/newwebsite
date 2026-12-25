@@ -72,7 +72,7 @@ const ALL_PROJECTS = [
     logoBg: "#ffffff",
     ongoing: true,
     status: "Under engineering review",
-    preview: { url: "https://j301-side-wall-expansion-review.garvitagrawal08.chatgpt.site/", label: "Click to preview in 3D" },
+    preview: { url: "https://mubea-sanand.diyprefab.com/", label: "Click to preview in 3D" },
     cover: { src: MB("hero-overview"), alt: "Overhead 3D view of the existing building with a proposed lean-to expansion along each side wall", cap: "Proposed expansion, full view" },
     kpi: { big: "6,250", unit: "Sq. Mtr.", label: "Nominal expansion area" },
     share: {
