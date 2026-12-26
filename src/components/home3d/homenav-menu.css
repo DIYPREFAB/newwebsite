@@ -222,7 +222,7 @@
   font-size: 13px;
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.hnm-auth { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hnm-auth { display: grid; }
 .hnm-auth a {
   display: grid;
   place-items: center;

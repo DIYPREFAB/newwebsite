@@ -11,6 +11,7 @@ import "./homenav-menu.css";
 
 const KEY_BENEFITS = "/key-benefits-of-prefab-construction";
 const LINKEDIN = "https://www.linkedin.com/company/diyprefab";
+const LOGIN = "https://diyva-dashboard.vercel.app/auth/signin";
 const LIVE_URL = "https://www.diyprefab.com/blog/build-for-billions-iit-bombay-esummit26-meet-the-speakers";
 
 // One compact nav, fixed on every page (never hides). Hamburger only appears on phones and small portrait tablets (breakpoint in home3d.css).
@@ -187,6 +188,9 @@ export default function HomeNav({ onCta }) {
         <aside className="hnm-aside" style={{ "--i": items.length }}>
           <a className="hnm-live" href={LIVE_URL} target="_blank" rel="noopener noreferrer" onClick={close} tabIndex={tab}><i aria-hidden="true" />Updates</a>
           <a className="hnm-cta" href={contactLink} onClick={talk} tabIndex={tab}>Let&apos;s talk<i><FaArrowRight /></i></a>
+          <div className="hnm-auth">
+            <a href={LOGIN} target="_blank" rel="noopener noreferrer" onClick={close} tabIndex={tab}>Login</a>
+          </div>
           <div className="hnm-foot">
             <div className="hnm-contact">
               <a href="mailto:info@diyprefab.com" tabIndex={tab}>info@diyprefab.com</a>
@@ -240,6 +244,7 @@ export default function HomeNav({ onCta }) {
         <div className="hn-right">
           <a className="hn-live" href={LIVE_URL} target="_blank" rel="noopener noreferrer"><i aria-hidden="true" />Updates</a>
           <a className="hn-talk" href={contactLink} onClick={talk}>Let&apos;s talk</a>
+          <a className="hn-login" href={LOGIN} target="_blank" rel="noopener noreferrer">Login</a>
           <button ref={burgerRef} className="hn-burger" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>
             <i /><i />
           </button>

@@ -184,8 +184,8 @@ body.has-hn:not(.home-3d) { padding-top:96px !important; }
 .hn-links { gap:0; margin:0 auto; flex-wrap:nowrap; }
 .hn-item > a { padding:9px 12px; font-size:14px; white-space:nowrap; }
 .hn-right { gap:8px; flex-shrink:0; }
-.hn-login { display:none; color:#cfe3e6; font-size:14px; font-weight:700; text-decoration:none; padding:0 8px; }
-.hn-login:hover { color:#a8dadc; }
+.hn-login { display:inline-block; padding:10px 20px; border:1px solid #a8dadc; border-radius:30px; background:#a8dadc; color:#001524; font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap; transition:background .25s, border-color .25s; }
+.hn-login:hover { background:#8fe0d4; border-color:#8fe0d4; color:#001524; }
 .hn-signup { display:inline-block; background:linear-gradient(135deg,#2fd4c0,#a8dadc); color:#001524; border-radius:30px; padding:10px 22px; font-weight:800; font-size:14px; text-decoration:none; transition:transform .25s, box-shadow .25s; box-shadow:0 8px 22px rgba(47,212,192,.28); }
 .hn-signup:hover { color:#001524; transform:translateY(-2px); box-shadow:0 12px 28px rgba(47,212,192,.45); }
 .hn-burger { display:none; position:relative; width:44px; height:44px; border-radius:50%; border:0; background:#a8dadc; }
@@ -193,9 +193,8 @@ body.has-hn:not(.home-3d) { padding-top:96px !important; }
 .hn-burger i:nth-of-type(1) { top:17px; } .hn-burger i:nth-of-type(2) { top:25px; }
 .hn.open .hn-burger i:nth-of-type(1) { top:21px; transform:rotate(45deg); }
 .hn.open .hn-burger i:nth-of-type(2) { top:21px; transform:rotate(-45deg); }
-@media (min-width:1500px) { .hn-login { display:inline; } }
 /* menu button: phones (either way up) and small portrait tablets only. Every wider screen shows the options, see "Nav fit" below */
-@media (max-width:899.98px), (max-width:1000px) and (max-height:500px) { .hn-links { display:none; } .hn-burger { display:block; } .hn-right { margin-left:auto; } }
+@media (max-width:899.98px), (max-width:1000px) and (max-height:500px) { .hn-links, .hn-login { display:none; } .hn-burger { display:block; } .hn-right { margin-left:auto; } }
 @media (max-width:1440px) { .hn-side { display:flex; } }
 @media (max-width:560px) { .hn { padding:0 12px; } .hn-talk { display:none; } .hn-signup { padding:10px 16px; } .hn-big > li > a { font-size:30px; } .hn-overlay { flex-direction:column; padding-top:100px; } .hn-side { flex:none; } .hn-chips { display:flex; margin-left:0; } }
 
@@ -321,7 +320,7 @@ body.sh-native .sh-ret, body.sh-native .sh-clab, body.sh-native .sh-cdot, body.s
 /* Let's talk is a real link (falls back to Contact Us) styled like the old button */
 a.hn-talk, a.hnm-cta { text-decoration: none; cursor: pointer; display: inline-block; }
 a.hnm-cta { display: flex; }
-.hn-talk:focus-visible, .hnm-cta:focus-visible, .hn-caret:focus-visible, .hn-item > a:focus-visible, .hn-drop a:focus-visible { outline: 2px solid #2fd4c0; outline-offset: 2px; }
+.hn-talk:focus-visible, .hn-login:focus-visible, .hnm-cta:focus-visible, .hn-caret:focus-visible, .hn-item > a:focus-visible, .hn-drop a:focus-visible { outline: 2px solid #2fd4c0; outline-offset: 2px; }
 /* desktop submenu: keyboard-operable disclosure (hover still works) */
 .hn-item.has-drop { display: flex; align-items: center; }
 .hn-caret { display: grid; place-items: center; width: 24px; height: 28px; margin-left: -6px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #a8dadc; font-size: 10px; cursor: pointer; transition: transform .25s, background .25s; }
@@ -355,8 +354,12 @@ a.hnm-cta { display: flex; }
 /* Nav fit: from 900px to 1340px the options, their spacing and the bar's side padding scale with the window so all of them stay on one line */
 @media (min-width:900px) and (max-width:1340px) {
   .hn-bar { gap: 10px; padding-left: calc(16px + (100vw - 1000px) * .07); padding-right: calc(16px + (100vw - 1000px) * .07); }
-  .hn-item > a { font-size: max(12px, calc(12px + (100vw - 1000px) * .006)); padding: 9px max(4px, calc(4px + (100vw - 1000px) * .024)); }
+  .hn-item > a { font-size: max(12px, calc(12px + (100vw - 1000px) * .006)); padding: 9px max(3px, calc(3px + (100vw - 1000px) * .021)); }
   .hn-item > a[href="/plan-in-vapi"]::after { margin-left: 5px; margin-right: 2px; }
-  .hn-live, .hn-talk { padding: 9px 13px; font-size: 13px; }
+  .hn-live, .hn-talk, .hn-login { padding: 9px 13px; font-size: 13px; }
 }
 @media (min-width:900px) and (max-width:999.98px) { .hn-bar { padding-left: 14px; padding-right: 14px; } a.hn-talk { display: none; } } /* Contact Us is in the options */
+/* room for Updates + Let's talk + Login beside all the options */
+@media (min-width:1340.02px) and (max-width:1439.98px) { .hn-bar { gap: 10px; } .hn-live, .hn-talk, .hn-login { padding: 9px 13px; font-size: 13px; } }
+@media (min-width:900px) and (max-width:1240px) { .hn-bar { gap: 6px; } .hn-right { gap: 5px; } .hn-live, .hn-talk, .hn-login { padding: 8px 9px; } }
+@media (min-width:900px) and (max-width:959.98px) { .hn-bar { padding-left: 8px; padding-right: 8px; } .hn-item > a { font-size: 11.5px; } }
