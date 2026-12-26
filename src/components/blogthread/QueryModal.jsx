@@ -7,8 +7,8 @@ import { IconClose, IconCheck, IconQuery } from "./icons";
 const EMPTY = { name: "", email: "", message: "" };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Popup "Query?" form for the blog. It sends to the same /api/inquiry endpoint as the website's contact form,
-// with the article title in interest_of_services so the team knows which post the question is about.
+// Popup "Query?" form for the blog. It sends to the same API as the website's other enquiry forms,
+// with the article title in the subject so the team knows which post the question is about.
 const QueryModal = ({ post, onClose }) => {
   const open = !!post;
   const panel = useRef(null);
@@ -67,20 +67,16 @@ const QueryModal = ({ post, onClose }) => {
     setBusy(true);
     setServerError("");
     try {
-      await FormServices.inquiryForm({
+      await FormServices.submitContact({
         name: form.name.trim(),
         email: form.email.trim(),
-        interest_of_services: `Blog query: ${post.title}`.slice(0, 200),
+        subject: `Blog query: ${post.title}`,
+        interestOfServices: "Blog query",
         message: form.message.trim(),
       });
       setSent(true);
     } catch (err) {
-      const d = err.response?.data;
-      setServerError(
-        err.response?.status === 429
-          ? `${d?.error || "Too many requests."} ${d?.retryAfter ? `Please wait ${d.retryAfter}.` : "Please try again shortly."}`
-          : d?.message || d?.error || "We couldn't send your query. Please try again."
-      );
+      setServerError(err.message);
     } finally {
       setBusy(false);
     }

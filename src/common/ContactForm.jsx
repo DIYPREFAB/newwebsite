@@ -4,7 +4,8 @@ import FormServices from '../services/FormServices';
 // Import your FormServices
 // import { FormServices } from '../services/FormServices';
 
-const ContactForm = () => {
+// `source` tells the team which page the enquiry came from
+const ContactForm = ({ source = "Landing page" }) => {
     // State to hold form data
     const [formData, setFormData] = useState({
         name: '',
@@ -151,7 +152,13 @@ const ContactForm = () => {
 
         try {
             // Call the API
-            const response = await FormServices.inquiryForm(formData);
+            await FormServices.submitContact({
+                name: formData.name,
+                email: formData.email,
+                message: formData.message,
+                interestOfServices: formData.interest_of_services,
+                subject: `${source} enquiry`,
+            });
 
             // Show success message
             showToast('Thank you for your inquiry! We\'ll get back to you soon.', 'success');
@@ -163,37 +170,14 @@ const ContactForm = () => {
                 message: '',
                 interest_of_services: '',
             });
-
-            console.log('Inquiry form submitted successfully:', response.data);
-
         } catch (error) {
             console.error('Form submission error:', error);
 
-            if (error.response?.status === 429) {
-                const errorData = error.response.data;
-
-                if (errorData.code === "FORM_RATE_LIMIT_EXCEEDED" ||
-                    errorData.code === "CONTACT_RATE_LIMIT_EXCEEDED") {
-
-                    // Use toast but with longer duration and special styling
-                    showToast(`${errorData.error} Please wait ${errorData.retryAfter}.`, 'warning', {
-                        duration: 8000, // Show for 8 seconds
-                        persistent: true // Don't auto-hide
-                    });
-                    return;
-                }
-            }
-
-            // Handle other errors
-            const errorMessage = error.response?.data?.message ||
-                error.response?.data?.error ||
-                error.message ||
-                "Something went wrong. Please try again.";
-            showToast(errorMessage, 'error');
+            showToast(error.message, 'error');
         } finally {
             setIsLoading(false);
         }
-    }, [formData]);
+    }, [formData, source]);
 
     const renderError = (fieldName) => {
         if (errors[fieldName]) {
@@ -248,6 +232,7 @@ const ContactForm = () => {
                             <input
                                 type="text"
                                 name="name"
+                                maxLength={256}
                                 value={formData.name}
                                 onChange={handleInputChange}
                                 disabled={isLoading}
@@ -270,6 +255,7 @@ const ContactForm = () => {
                             <input
                                 type="email"
                                 name="email"
+                                maxLength={254}
                                 value={formData.email}
                                 onChange={handleInputChange}
                                 disabled={isLoading}
@@ -292,6 +278,7 @@ const ContactForm = () => {
                             <input
                                 type="text"
                                 name="interest_of_services"
+                                maxLength={256}
                                 value={formData.interest_of_services}
                                 onChange={handleInputChange}
                                 disabled={isLoading}
@@ -314,6 +301,7 @@ const ContactForm = () => {
                             </label>
                             <textarea
                                 name="message"
+                                maxLength={5000}
                                 value={formData.message}
                                 onChange={handleInputChange}
                                 disabled={isLoading}

@@ -6,6 +6,7 @@ import RoutesPath from './helper/Routes/Routes'
 import PageNotFound from "./pages/PageNotFound";
 import { Suspense } from "react";
 import useScrollToTop from "./hooks/useScrollToTop";
+import useVisitTracking from "./hooks/useVisitTracking";
 import WhatsAppButton from "./common/WhatsAppButton";
 import ChatBot from "./components/chatbot/ChatBot";
 import RouteMetaTags from "./seo/RouteMetaTags";
@@ -14,6 +15,8 @@ import ProjectsPresenting from "./components/projects3d/ProjectsPresenting";
 const App = () => {
   // Hook to scroll to top on route change
   useScrollToTop();
+  // Record each page opened with the website-visits API
+  useVisitTracking();
 
   return (
     <>

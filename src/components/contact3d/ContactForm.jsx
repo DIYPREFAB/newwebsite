@@ -21,13 +21,13 @@ const validate = (f) => {
   return e;
 };
 
-// [name, label, type, autocomplete, full width]
+// [name, label, type, autocomplete, full width, maximum length accepted by the API]
 const FIELDS = [
-  ["name", "Name", "text", "name", false],
-  ["company", "Company", "text", "organization", false],
-  ["phone", "Phone", "tel", "tel", false],
-  ["email", "Email", "email", "email", false],
-  ["subject", "Subject", "text", "off", true],
+  ["name", "Name", "text", "name", false, 256],
+  ["company", "Company", "text", "organization", false, 256],
+  ["phone", "Phone", "tel", "tel", false, 32],
+  ["email", "Email", "email", "email", false, 254],
+  ["subject", "Subject", "text", "off", true, 256],
 ];
 
 export default function ContactForm() {
@@ -55,25 +55,28 @@ export default function ContactForm() {
     setStatus(null);
     setLoading(true);
     try {
-      await FormServices.contact(data);
+      await FormServices.submitContact({
+        name: data.name,
+        email: data.email,
+        company: data.company,
+        phoneNo: data.phone,
+        subject: data.subject,
+        message: data.message,
+        interestOfServices: "General enquiry (Contact page)",
+      });
       setData(EMPTY);
       setSent(true);
     } catch (err) {
-      const d = err.response?.data;
-      if (err.response?.status === 429 && (d?.code === "FORM_RATE_LIMIT_EXCEEDED" || d?.code === "CONTACT_RATE_LIMIT_EXCEEDED")) {
-        setStatus({ type: "warning", text: `${d.error} Please wait ${d.retryAfter}.` });
-      } else {
-        setStatus({ type: "error", text: d?.message || d?.error || err.message || "Something went wrong. Please try again." });
-      }
+      setStatus({ type: "error", text: err.message });
     } finally {
       setLoading(false);
     }
   };
 
-  const field = ([name, label, type, ac, full]) => (
+  const field = ([name, label, type, ac, full, max]) => (
     <div className={`ct-field${full ? " full" : ""}${errors[name] ? " bad" : ""}`} key={name}>
       <input
-        id={`ct-${name}`} name={name} type={type} autoComplete={ac} placeholder=" "
+        id={`ct-${name}`} name={name} type={type} autoComplete={ac} maxLength={max} placeholder=" "
         value={data[name]} onChange={change} disabled={loading}
         aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `ct-${name}-e` : undefined}
         inputMode={type === "tel" ? "tel" : undefined}
@@ -105,7 +108,7 @@ export default function ContactForm() {
         {FIELDS.map(field)}
         <div className={`ct-field full area${errors.message ? " bad" : ""}`}>
           <textarea
-            id="ct-message" name="message" rows={5} placeholder=" " value={data.message} onChange={change} disabled={loading}
+            id="ct-message" name="message" rows={5} maxLength={5000} placeholder=" " value={data.message} onChange={change} disabled={loading}
             aria-invalid={!!errors.message} aria-describedby={errors.message ? "ct-message-e" : undefined}
           />
           <label htmlFor="ct-message">Message<b aria-hidden="true"> *</b></label>

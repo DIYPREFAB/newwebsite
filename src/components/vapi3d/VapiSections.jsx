@@ -4,8 +4,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { lenisOptions, lenisTick } from "../../utils/lenisTick";
-import { FaArrowDown, FaCalendarAlt, FaEnvelope, FaLock, FaMapMarkerAlt, FaPhoneAlt, FaRulerCombined, FaUser } from "react-icons/fa";
+import { FaArrowDown } from "react-icons/fa";
 import Cursor from "../home3d/Cursor";
+import VapiEnquiryForm from "./VapiEnquiryForm";
 import { createVapiScene } from "./VapiScene";
 import exterior from "../../assets/vapi/vapi-exterior.webp";
 import interior from "../../assets/vapi/vapi-interior.webp";
@@ -319,7 +320,7 @@ export default function VapiSections() {
         </ol>
       </section>
 
-      {/* ============================================================ 4. ENQUIRY (mockup) */}
+      {/* ============================================================ 4. ENQUIRY */}
       <section className="vp-enq" id="vp-enquiry" aria-label="Enquiry">
         <div className="vp-enq-grid">
           <div className="vp-enq-side">
@@ -332,38 +333,7 @@ export default function VapiSections() {
               <figcaption>Representative visual</figcaption>
             </figure>
           </div>
-        {/* Mockup only: no action, no network call, submit disabled, not connected to any enquiry system. */}
-        <form className="vp-form" onSubmit={(e) => e.preventDefault()} noValidate aria-describedby="vp-form-note">
-          <span className="vp-form-badge"><FaLock aria-hidden="true" /> Mockup · submission is off</span>
-          <fieldset disabled>
-            <legend className="vp-sr">Project enquiry (mockup)</legend>
-            <div className="vp-field">
-              <label htmlFor="vp-loc"><FaMapMarkerAlt aria-hidden="true" /> Project location</label>
-              <input id="vp-loc" type="text" placeholder="Plot / area, Vapi GIDC" />
-            </div>
-            <div className="vp-field">
-              <label htmlFor="vp-area"><FaRulerCombined aria-hidden="true" /> Approximate area</label>
-              <input id="vp-area" type="text" placeholder="Approx. area in sq. m" />
-            </div>
-            <div className="vp-field">
-              <label htmlFor="vp-date"><FaCalendarAlt aria-hidden="true" /> Target date</label>
-              <input id="vp-date" type="text" placeholder="Month / year" />
-            </div>
-            <div className="vp-field vp-field-wide">
-              <span className="vp-field-h"><FaUser aria-hidden="true" /> Contact details</span>
-              <div className="vp-trio">
-                <label className="vp-sr" htmlFor="vp-name">Name</label><input id="vp-name" type="text" placeholder="Name" />
-                <label className="vp-sr" htmlFor="vp-phone">Phone</label><input id="vp-phone" type="tel" placeholder="Phone" />
-                <label className="vp-sr" htmlFor="vp-mail">Email</label><input id="vp-mail" type="email" placeholder="Email" />
-              </div>
-            </div>
-          </fieldset>
-          <button type="submit" className="vp-submit" disabled aria-disabled="true"><span>Submit enquiry</span><i><FaArrowDown aria-hidden="true" /></i></button>
-          <p className="vp-note" id="vp-form-note">
-            <FaPhoneAlt aria-hidden="true" /><FaEnvelope aria-hidden="true" />
-            <span>This is a layout mockup. Nothing you type here is sent anywhere. To reach the team now, use <Link to="/contact-us">Contact Us</Link>.</span>
-          </p>
-        </form>
+          <VapiEnquiryForm />
         </div>
       </section>
     </div>

@@ -37,7 +37,7 @@ const EnquiryForm = () => {
         <Container>
           <Row className="align-items-center justify-content-center">
             <Col md={12} lg={8}>
-              <ContactForm />
+              <ContactForm source="Inquiry form page" />
             </Col>
           </Row>
         </Container>
